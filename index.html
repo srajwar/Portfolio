@@ -43,6 +43,7 @@
         "mainEntity": {
           "@type": "Person",
           "name": "Shubham Rajwar",
+          "image": "https://srajwar.github.io/Portfolio/images/shubham-rajwar.jpg",
           "jobTitle": "Content Strategist and SEO Writer",
           "email": "mailto:shubhamrajwar05@gmail.com",
           "address": {
@@ -1795,10 +1796,29 @@
         position: relative;
         display: grid;
         place-items: center;
-        background: radial-gradient(circle at 30% 25%, #fffbe6 0, #fff1a8 45%, #ffe45c 100%);
+        background: #e8eaed;
         color: var(--ink);
+        overflow: hidden;
         font: 700 clamp(3rem, 7vw, 5.2rem)/1 var(--sans);
         letter-spacing: -0.04em;
+      }
+      .ent-photo picture,
+      .ent-photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .ent-photo img {
+        object-fit: cover;
+        object-position: 50% 22%;
+        transition: transform 0.6s ease;
+      }
+      .ent-photo:hover img {
+        transform: scale(1.03);
+      }
+      .ent-photo small {
+        z-index: 1;
       }
       .ent-photo small,
       .ent-shot small {
@@ -2496,7 +2516,7 @@
           </div>
           <div class="ent-media">
             <div class="ent-collage">
-              <div class="ent-photo" role="img" aria-label="Shubham Rajwar's initials">SR<small>Noida, Uttar Pradesh</small></div>
+              <div class="ent-photo"><picture><source srcset="images/shubham-rajwar.webp" type="image/webp" /><img src="images/shubham-rajwar.jpg" width="720" height="987" alt="Shubham Rajwar in a navy blazer and light blue shirt, standing in an office" decoding="async" /></picture><small>Noida, Uttar Pradesh</small></div>
               <a class="ent-shot ent-shot-serp" href="https://www.sharda.ac.in/blog/top-bba-colleges-delhi-ncr/" target="_blank" rel="noopener" aria-label="Top BBA Colleges in Delhi NCR, a blog he wrote for Sharda University (opens in a new tab)">
                 <span class="u">sharda.ac.in › blog</span>
                 <span class="t">Top BBA Colleges in Delhi NCR</span>
