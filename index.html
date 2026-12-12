@@ -777,37 +777,131 @@
         animation: arrive 0.3s ease both;
       }
 
-      /* Related searches */
+      /* People also search for */
       .related {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
+        gap: 0.6rem 0.9rem;
       }
       .related button {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        justify-content: space-between;
+        gap: 0.9rem;
+        min-height: 54px;
         text-align: left;
-        padding: 0.8rem 1rem;
-        border-radius: 999px;
+        padding: 0.55rem 1rem;
+        border-radius: 10px;
         border: 0;
         background: var(--soft);
         cursor: pointer;
         font-size: 0.95rem;
+        line-height: 1.35;
+        color: var(--text);
+        transition: background 0.2s ease;
+      }
+      .related button b {
         color: var(--ink);
+        font-weight: 600;
       }
       .related button:hover {
-        background: color-mix(in srgb, var(--soft) 70%, var(--rule));
+        background: color-mix(in srgb, var(--soft) 65%, var(--rule));
       }
       .related button[aria-pressed="true"] {
         outline: 2px solid var(--ink);
+        outline-offset: -2px;
       }
       .related svg {
         flex: none;
-        width: 16px;
-        height: 16px;
+        width: 17px;
+        height: 17px;
         color: var(--muted);
       }
+
+      /* Pager: one "a" per page */
+      .pager {
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 0.75rem;
+        margin: 1rem 0 0.5rem;
+      }
+      .js .pager {
+        display: flex;
+      }
+      .pager[hidden] {
+        display: none !important;
+      }
+      .pager-word {
+        display: flex;
+        align-items: flex-start;
+      }
+      .pw-fixed,
+      .pw-a {
+        font: 500 2.5rem/1 var(--serif);
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .pw-page {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        border: 0;
+        background: none;
+        padding: 0 0.04em;
+        cursor: pointer;
+      }
+      .pw-page .pw-a {
+        color: var(--link);
+        transition: transform 0.2s ease;
+      }
+      .pw-page:hover .pw-a {
+        transform: translateY(-3px);
+      }
+      .pw-page .pw-n {
+        font-size: 0.85rem;
+        color: var(--link);
+      }
+      .pw-page:hover .pw-n {
+        text-decoration: underline;
+      }
+      .pw-page[aria-current="page"] {
+        cursor: default;
+      }
+      .pw-page[aria-current="page"] .pw-a {
+        color: var(--ink);
+        background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 85% / 100% 0.3em;
+        transform: none;
+      }
+      .pw-page[aria-current="page"] .pw-n {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .pager-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        border: 0;
+        background: none;
+        color: var(--link);
+        cursor: pointer;
+        font-size: 0.85rem;
+        padding-top: 0.55rem;
+      }
+      .pager-step svg {
+        width: 22px;
+        height: 22px;
+      }
+      .pager-step:hover span {
+        text-decoration: underline;
+      }
+      .pager-step[hidden] {
+        display: none;
+      }
+
       .filter-note {
         margin: -0.75rem 0 1.5rem;
         font-size: 0.92rem;
@@ -984,6 +1078,37 @@
         color: var(--ink);
         font-weight: 600;
       }
+      .site-footer a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      .site-footer a:hover {
+        text-decoration: underline;
+      }
+      .site-footer .location {
+        align-items: center;
+      }
+      .site-footer .country {
+        padding-right: 1.25rem;
+        border-right: 1px solid var(--rule);
+      }
+      .site-footer .place {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .site-footer .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--muted);
+      }
+      .site-footer .links a {
+        color: var(--muted);
+      }
+      .site-footer .copy {
+        margin-left: auto;
+      }
 
       /* Responsive */
       @media (max-width: 1180px) {
@@ -1030,6 +1155,19 @@
         .skill-grid,
         .related {
           grid-template-columns: 1fr;
+        }
+        .pw-fixed,
+        .pw-a {
+          font-size: 1.8rem;
+        }
+        .pager {
+          gap: 0.25rem;
+        }
+        .pager-step span {
+          display: none;
+        }
+        .site-footer .copy {
+          margin-left: 0;
         }
         .home .search-box {
           padding: 0.85rem 1.1rem;
@@ -1110,87 +1248,412 @@
           <!-- WORK -->
           <section class="block" id="work" aria-labelledby="work-title" data-query="shubham rajwar published work">
             <h2 class="sr-only" id="work-title">Published work</h2>
-            <p class="stats-line" id="resultCount">About 6 results, all written by Shubham</p>
+            <p class="stats-line" id="resultCount">About 44 results, all written by Shubham</p>
             <p class="filter-note" id="filterNote" hidden></p>
 
-            <article class="result" data-tags="seo">
+            <article class="result" data-page="1" data-tags="career engg seo">
               <div class="site">
                 <span class="favicon" aria-hidden="true">S</span>
-                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › 10-best-engineering-courses</cite></span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › 10-best-engineering-courses-for-fu...</cite></span>
               </div>
-              <h3><a href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener">10 Best Engineering Courses for Future Careers in 2030 &amp; Beyond</a></h3>
-              <p class="snippet">Not sure which engineering branch to pick after Class 12th? Compare the <b>best engineering courses</b> by career demand, salary and the skills each one builds, so you can choose with confidence.</p>
-              <ul class="rich" aria-label="Results from the client's SEO report">
-                <li><strong data-count>49.7k</strong>organic visits</li>
-                <li><strong data-count>59.9k</strong>clicks</li>
-                <li><strong data-count>2.18M</strong>impressions</li>
-              </ul>
+              <h3><a href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener">10 Best Engineering Courses for Future with Salary Insights</a></h3>
+              <p class="snippet">Discover the <b>best engineering courses for</b> the future with high salaries, job roles, and top recruiters. Also, know why B.Tech. is still worth it.</p>
             </article>
 
-            <article class="result" data-tags="seo">
+            <article class="result" data-page="1" data-tags="seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">R</span>
+                <span><strong>M. S. Ramaiah University of Applied Sciences</strong><cite>msruas.ac.in › blog › bsc-nursing-course-details-duratio...</cite></span>
+              </div>
+              <h3><a href="https://www.msruas.ac.in/blog/bsc-nursing-course-details-duration-fees-entrance-exams" target="_blank" rel="noopener">B.Sc. Nursing Course Details: Eligibility, Fees &amp; Entrance Exams</a></h3>
+              <p class="snippet">Explore B.Sc. Nursing course details, including duration, fees, eligibility, entrance exams, salary &amp; career scope in India. Plan your nursing career wisely.</p>
+            </article>
+
+            <article class="result" data-page="1" data-tags="career engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › top-10-computer-courses-after-12th...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/top-10-computer-courses-after-12th-for-a-high-paying-career/" target="_blank" rel="noopener">Best Computer Courses After 12th for High-Paying Careers</a></h3>
+              <p class="snippet">Explore the best <b>computer courses after 12th</b>, including B.Tech, BCA, AI, Data Science, and Cyber Security. Compare fees, salaries, eligibility, &amp; career scope.</p>
+            </article>
+
+            <article class="result" data-page="1" data-tags="seo">
               <div class="site">
                 <span class="favicon" aria-hidden="true">A</span>
-                <span><strong>The Apollo University</strong><cite>apollouniversity.edu.in › blog › top-entrance-exams-after-12th</cite></span>
+                <span><strong>The Apollo University</strong><cite>apollouniversity.edu.in › blog › top-entrance-exams-after-12th-scie...</cite></span>
               </div>
-              <h3><a href="https://apollouniversity.edu.in/blog/top-entrance-exams-after-12th-science-in-india-2026-pcm-pcb/" target="_blank" rel="noopener">Top Entrance Exams After 12th Science in India 2026 (PCM &amp; PCB)</a></h3>
-              <p class="snippet">Find the <b>entrance exams after 12th science</b> that match your subjects. Eligibility, exam pattern and career routes for PCM and PCB students, all in one table.</p>
-              <ul class="rich" aria-label="Results from the client's SEO report">
-                <li><strong data-count>15.5k</strong>organic visits</li>
-                <li><strong data-count>19.4k</strong>clicks</li>
-              </ul>
+              <h3><a href="https://apollouniversity.edu.in/blog/top-entrance-exams-after-12th-science-in-india-2026-pcm-pcb/" target="_blank" rel="noopener">Top Entrance Exams After 12th Science in India | PCM &amp; PCB</a></h3>
+              <p class="snippet">Explore all major <b>entrance exams after 12th science</b> including JEE, NEET, CUET &amp; more. Complete guide for PCM, PCB students with exam details, eligibility &amp; career paths.</p>
             </article>
 
-            <article class="result" data-tags="seo">
+            <article class="result" data-page="1" data-tags="seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">R</span>
+                <span><strong>M. S. Ramaiah University of Applied Sciences</strong><cite>msruas.ac.in › blog › hotel-management-course-after-12th...</cite></span>
+              </div>
+              <h3><a href="https://www.msruas.ac.in/blog/hotel-management-course-after-12th-a-choice-that-takes-you-places" target="_blank" rel="noopener">Top 5 Hotel Management Courses After 12th</a></h3>
+              <p class="snippet">Discover the best <b>hotel management course</b>s after 12th, along with their eligibility, fees and salary insights, to build a successful career in hospitality.</p>
+            </article>
+
+            <article class="result" data-page="1" data-tags="seo">
               <div class="site">
                 <span class="favicon" aria-hidden="true">S</span>
-                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › top-10-computer-courses-after-12th</cite></span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › no-net-heres-how-you-can-still-be...</cite></span>
               </div>
-              <h3><a href="https://snu.edu.in/blogs/top-10-computer-courses-after-12th-for-a-high-paying-career/" target="_blank" rel="noopener">Top 10 Computer Courses After 12th for a High-Paying Career</a></h3>
-              <p class="snippet">Weighing <b>computer courses after 12th</b>? Compare the top 10 by career outcome and pay, written for students and parents deciding what comes next.</p>
-              <ul class="rich" aria-label="Results from the client's SEO report">
-                <li><strong data-count>14.4k</strong>organic visits</li>
-                <li><strong data-count>19.2k</strong>clicks</li>
-                <li><strong data-count>1.71M</strong>impressions</li>
-              </ul>
+              <h3><a href="https://snu.edu.in/blogs/no-net-heres-how-you-can-still-be-eligible-for-a-phd-in-india/" target="_blank" rel="noopener">PhD Eligibility in India Without NET: Criteria, Admission Routes &amp; FAQs</a></h3>
+              <p class="snippet">Ph.D. eligibility in India doesn’t depend only on NET. Learn about different ways to pursue a Ph.D. without NET, along with tips to strengthen your application.</p>
             </article>
 
-            <article class="result" data-tags="tech">
+            <article class="result" data-page="1" data-tags="engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">R</span>
+                <span><strong>M. S. Ramaiah University of Applied Sciences</strong><cite>msruas.ac.in › blog › top-10-biotechnology-courses-after...</cite></span>
+              </div>
+              <h3><a href="https://www.msruas.ac.in/blog/top-10-biotechnology-courses-after-12th-complete-guide-with-salary-insights" target="_blank" rel="noopener">Top 10 Biotechnology Courses After 12th: Trending Options</a></h3>
+              <p class="snippet">Explore the best <b>biotechnology courses after 12th</b>, including their eligibility, duration and job opportunities. Also, know about the salary insights.</p>
+            </article>
+
+            <article class="result" data-page="1" data-tags="engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">R</span>
+                <span><strong>M. S. Ramaiah University of Applied Sciences</strong><cite>msruas.ac.in › blog › top-engineering-courses-list-after...</cite></span>
+              </div>
+              <h3><a href="https://www.msruas.ac.in/blog/top-engineering-courses-list-after-12th-choose-the-right-one-in-2026" target="_blank" rel="noopener">Top Engineering Courses List After 12th: Best Branches for 2026</a></h3>
+              <p class="snippet">Explore the top <b>engineering courses list</b> after 12th, including core engineering courses and emerging engineering specialisations. Choose the right path in 2026!</p>
+            </article>
+
+            <article class="result" data-page="1" data-tags="engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › b.tech-admission-2026-eligibility...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/b.tech-admission-2026-eligibility-entrance-exams-important-dates/" target="_blank" rel="noopener">B.Tech. Admission 2026: Important Dates, Eligibility &amp; Exams</a></h3>
+              <p class="snippet">Complete B.Tech. admission 2026 guide: Explore important dates, entrance exams, eligibility criteria, and the application process.</p>
+            </article>
+
+            <article class="result" data-page="1" data-tags="career seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › cybersecurity-scope-in-india-2026...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/cybersecurity-scope-in-india-2026-emerging-roles-salaries-future-trends/" target="_blank" rel="noopener">Cybersecurity Scope in India 2026: Careers, Salaries &amp; Trends</a></h3>
+              <p class="snippet">Discover the <b>cybersecurity scope</b> in India in 2026. Know about the growth drivers, top roles, salaries, in-demand skills, and how to start your career path.</p>
+            </article>
+
+            <article class="result" data-page="2" data-tags="engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › top-10-ai-tools-for-students-study...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/top-10-ai-tools-for-students-studying-computer-science-engineering/" target="_blank" rel="noopener">AI Tools for Students: 10 Picks Every CSE Major Needs</a></h3>
+              <p class="snippet">Walk through a real CSE project, from research to submission, and see which <b>AI tools for students</b> genuinely help at each stage, without skipping the fundamentals.</p>
+            </article>
+
+            <article class="result" data-page="2" data-tags="career engg mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › mba-after-b.tech-can-you-do-it-and...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/mba-after-b.tech-can-you-do-it-and-is-it-right-for-you/" target="_blank" rel="noopener">MBA After B.Tech.: Eligibility, Timing and Career Scope</a></h3>
+              <p class="snippet">Can I do an <b>MBA after</b> B.Tech.? Yes. Learn eligibility, the right time to apply, exams, career paths and how to choose your direction step by step. Read the guide.</p>
+            </article>
+
+            <article class="result" data-page="2" data-tags="engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › b.sc-biotechnology-subjects-what-y...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/b.sc-biotechnology-subjects-what-youll-study-year-by-year/" target="_blank" rel="noopener">B.Sc. Biotechnology Subjects: Complete Year-Wise Guide</a></h3>
+              <p class="snippet">A breakdown of B.Sc. biotechnology subjects, covering core biology, technical &amp; applied subjects, electives, and a dedicated research project.</p>
+            </article>
+
+            <article class="result" data-page="2" data-tags="career mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › how-to-become-a-management-consult...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/how-to-become-a-management-consultant-in-india-a-step-by-step-roadmap/" target="_blank" rel="noopener">How to Become a Management Consultant in India: Step-by-Step Guide</a></h3>
+              <p class="snippet">Learn <b>how to become a management consultant</b> in India, step by step. Find your route, build key skills, and prepare for interviews. Start planning today.</p>
+            </article>
+
+            <article class="result" data-page="2" data-tags="career seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › how-to-become-a-financial-analyst...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/how-to-become-a-financial-analyst-a-complete-step-by-step-guide/" target="_blank" rel="noopener">How to Become a Financial Analyst: Step-by-Step Guide</a></h3>
+              <p class="snippet">Learn <b>how to become a financial analyst</b> with the right subjects, degree, skills, and certifications. Start building your finance career today.</p>
+            </article>
+
+            <article class="result" data-page="2" data-tags="compare engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › bs-computer-science-vs-b.tech-whic...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/bs-computer-science-vs-b.tech-which-degree-should-you-choose-in-2026/" target="_blank" rel="noopener">BS Computer Science vs B.Tech.: Which Degree to Choose?</a></h3>
+              <p class="snippet">Compare <b>BS Computer Science vs</b> B.Tech.. Find more about the structure, specializations, and outcomes to choose the right computer science degree in 2026.</p>
+            </article>
+
+            <article class="result" data-page="2" data-tags="compare engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › b.sc-chemistry-vs-b.tech-chemical...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/b.sc-chemistry-vs-b.tech-chemical-engineering-which-course-is-best-after-12th-science/" target="_blank" rel="noopener">B.Sc. Chemistry vs B.Tech. Chemical Engineering: Guide</a></h3>
+              <p class="snippet">Compare <b>B.Sc. Chemistry vs</b> B.Tech. Chemical Engineering by curriculum, credits, research, and careers to find the right fit after Class 12th.</p>
+            </article>
+
+            <article class="result" data-page="2" data-tags="career seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › how-to-become-a-ui-ux-designer-in...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/how-to-become-a-ui-ux-designer-in-india-a-step-by-step-roadmap/" target="_blank" rel="noopener">How to Become a User Experience Designer in India</a></h3>
+              <p class="snippet">Learn <b>how to become a user experience designer</b>: skills, education, portfolio and career path, and how a B.Des. in Experience Design builds the thinking employers value.</p>
+            </article>
+
+            <article class="result" data-page="2" data-tags="mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">B</span>
+                <span><strong>BML Munjal University</strong><cite>bmu.edu.in › social › management-entrance-exams-in-india</cite></span>
+              </div>
+              <h3><a href="https://www.bmu.edu.in/social/management-entrance-exams-in-india/" target="_blank" rel="noopener">Management Entrance Exams in India: Picking the Right One</a></h3>
+              <p class="snippet">Compare <b>management entrance exams</b> in India by sections, attempts, modes and timing. Find the right test for your MBA goals today with this practical guide.</p>
+            </article>
+
+            <article class="result" data-page="2" data-tags="seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › ba-interdisciplinary-humanities-an...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/ba-interdisciplinary-humanities-and-social-sciences-a-degree-that-goes-beyond-traditional-education/" target="_blank" rel="noopener">BA Interdisciplinary Humanities and Social Sciences: Go Beyond Traditional Education</a></h3>
+              <p class="snippet">Discover everything about the <b>BA Interdisciplinary Humanities and Social Sciences</b> course, including its structure, specializations, career paths, and more.</p>
+            </article>
+
+            <article class="result" data-page="3" data-tags="career engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">B</span>
+                <span><strong>BML Munjal University</strong><cite>bmu.edu.in › social › scope-of-iot-in-india</cite></span>
+              </div>
+              <h3><a href="https://www.bmu.edu.in/social/scope-of-iot-in-india/" target="_blank" rel="noopener">Scope of IoT in India: Careers, Salary and Future Growth</a></h3>
+              <p class="snippet">Explore the <b>scope of IoT</b> in India, from top job roles and salary ranges to skills and degrees that lead there. Read the guide and plan your path today.</p>
+            </article>
+
+            <article class="result" data-page="3" data-tags="career mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">I</span>
+                <span><strong>IMS Ghaziabad</strong><cite>ims-ghaziabad.ac.in › blog › pgdm-in-finance</cite></span>
+              </div>
+              <h3><a href="https://www.ims-ghaziabad.ac.in/blog/pgdm-in-finance" target="_blank" rel="noopener">PGDM in Finance with Dual Specialisation: Fees, Eligibility &amp; Scope</a></h3>
+              <p class="snippet">Confused about doing a <b>PGDM in finance</b>? Get clarity on eligibility, fees, dual specialisation and career scope before you apply. Explore the programme.</p>
+            </article>
+
+            <article class="result" data-page="3" data-tags="compare seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › b.sc-vs-b.a-after-class-12th-which...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/b.sc-vs-b.a-after-class-12th-which-option-is-right-for-you/" target="_blank" rel="noopener">B.Sc. vs BA After Class 12th: Which Course You Should Choose</a></h3>
+              <p class="snippet">Not sure whether to pick B.Sc. or BA after Class 12th? Compare subjects, career paths, and outcomes to confidently choose the right degree for your goals.</p>
+            </article>
+
+            <article class="result" data-page="3" data-tags="career engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › what-is-the-scope-after-b.sc-biote...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/what-is-the-scope-after-b.sc-biotechnology-all-your-career-and-study-options-explained/" target="_blank" rel="noopener">Scope After B.Sc. Biotechnology: Jobs, Higher Studies &amp; Career Paths</a></h3>
+              <p class="snippet">Wondering about the <b>scope after</b> B.Sc. Biotechnology? See the jobs, higher studies, and research routes, and how to choose your next step. Read the complete guide.</p>
+            </article>
+
+            <article class="result" data-page="3" data-tags="mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">B</span>
+                <span><strong>BML Munjal University</strong><cite>bmu.edu.in › social › ai-for-managers-skills-ai-tools</cite></span>
+              </div>
+              <h3><a href="https://www.bmu.edu.in/social/ai-for-managers-skills-ai-tools/" target="_blank" rel="noopener">AI for Managers: Skills, Tools &amp; Risks You Need to Know</a></h3>
+              <p class="snippet">A practical guide to <b>AI for managers</b>, covering how to use it well, the skills and tools to prioritise, key risks to watch for and what to look for in AI training.</p>
+            </article>
+
+            <article class="result" data-page="3" data-tags="compare mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">B</span>
+                <span><strong>BML Munjal University</strong><cite>bmu.edu.in › social › difference-between-data-analyst-an...</cite></span>
+              </div>
+              <h3><a href="https://www.bmu.edu.in/social/difference-between-data-analyst-and-business-analyst/" target="_blank" rel="noopener">Difference Between Data Analyst and Business Analyst: A Detailed Comparison</a></h3>
+              <p class="snippet">Decode the <b>difference between data analyst and business analyst</b>. Compare roles, salary and skills to see which path fits you, plus how AI is changing both.</p>
+            </article>
+
+            <article class="result" data-page="3" data-tags="career mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">B</span>
+                <span><strong>BML Munjal University</strong><cite>bmu.edu.in › social › how-to-become-a-business-analyst</cite></span>
+              </div>
+              <h3><a href="https://www.bmu.edu.in/social/how-to-become-a-business-analyst/" target="_blank" rel="noopener">How to Become a Business Analyst: 2026 Career Guide</a></h3>
+              <p class="snippet">Learn <b>how to become a business analyst</b> after 12th or engineering, with skills, certifications and salary insights. Start your BA career path today.</p>
+            </article>
+
+            <article class="result" data-page="3" data-tags="career mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">B</span>
+                <span><strong>BML Munjal University</strong><cite>bmu.edu.in › social › how-to-become-a-product-manager</cite></span>
+              </div>
+              <h3><a href="https://www.bmu.edu.in/social/how-to-become-a-product-manager/" target="_blank" rel="noopener">How to Become a Product Manager: A Complete Roadmap</a></h3>
+              <p class="snippet">Learn <b>how to become a product manager</b> in India after graduation or an MBA, with the skills, proof of work and salary ranges hiring teams look for.</p>
+            </article>
+
+            <article class="result" data-page="3" data-tags="mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">B</span>
+                <span><strong>BML Munjal University</strong><cite>bmu.edu.in › social › executive-education-in-india</cite></span>
+              </div>
+              <h3><a href="https://www.bmu.edu.in/social/executive-education-in-india/" target="_blank" rel="noopener">Executive Education in India: A Complete Guide for Professionals</a></h3>
+              <p class="snippet">Explore <b>executive education in India</b>, its formats, benefits and how to choose the right programme for your career. Start learning today.</p>
+            </article>
+
+            <article class="result" data-page="3" data-tags="compare engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › ms-software-engineering-vs-ms-comp...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/ms-software-engineering-vs-ms-computer-science-key-differences-explained/" target="_blank" rel="noopener">MS Software Engineering vs MS Computer Science: Key Differences Explained</a></h3>
+              <p class="snippet">Comparing <b>MS Software Engineering vs MS Computer Science</b>? Find out more about focus areas, career paths &amp; admission requirements to choose the right master&#x27;s degree.</p>
+            </article>
+
+            <article class="result" data-page="4" data-tags="seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › best-courses-after-graduation-how...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/best-courses-after-graduation-how-to-choose-the-right-postgraduate-program/" target="_blank" rel="noopener">Best Courses After Graduation: Top Postgraduate Options</a></h3>
+              <p class="snippet">Explore the <b>best courses after graduation</b>, compare postgraduate options by stream, eligibility, and career goals, and find the right fit.</p>
+            </article>
+
+            <article class="result" data-page="4" data-tags="mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › mba-with-global-immersion-in-india...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/mba-with-global-immersion-in-india-your-pathway-to-global-business-leadership/" target="_blank" rel="noopener">MBA with Global Immersion in India: Pathway to Global Business Leadership</a></h3>
+              <p class="snippet">Explore how a global immersion program fits into an MBA, what it adds to placements, and how it differs from an exchange semester. Read on to plan smarter.</p>
+            </article>
+
+            <article class="result" data-page="4" data-tags="career seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › career-in-international-relations...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/career-in-international-relations-how-to-build-one-year-by-year/" target="_blank" rel="noopener">Career in International Relations: A Year-by-Year Plan</a></h3>
+              <p class="snippet">Plan your <b>career in international relations</b> from Class 12th to final year. Five routes, a four-year roadmap and the decisions to make at each step.</p>
+            </article>
+
+            <article class="result" data-page="4" data-tags="compare engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › chemical-engineering-vs-biotechnol...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/chemical-engineering-vs-biotechnology-comparing-the-key-differences/" target="_blank" rel="noopener">Chemical Engineering vs Biotechnology: Key Differences</a></h3>
+              <p class="snippet">Compare <b>chemical engineering vs biotechnology</b> by subjects, skills, eligibility, careers, and research focus to choose the course that fits your interests.</p>
+            </article>
+
+            <article class="result" data-page="4" data-tags="career seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › career-after-b.sc-finance-top-jobs...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/career-after-b.sc-finance-top-jobs-salaries-and-higher-study-options/" target="_blank" rel="noopener">Career After B.Sc. Finance: Jobs, Salary &amp; Next Steps</a></h3>
+              <p class="snippet">Wondering about a <b>career after</b> B.Sc. Finance? Explore top job roles, salary ranges, skills, and higher study options, plus how to build a strong foundation.</p>
+            </article>
+
+            <article class="result" data-page="4" data-tags="career seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › building-a-career-in-sustainabilit...</cite></span>
+              </div>
+              <h3><a href="https://snu.edu.in/blogs/building-a-career-in-sustainability-what-to-study-and-where-to-begin/" target="_blank" rel="noopener">How to Build a Career in Sustainability: Roles, Skills and Courses</a></h3>
+              <p class="snippet">Know how to shape your <b>career in sustainability</b> in India. Learn about job roles, required skills, and which degree to pursue.</p>
+            </article>
+
+            <article class="result" data-page="4" data-tags="career engg seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">N</span>
+                <span><strong>Navrachana University</strong><cite>nuv.ac.in › blogs › b-tech-degree-in-civil-engineering...</cite></span>
+              </div>
+              <h3><a href="https://nuv.ac.in/blogs/b-tech-degree-in-civil-engineering-subjects-specialisations-careers/" target="_blank" rel="noopener">B.Tech Degree in Civil Engineering: Subjects, Specialisations &amp; Careers</a></h3>
+              <p class="snippet">Explore key details about B.Tech degree in civil engineering, including subjects, eligibility, fees and job opportunities, backed by FY27 budget data.</p>
+            </article>
+
+            <article class="result" data-page="4" data-tags="b2b">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">H</span>
+                <span><strong>Headstart</strong><cite>headstart.biz › blog › what-a-real-data-analytics-report...</cite></span>
+              </div>
+              <h3><a href="https://headstart.biz/blog/what-a-real-data-analytics-report-should-tell-your-admissions-team-and-usually-doesnt/" target="_blank" rel="noopener">Data Analytics Report for Admissions: What It Should Show You</a></h3>
+              <p class="snippet">See what a real <b>data analytics report</b> should cover for student admissions and how the right CRM reporting module turns raw data into decisions.</p>
+            </article>
+
+            <article class="result" data-page="4" data-tags="mba seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">B</span>
+                <span><strong>BML Munjal University</strong><cite>bmu.edu.in › social › how-women-professionals-build-auth...</cite></span>
+              </div>
+              <h3><a href="https://www.bmu.edu.in/social/how-women-professionals-build-authentic-leadership/" target="_blank" rel="noopener">Authentic Leadership: A Step-by-Step Guide for Women Professionals</a></h3>
+              <p class="snippet">Discover how women professionals build <b>authentic leadership</b> through coaching, practice and real skill development. Start your journey today.</p>
+            </article>
+
+            <article class="result" data-page="4" data-tags="seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">N</span>
+                <span><strong>Navrachana University</strong><cite>nuv.ac.in › blogs › best-bca-colleges-in-gujarat-fees...</cite></span>
+              </div>
+              <h3><a href="https://nuv.ac.in/blogs/best-bca-colleges-in-gujarat-fees-placements-admission-process/" target="_blank" rel="noopener">Best BCA Colleges in Gujarat: Fees, Placements &amp; Admission Process</a></h3>
+              <p class="snippet">Compare the <b>best BCA colleges in Gujarat</b> on fees, hostels, admission, placements and internships. See sourced data and shortlist with confidence.</p>
+            </article>
+
+            <article class="result" data-page="5" data-tags="b2b">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">H</span>
+                <span><strong>Headstart</strong><cite>headstart.biz › blog › payment-manager-simplifying-fee-co...</cite></span>
+              </div>
+              <h3><a href="https://headstart.biz/blog/payment-manager-simplifying-fee-collection-refunds-for-educational-institutions/" target="_blank" rel="noopener">Payment Manager for Educational Institutions: Simplifying Fee Collection &amp; Refunds</a></h3>
+              <p class="snippet">Discover how a <b>payment manager</b> within educational CRM simplifies fee collection, refunds and financial reporting for schools, colleges and EdTech platforms.</p>
+            </article>
+
+            <article class="result" data-page="5" data-tags="b2b">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">G</span>
+                <span><strong>GrowthTrack</strong><cite>thegrowthtrack.com › blog › 8-smart-seo-strategies-to-boost-un...</cite></span>
+              </div>
+              <h3><a href="https://thegrowthtrack.com/blog/8-smart-seo-strategies-to-boost-university-visibility-online/" target="_blank" rel="noopener">Effective SEO Strategies to Boost University Visibility Online</a></h3>
+              <p class="snippet">Discover top <b>SEO strategies to boost university visibility online</b>. Learn how SEO for higher education enhances reach, credibility and student engagement.</p>
+            </article>
+
+            <article class="result" data-page="5" data-tags="tech">
               <div class="site">
                 <span class="favicon" aria-hidden="true">H</span>
                 <span><strong>Hero Vired</strong><cite>herovired.com › learning-hub › blogs › 4-pillars-of-oop</cite></span>
               </div>
-              <h3><a href="https://herovired.com/learning-hub/blogs/4-pillars-of-oop/" target="_blank" rel="noopener">4 Pillars of OOP: Concepts Explained with Examples</a></h3>
-              <p class="snippet">Learn the <b>4 pillars of OOP</b>: abstraction, encapsulation, inheritance and polymorphism, with working code examples, plus SOLID, DRY and KISS principles.</p>
-              <ul class="rich" aria-label="Topics">
-                <li class="label-only">Programming concepts</li>
-                <li class="label-only">Code examples</li>
-              </ul>
+              <h3><a href="https://herovired.com/learning-hub/blogs/4-pillars-of-oop/" target="_blank" rel="noopener">Core Concepts of OOP: 4 Pillars of OOP with Examples</a></h3>
+              <p class="snippet">Discover basic OOP principles and their role in modern software development practices. Understand the functionality of the <b>4 pillars of OOP</b> through examples.</p>
             </article>
 
-            <article class="result" data-tags="tech">
+            <article class="result" data-page="5" data-tags="tech">
               <div class="site">
                 <span class="favicon" aria-hidden="true">H</span>
                 <span><strong>Hero Vired</strong><cite>herovired.com › learning-hub › blogs › what-is-ci-cd-pipeline</cite></span>
               </div>
-              <h3><a href="https://herovired.com/learning-hub/blogs/what-is-ci-cd-pipeline/" target="_blank" rel="noopener">What Is a CI/CD Pipeline? Phases, Benefits and Tools</a></h3>
-              <p class="snippet">How a <b>CI/CD pipeline</b> works, phase by phase. See the benefits and the tools teams actually use, such as Jenkins and GitLab CI/CD.</p>
-              <ul class="rich" aria-label="Topics">
-                <li class="label-only">DevOps</li>
-                <li class="label-only">Process explainer</li>
-              </ul>
+              <h3><a href="https://herovired.com/learning-hub/blogs/what-is-ci-cd-pipeline/" target="_blank" rel="noopener">What is CI/CD Pipeline: Working, Benefits &amp; Essential Tools</a></h3>
+              <p class="snippet">Understand <b>what is CI/CD pipeline</b>, along with its phases, benefits, tools, and types. Also, know how it works in software development.</p>
             </article>
 
-            <article class="result" data-tags="b2b">
-              <div class="site">
-                <span class="favicon" aria-hidden="true">G</span>
-                <span><strong>GrowthTrack</strong><cite>thegrowthtrack.com › blog › seo-strategies-university-visibility</cite></span>
+            <nav class="pager" id="pager" aria-label="Result pages">
+              <button type="button" class="pager-step" id="pagerPrev" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg><span>Previous</span></button>
+              <div class="pager-word">
+                <span class="pw-fixed" aria-hidden="true">Shubh</span><button type="button" class="pw-page" data-page="1" aria-label="Page 1"><span class="pw-a" aria-hidden="true">a</span><span class="pw-n">1</span></button><button type="button" class="pw-page" data-page="2" aria-label="Page 2"><span class="pw-a" aria-hidden="true">a</span><span class="pw-n">2</span></button><button type="button" class="pw-page" data-page="3" aria-label="Page 3"><span class="pw-a" aria-hidden="true">a</span><span class="pw-n">3</span></button><button type="button" class="pw-page" data-page="4" aria-label="Page 4"><span class="pw-a" aria-hidden="true">a</span><span class="pw-n">4</span></button><button type="button" class="pw-page" data-page="5" aria-label="Page 5"><span class="pw-a" aria-hidden="true">a</span><span class="pw-n">5</span></button><span class="pw-fixed" aria-hidden="true">m</span>
               </div>
-              <h3><a href="https://thegrowthtrack.com/blog/8-smart-seo-strategies-to-boost-university-visibility-online/" target="_blank" rel="noopener">8 Smart SEO Strategies to Boost University Visibility Online</a></h3>
-              <p class="snippet">Eight <b>SEO strategies for universities</b>, from site health and intent-led keywords to backlinks and accessibility, written for higher education marketing teams.</p>
-              <ul class="rich" aria-label="Results from the client's SEO report">
-                <li><strong data-count>26.8k</strong>impressions</li>
-              </ul>
-            </article>
+              <button type="button" class="pager-step" id="pagerNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg><span>Next</span></button>
+            </nav>
           </section>
 
           <!-- PEOPLE ALSO ASK -->
@@ -1207,7 +1670,7 @@
               </details>
               <details>
                 <summary>Which piece has performed best?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
-                <p class="answer">His Shiv Nadar University guide to engineering courses: 49.7k organic visits, 59.9k clicks and 2.18M impressions, according to the client's SEO report.</p>
+                <p class="answer">His guide to the best engineering courses for the future, written for Shiv Nadar University. It's the first result on this page, because every result here is ranked by how it performs in search.</p>
               </details>
               <details>
                 <summary>Can he write technical content too?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
@@ -1300,12 +1763,16 @@
 
           <!-- RELATED SEARCHES -->
           <section class="block" aria-labelledby="related-title">
-            <h2 class="block-title" id="related-title">Related searches</h2>
+            <h2 class="block-title" id="related-title">People also search for</h2>
             <div class="related">
-              <button type="button" data-filter="seo" data-q="seo content for universities" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>SEO content for universities</button>
-              <button type="button" data-filter="tech" data-q="technical writing samples" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>Technical writing samples</button>
-              <button type="button" data-filter="b2b" data-q="b2b content for agencies" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>B2B content for agencies</button>
-              <button type="button" data-filter="all" data-q="shubham rajwar published work" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>All published work</button>
+              <button type="button" data-filter="seo" data-q="university seo blogs" aria-pressed="false"><span>University <b>SEO blogs</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+              <button type="button" data-filter="career" data-q="career guides for students" aria-pressed="false"><span><b>Career guides</b> for students</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+              <button type="button" data-filter="compare" data-q="course comparison blogs" aria-pressed="false"><span>Course <b>comparison</b> blogs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+              <button type="button" data-filter="mba" data-q="mba and management blogs" aria-pressed="false"><span><b>MBA and management</b> blogs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+              <button type="button" data-filter="engg" data-q="engineering and tech course guides" aria-pressed="false"><span><b>Engineering and tech</b> course guides</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+              <button type="button" data-filter="tech" data-q="technical writing samples" aria-pressed="false"><span><b>Technical writing</b> samples</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+              <button type="button" data-filter="b2b" data-q="b2b content for edtech" aria-pressed="false"><span><b>B2B content</b> for edtech and agencies</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+              <button type="button" data-filter="all" data-q="shubham rajwar published work" aria-pressed="false"><span><b>All</b> published work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
             </div>
           </section>
 
@@ -1356,8 +1823,19 @@
     </main>
 
     <footer class="site-footer">
-      <div class="row"><span><strong>Noida, India</strong></span><span>Open to full-time roles</span></div>
-      <div class="row"><span>© <span id="year">2026</span> Shubham Rajwar</span><span>Traffic figures come from client SEO performance reports.</span></div>
+      <div class="row"><span>Results are hand-picked by Shubham, not personalised</span></div>
+      <div class="row location">
+        <span class="country">India</span>
+        <span class="place"><span class="dot" aria-hidden="true"></span><strong>Noida, Uttar Pradesh</strong></span>
+        <span>Open to full-time roles</span>
+        <a href="mailto:shubhamrajwar05@gmail.com">Email me</a>
+      </div>
+      <div class="row links">
+        <a href="mailto:shubhamrajwar05@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#top">Back to top</a>
+        <span class="copy">© <span id="year">2026</span> Shubham Rajwar</span>
+      </div>
     </footer>
 
     <script>
@@ -1501,40 +1979,94 @@
         }
         onScroll();
 
-        // Related searches filter the results and retype the query
+        // Pages: 10 results each, switched by the "a"s in the pager
+        var TOTAL = results.length;
+        var pageCount = Math.max.apply(null, Array.prototype.map.call(results, function (r) { return +r.dataset.page; }));
+        var currentPage = 1;
         var filterActive = false;
+        var pager = document.getElementById("pager");
+        var prevBtn = document.getElementById("pagerPrev");
+        var nextBtn = document.getElementById("pagerNext");
+        var pageBtns = document.querySelectorAll(".pw-page");
         var note = document.getElementById("filterNote");
         var count = document.getElementById("resultCount");
         var related = document.querySelectorAll(".related button");
+        var work = document.getElementById("work");
+
+        function refresh(animate) {
+          if (!animate || still) return;
+          results.forEach(function (r) {
+            if (r.hidden) return;
+            r.classList.remove("loaded");
+            r.classList.add("loading");
+          });
+          setTimeout(function () {
+            results.forEach(function (r) {
+              if (r.hidden) return;
+              r.classList.remove("loading");
+              void r.offsetWidth;
+              r.classList.add("loaded");
+            });
+          }, 420);
+        }
+
+        function showPage(n, animate) {
+          currentPage = n;
+          results.forEach(function (r) { r.hidden = +r.dataset.page !== n; });
+          pageBtns.forEach(function (b) {
+            if (+b.dataset.page === n) b.setAttribute("aria-current", "page");
+            else b.removeAttribute("aria-current");
+          });
+          prevBtn.hidden = n === 1;
+          nextBtn.hidden = n === pageCount;
+          count.textContent = n === 1
+            ? "About " + TOTAL + " results, all written by Shubham"
+            : "Page " + n + " of about " + TOTAL + " results";
+          refresh(animate);
+        }
+        function goTo(n) {
+          showPage(n, true);
+          work.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+        }
+        pageBtns.forEach(function (b) {
+          b.addEventListener("click", function () { if (+b.dataset.page !== currentPage) goTo(+b.dataset.page); });
+        });
+        prevBtn.addEventListener("click", function () { goTo(currentPage - 1); });
+        nextBtn.addEventListener("click", function () { goTo(currentPage + 1); });
+        showPage(1, false);
+
+        // People also search for: filters across every page and retypes the query
         related.forEach(function (btn) {
           btn.addEventListener("click", function () {
             applyFilter(btn.dataset.filter, btn.dataset.q);
             related.forEach(function (b) { b.setAttribute("aria-pressed", b === btn && btn.dataset.filter !== "all" ? "true" : "false"); });
-            document.getElementById("work").scrollIntoView({ behavior: still ? "auto" : "smooth" });
+            work.scrollIntoView({ behavior: still ? "auto" : "smooth" });
           });
         });
         function applyFilter(tag, q) {
+          filterActive = tag !== "all";
+          typeInto(barQuery, q, 28);
+          if (!filterActive) {
+            note.hidden = true;
+            pager.hidden = false;
+            showPage(1, true);
+            return;
+          }
           var shown = 0;
           results.forEach(function (r) {
-            var match = tag === "all" || r.dataset.tags === tag;
+            var match = r.dataset.tags.split(" ").indexOf(tag) !== -1;
             r.hidden = !match;
             if (match) shown++;
           });
-          filterActive = tag !== "all";
-          count.textContent = filterActive
-            ? "About " + shown + " result" + (shown === 1 ? "" : "s") + " for “" + q + "”"
-            : "About 6 results, all written by Shubham";
-          if (filterActive) {
-            note.hidden = false;
-            note.innerHTML = 'Showing one kind of work. <button type="button" id="clearFilter">Show all 6 results</button>';
-            document.getElementById("clearFilter").addEventListener("click", function () {
-              applyFilter("all", defaultQuery);
-              related.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-            });
-          } else {
-            note.hidden = true;
-          }
-          typeInto(barQuery, q, 28);
+          pager.hidden = true;
+          count.textContent = "About " + shown + " result" + (shown === 1 ? "" : "s") + " for \u201c" + q + "\u201d";
+          note.hidden = false;
+          note.innerHTML = 'Showing one kind of work from every page. <button type="button" id="clearFilter">Show all ' + TOTAL + ' results</button>';
+          document.getElementById("clearFilter").addEventListener("click", function () {
+            applyFilter("all", defaultQuery);
+            related.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          });
+          refresh(true);
         }
       })();
     </script>
