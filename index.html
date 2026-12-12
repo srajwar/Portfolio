@@ -6,7 +6,7 @@
     <title>Shubham Rajwar | Content Strategist and SEO Writer</title>
     <meta
       name="description"
-      content="Shubham Rajwar is a content strategist and SEO writer with 3+ years in SEO, AEO and technical writing. Open to full-time roles in Delhi NCR, remote or hybrid."
+      content="Shubham Rajwar is a content strategist and SEO writer with 4+ years in SEO, AEO and technical writing. Open to full-time roles in Delhi NCR, remote or hybrid."
     />
     <link rel="canonical" href="https://srajwar.github.io/Portfolio/" />
     <meta name="author" content="Shubham Rajwar" />
@@ -25,10 +25,8 @@
 
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23ffe45c'%3ESR%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a5fd6'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23ffffff'%3ESR%3C/text%3E%3C/svg%3E"
     />
-    <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
 
     <script>
       (function () {
@@ -67,34 +65,23 @@
     </script>
 
     <style>
-      @font-face {
-        font-family: "Instrument Sans";
-        src: url("fonts/instrument-sans.woff2") format("woff2");
-        font-weight: 400 600;
-        font-display: swap;
-      }
-      @font-face {
-        font-family: "Newsreader";
-        src: url("fonts/newsreader.woff2") format("woff2");
-        font-weight: 400 600;
-        font-display: swap;
-      }
 
       :root {
         --bg: #ffffff;
         --surface: #ffffff;
-        --soft: #f3f5f9;
-        --ink: #14213d;
-        --text: #2f3a4f;
-        --muted: #5f6b80;
-        --link: #1a4fd0;
-        --url: #2a6b45;
-        --rule: #e2e6ee;
-        --mark: #ffe45c;
-        --skel: #e9edf3;
-        --shadow: 0 2px 6px rgba(20, 33, 61, 0.08), 0 8px 24px rgba(20, 33, 61, 0.06);
-        --serif: "Newsreader", Georgia, serif;
-        --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --soft: #f1f3f4;
+        --ink: #202124;
+        --text: #3c4043;
+        --muted: #5f6368;
+        --link: #1a0dab;
+        --accent: #1a5fd6;
+        --url: #4d5156;
+        --rule: #dadce0;
+        --mark: #d2e3fc;
+        --skel: #e8eaed;
+        --shadow: 0 1px 6px rgba(32, 33, 36, 0.18);
+        --serif: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        --sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
         --p: 0;
         color-scheme: light;
       }
@@ -167,17 +154,16 @@
       }
 
       .wordmark {
-        font-family: var(--serif);
-        font-weight: 500;
+        font-family: var(--sans);
+        font-weight: 700;
         color: var(--ink);
-        letter-spacing: -0.02em;
+        letter-spacing: -0.035em;
         text-decoration: none;
         line-height: 1;
         white-space: nowrap;
       }
       .wordmark span {
-        background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 88% / 100% 0.28em;
-        padding: 0 0.04em;
+        color: var(--accent);
       }
 
       .search-box {
@@ -237,9 +223,9 @@
         border-color: var(--muted);
       }
       .button.primary {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: var(--bg);
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
       }
       .button.primary:hover {
         opacity: 0.9;
@@ -303,7 +289,7 @@
           box-shadow 0.2s ease;
       }
       .omni .search-box:hover {
-        box-shadow: 0 2px 10px rgba(20, 33, 61, 0.14);
+        box-shadow: 0 2px 10px rgba(32, 33, 36, 0.14);
       }
       .omni.open .search-box {
         border-radius: 24px 24px 0 0;
@@ -337,7 +323,7 @@
         inset: 0 0 auto 0;
         height: 100%;
         border-radius: 24px 24px 0 0;
-        box-shadow: 0 4px 18px rgba(20, 33, 61, 0.16);
+        box-shadow: 0 4px 18px rgba(32, 33, 36, 0.16);
         opacity: 0;
         pointer-events: none;
       }
@@ -352,7 +338,7 @@
         z-index: 1;
         background: var(--surface);
         border-radius: 0 0 24px 24px;
-        box-shadow: 0 12px 24px rgba(20, 33, 61, 0.16);
+        box-shadow: 0 12px 24px rgba(32, 33, 36, 0.16);
         padding: 0 0 0.75rem;
         visibility: hidden;
         opacity: 0;
@@ -534,7 +520,7 @@
         bottom: 0;
         height: 3px;
         border-radius: 3px 3px 0 0;
-        background: var(--ink);
+        background: var(--accent);
         transform: scaleX(0);
         transition: transform 0.25s ease;
       }
@@ -830,7 +816,7 @@
         top: 0;
         width: 2px;
         height: 100%;
-        background: var(--ink);
+        background: var(--accent);
         transform-origin: top;
         transform: scaleY(var(--progress, 1));
       }
@@ -855,10 +841,10 @@
         transition: background 0.3s ease;
       }
       .job.reached::before {
-        background: var(--ink);
+        background: var(--accent);
       }
       .job:first-child.reached::before {
-        background: var(--mark);
+        background: #34a853;
       }
       .job time {
         display: block;
@@ -1015,7 +1001,7 @@
       }
       .tool:hover {
         border-color: color-mix(in srgb, var(--rule) 40%, var(--link));
-        box-shadow: 0 6px 18px rgba(20, 33, 61, 0.08);
+        box-shadow: 0 6px 18px rgba(32, 33, 36, 0.08);
       }
       .tool:hover .tool-icon {
         transform: scale(1.18) rotate(-3deg);
@@ -1045,6 +1031,320 @@
         .js .serp .block.view-on { animation: none; }
         .tool-icon { transition: none; }
       }
+
+      /* AI Overview */
+      .aio {
+        container-type: inline-size;
+        display: grid;
+        gap: 1.25rem;
+        padding: 1.25rem 1.25rem 1rem;
+        margin: 0 0 2.25rem;
+        border: 1px solid var(--rule);
+        border-radius: 18px;
+        background: linear-gradient(180deg, #f7f9ff 0%, #ffffff 140px);
+        grid-template-columns: minmax(0, 1fr);
+      }
+      @media (min-width: 1180px) {
+        .aio { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+      }
+      .aio-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 0.75rem;
+        font-size: 0.95rem;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .aio-label svg { width: 22px; height: 22px; }
+      .aio-lead-wrap { position: relative; }
+      .aio-lead {
+        margin: 0 0 1rem;
+        font-size: 1.02rem;
+        line-height: 1.7;
+        color: var(--ink);
+      }
+      .aio-lead mark {
+        background: #d6e4ff;
+        color: inherit;
+        padding: 0.05em 0.15em;
+        border-radius: 4px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+      .aio-ghost {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .aio-typing .aio-lead:not(.aio-ghost) { opacity: 0; }
+      .aio-typing:focus-within .aio-lead:not(.aio-ghost) { opacity: 1; }
+      .aio-typing:focus-within .aio-ghost { display: none; }
+      .aio-ghost .aio-cite.pending { visibility: hidden; }
+      .aio-cite {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.1rem 0.5rem 0.1rem 0.2rem;
+        border-radius: 999px;
+        background: #eef1f6;
+        color: var(--muted);
+        font-size: 0.74rem;
+        line-height: 1.5;
+        text-decoration: none;
+        vertical-align: 0.1em;
+        white-space: nowrap;
+      }
+      .aio-cite:hover { background: #e2e7f0; color: var(--ink); }
+      .aio-fav {
+        display: inline-grid;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #b8202e;
+        color: #fff;
+        font-size: 0.6rem;
+        font-weight: 700;
+      }
+      .aio-chips {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: 0 0 1.25rem;
+        padding-bottom: 2px;
+      }
+      .aio-chip {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.5rem 0.9rem;
+        border: 0;
+        border-radius: 999px;
+        background: #eef1f6;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+      .aio-chip svg { width: 16px; height: 16px; color: var(--muted); }
+      .aio-chip:hover, .aio-chip[aria-pressed="true"] { background: #dfe6f3; }
+      .aio-body h3 {
+        font: 600 1.12rem/1.3 var(--sans);
+        color: var(--ink);
+        margin: 0 0 0.6rem;
+      }
+      .aio-list {
+        margin: 0 0 0.9rem;
+        padding-left: 1.2rem;
+      }
+      .aio-list li {
+        margin-bottom: 0.7rem;
+        line-height: 1.65;
+        border-radius: 6px;
+        transition: background 0.4s ease;
+      }
+      .aio-list li b { color: var(--ink); }
+      .aio-list li.hl { background: #fff4bf; }
+      .aio-note { font-size: 0.92rem; color: var(--muted); margin: 0; }
+      .js .aio-body.clamped {
+        max-height: 9.5rem;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(#000 45%, transparent);
+        mask-image: linear-gradient(#000 45%, transparent);
+      }
+      .aio-more {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        width: 100%;
+        margin-top: 0.75rem;
+        padding: 0.7rem;
+        border: 1px solid #c9d7f5;
+        border-radius: 999px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        cursor: pointer;
+      }
+      .aio-more svg { width: 16px; height: 16px; color: var(--link); transition: transform 0.25s ease; }
+      .aio-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .aio-sources {
+        align-self: start;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        background: #fff;
+        padding: 0.4rem 0;
+      }
+      .aio-src-title {
+        margin: 0;
+        padding: 0.55rem 1rem 0.35rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .aio-sources ul { list-style: none; margin: 0; padding: 0; }
+      .aio-sources li + li { border-top: 1px solid var(--rule); }
+      .aio-sources a {
+        display: grid;
+        gap: 0.2rem;
+        padding: 0.7rem 1rem;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .aio-sources a:hover strong { color: var(--link); text-decoration: underline; }
+      .aio-src-site { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--ink); }
+      .aio-sources strong { font-weight: 500; font-size: 0.92rem; line-height: 1.35; color: var(--ink); }
+      .aio-src-desc {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        color: var(--muted);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .js .aio-sources:not(.open) .aio-extra { display: none; }
+      .aio-all {
+        display: block;
+        margin: 0.3rem auto 0.4rem;
+        padding: 0.45rem 1rem;
+        border: 0;
+        border-radius: 999px;
+        background: #eef1f6;
+        font: inherit;
+        font-size: 0.85rem;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      /* Skills, shown like product carousels */
+      .sk-group { margin-bottom: 1.75rem; }
+      .sk-group-2 { padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+      .sk-head { display: flex; align-items: center; justify-content: space-between; }
+      .sk-title { font: 500 1.25rem/1.3 var(--sans); color: var(--ink); margin: 0 0 1rem; }
+      .sk-head .sk-title { margin: 0; }
+      .sk-head { margin-bottom: 1rem; }
+      .sk-sub { font-size: 0.85rem; color: var(--muted); font-weight: 400; margin-left: 0.35rem; }
+      .sk-collapse {
+        display: grid; place-items: center;
+        width: 36px; height: 36px; border: 0; border-radius: 50%;
+        background: #eef1f6; color: var(--ink); cursor: pointer;
+      }
+      .sk-collapse svg { width: 18px; height: 18px; transition: transform 0.25s ease; }
+      .sk-collapse[aria-expanded="false"] svg { transform: rotate(180deg); }
+      .sk-row { position: relative; }
+      .sk-track {
+        list-style: none;
+        margin: 0;
+        padding: 0 0 0.5rem;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 168px;
+        gap: 1.1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+      }
+      .sk-track::-webkit-scrollbar { display: none; }
+      .sk-card { scroll-snap-align: start; font-size: 0.86rem; color: var(--muted); }
+      .sk-img {
+        position: relative;
+        display: grid;
+        place-items: center;
+        height: 108px;
+        border-radius: 12px;
+        background: var(--soft);
+        margin-bottom: 0.65rem;
+        overflow: hidden;
+      }
+      .sk-img svg { width: 46px; height: 46px; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .sk-card:hover .sk-img svg { transform: scale(1.15); }
+      .sk-badge {
+        position: absolute; left: 6px; bottom: 6px;
+        display: inline-flex; align-items: center; gap: 0.2rem;
+        padding: 0.15rem 0.45rem 0.15rem 0.3rem;
+        border-radius: 6px; background: #fff;
+        font-size: 0.72rem; color: var(--ink);
+        box-shadow: 0 1px 3px rgba(32, 33, 36, 0.15);
+      }
+      .sk-badge svg { width: 12px; height: 12px; }
+      .sk-card h4 {
+        margin: 0 0 0.35rem;
+        font: 400 0.98rem/1.45 var(--sans);
+        color: var(--ink);
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .sk-price { margin: 0 0 0.3rem; font-weight: 700; color: var(--ink); font-size: 0.86rem; }
+      .sk-src { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.2rem; }
+      .sk-logo {
+        display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 4px;
+        color: #fff; font-size: 0.6rem; font-weight: 700;
+      }
+      .sk-note { margin: 0; }
+      .sk-nav {
+        position: absolute; top: 33px; z-index: 2;
+        display: grid; place-items: center;
+        width: 44px; height: 44px; border-radius: 50%;
+        border: 1px solid var(--rule); background: #fff; color: var(--ink);
+        box-shadow: 0 2px 8px rgba(32, 33, 36, 0.12);
+        cursor: pointer;
+      }
+      .sk-nav svg { width: 18px; height: 18px; }
+      .sk-next { right: -10px; }
+      .sk-prev { left: -10px; }
+      @media (prefers-reduced-motion: reduce) {
+        .sk-track { scroll-behavior: auto; }
+        .sk-img svg, .aio-list li { transition: none; }
+      }
+
+      /* Email chooser: mailto alone does nothing without a mail app */
+      .mail-menu {
+        position: fixed;
+        z-index: 50;
+        min-width: 240px;
+        padding: 0.4rem;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 12px 32px rgba(32, 33, 36, 0.18);
+        font-size: 0.92rem;
+      }
+      .mail-menu[hidden] { display: none; }
+      .mail-menu p {
+        margin: 0;
+        padding: 0.45rem 0.7rem 0.35rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .mail-menu a, .mail-menu button {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border: 0;
+        border-radius: 9px;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .mail-menu a:hover, .mail-menu button:hover, .mail-menu a:focus-visible, .mail-menu button:focus-visible {
+        background: var(--soft);
+        outline: none;
+      }
+      .mail-menu .mm-ico {
+        display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px;
+        color: #fff; font-size: 0.7rem; font-weight: 700; flex: none;
+      }
+      .mail-menu .mm-status { padding: 0.3rem 0.7rem 0.4rem; color: var(--url); font-size: 0.8rem; }
 
       /* People also search for */
       .related {
@@ -1107,8 +1407,8 @@
       }
       .pw-fixed,
       .pw-a {
-        font: 500 2.5rem/1 var(--serif);
-        letter-spacing: -0.02em;
+        font: 700 2.4rem/1 var(--sans);
+        letter-spacing: -0.04em;
         color: var(--ink);
       }
       .pw-page {
@@ -1139,8 +1439,7 @@
         cursor: default;
       }
       .pw-page[aria-current="page"] .pw-a {
-        color: var(--ink);
-        background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 85% / 100% 0.3em;
+        color: #ea4335;
         transform: none;
       }
       .pw-page[aria-current="page"] .pw-n {
@@ -1186,72 +1485,337 @@
         text-underline-offset: 3px;
       }
 
-      /* Knowledge panel */
+      /* Entity header: the top of a search for a person */
+      .entity {
+        grid-column: 1 / -1;
+        padding-bottom: 1.6rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .ent-head h1 {
+        font: 400 clamp(1.7rem, 3vw, 2.1rem)/1.15 var(--sans);
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+      .ent-sub {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin-top: 0.25rem;
+      }
+      .ent-media {
+        display: grid;
+        grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 0.75rem;
+        margin-top: 1.1rem;
+      }
+      .js .serp:not([data-active="work"]) .ent-media {
+        display: none;
+      }
+      .ent-collage {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 3px;
+        border-radius: 18px;
+        overflow: hidden;
+        min-height: 300px;
+      }
+      .ent-photo {
+        grid-row: 1 / 3;
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 30% 25%, #e8f0fe 0, #d2e3fc 45%, #aecbfa 100%);
+        color: var(--accent);
+        font: 700 clamp(3rem, 7vw, 5.2rem)/1 var(--sans);
+        letter-spacing: -0.04em;
+      }
+      .ent-photo small,
+      .ent-shot small {
+        position: absolute;
+        left: 0.75rem;
+        bottom: 0.65rem;
+        font: 500 0.74rem/1.2 var(--sans);
+        letter-spacing: 0;
+        color: #fff;
+        background: rgba(32, 33, 36, 0.62);
+        padding: 0.25rem 0.5rem;
+        border-radius: 6px;
+      }
+      .ent-shot {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        text-decoration: none;
+        padding: 0.85rem 0.9rem 2.2rem;
+        transition: filter 0.2s ease;
+      }
+      .ent-shot:hover {
+        filter: brightness(0.96);
+      }
+      .ent-shot-serp {
+        background: #fff;
+        box-shadow: inset 0 0 0 1px var(--rule);
+      }
+      .ent-shot-serp .u {
+        display: block;
+        font-size: 0.68rem;
+        color: var(--url);
+      }
+      .ent-shot-serp .t {
+        display: block;
+        font-size: 0.86rem;
+        line-height: 1.25;
+        color: var(--link);
+        margin: 0.2rem 0 0.45rem;
+      }
+      .ent-shot-serp i,
+      .ent-shot-code i {
+        display: block;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--skel);
+        margin-top: 5px;
+      }
+      .ent-shot-code {
+        background: #202124;
+        font: 0.72rem/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        color: #e8eaed;
+      }
+      .ent-shot-code .k { color: #8ab4f8; }
+      .ent-shot-code .s { color: #81c995; }
+      .ent-shot-code .c { color: #9aa0a6; }
+      .ent-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--soft);
+        text-decoration: none;
+        color: var(--text);
+        transition: background-color 0.2s ease;
+      }
+      .ent-card:hover {
+        background: #e8eaed;
+      }
+      .ent-thumb {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        background: linear-gradient(135deg, #a50e0e 0%, #d93025 55%, #f28b82 100%);
+        color: #fff;
+        padding: 0.8rem 0.9rem;
+        display: flex;
+        align-items: flex-end;
+        font: 700 1.05rem/1.15 var(--sans);
+        letter-spacing: -0.01em;
+      }
+      .ent-thumb b {
+        position: absolute;
+        top: 0.7rem;
+        right: 0.7rem;
+        font: 700 0.7rem/1 var(--sans);
+        background: #fff;
+        color: #a50e0e;
+        padding: 0.3rem 0.45rem;
+        border-radius: 999px;
+      }
+      .ent-card-body {
+        padding: 0.8rem 0.9rem 0.9rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        flex: 1;
+      }
+      .ent-src {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.78rem;
+        color: var(--ink);
+      }
+      .ent-src .fav {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #a50e0e;
+        color: #fff;
+        font: 700 0.6rem/16px var(--sans);
+        text-align: center;
+      }
+      .ent-card-title {
+        font-size: 0.92rem;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+      .ent-when {
+        margin-top: auto;
+        font-size: 0.76rem;
+        color: var(--muted);
+      }
+      .ent-tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 0.75rem;
+      }
+      .ent-tile {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        border-radius: 18px;
+        background: var(--soft);
+        padding: 0.85rem 0.95rem;
+        color: var(--text);
+        text-decoration: none;
+        min-height: 120px;
+        transition: background-color 0.2s ease;
+      }
+      a.ent-tile:hover {
+        background: #e8eaed;
+      }
+      .ent-tile .lab {
+        font-size: 0.82rem;
+        color: var(--ink);
+        margin-bottom: auto;
+      }
+      .ent-tile strong {
+        font: 400 1.35rem/1.2 var(--sans);
+        color: var(--ink);
+        padding-top: 1.2rem;
+      }
+      .ent-tile .sm {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .ent-tile.wide {
+        grid-column: 1 / -1;
+        min-height: 0;
+      }
+      .ent-tile.wide strong {
+        font-size: 1rem;
+        padding-top: 0.35rem;
+      }
+      .ent-clients {
+        display: flex;
+        gap: 0.35rem;
+        margin-top: 0.6rem;
+      }
+      .ent-clients span {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        color: var(--ink);
+        font: 700 0.72rem/1 var(--sans);
+        box-shadow: inset 0 0 0 1px var(--rule);
+      }
+      .ent-clients .more {
+        background: #dadce0;
+        box-shadow: none;
+        font-weight: 600;
+      }
+
+      /* About: the knowledge panel. It scrolls with the page, like a search page does */
       .panel {
-        position: sticky;
-        top: 128px;
-        border: 1px solid var(--rule);
+        padding-left: clamp(1.25rem, 2.5vw, 2rem);
+        border-left: 1px solid var(--rule);
+        height: 100%;
+      }
+      .about-title {
+        font: 400 1.3rem/1.3 var(--sans);
+        color: var(--ink);
+        margin-bottom: 0.6rem;
+      }
+      .about-text {
+        font-size: 0.97rem;
+        line-height: 1.6;
+        color: var(--text);
+        margin-bottom: 1rem;
+      }
+      .about-text a {
+        color: var(--link);
+      }
+      .facts {
         border-radius: 16px;
         overflow: hidden;
-        background: var(--surface);
-      }
-      .panel-head {
-        padding: 1.4rem 1.4rem 1.1rem;
-        border-bottom: 1px solid var(--rule);
         display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 1rem;
-        align-items: center;
+        gap: 2px;
+        font-size: 0.9rem;
       }
-      .panel h1 {
-        font: 500 1.9rem/1.1 var(--serif);
-        color: var(--ink);
-        letter-spacing: -0.015em;
+      .facts div {
+        display: grid;
+        grid-template-columns: 7.2rem 1fr;
+        gap: 0.75rem;
+        background: var(--soft);
+        padding: 0.8rem 1rem;
       }
-      .panel .role {
+      .facts dt {
         color: var(--muted);
-        margin-top: 0.3rem;
-        font-size: 0.95rem;
       }
-      .monogram {
-        width: 64px;
-        height: 64px;
+      .facts dd {
+        color: var(--ink);
+      }
+      .facts dd a {
+        color: inherit;
+        text-decoration: underline dotted;
+        text-underline-offset: 4px;
+      }
+      .facts dd a:hover {
+        color: var(--link);
+      }
+      .facts-note {
+        text-align: right;
+        font-size: 0.76rem;
+        color: var(--muted);
+        margin: 0.5rem 0 1.4rem;
+        padding-bottom: 1.2rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .profiles {
+        list-style: none;
+        display: flex;
+        gap: 1.6rem;
+        flex-wrap: wrap;
+      }
+      .profiles a,
+      .profiles button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        font: 400 0.85rem/1.2 var(--sans);
+        color: var(--ink);
+        text-decoration: none;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      .profiles .ic {
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         display: grid;
         place-items: center;
-        background: var(--ink);
-        color: var(--mark);
-        font: 500 1.5rem/1 var(--serif);
+        border: 1px solid var(--rule);
+        background: #fff;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
-      .panel-actions {
-        display: flex;
-        gap: 0.5rem;
-        padding: 1rem 1.4rem;
-        border-bottom: 1px solid var(--rule);
-        flex-wrap: wrap;
+      .profiles a:hover .ic,
+      .profiles button:hover .ic {
+        transform: scale(1.08);
+        box-shadow: var(--shadow);
       }
-      .panel-actions .button {
-        flex: 1;
+      .profiles svg {
+        width: 22px;
+        height: 22px;
       }
-      .panel-body {
-        padding: 1.1rem 1.4rem 1.3rem;
-        font-size: 0.93rem;
-      }
-      .panel-body > p {
-        margin-bottom: 1rem;
-      }
-      .panel-body dl {
-        display: grid;
-        gap: 0.45rem;
-      }
-      .panel-body dl div {
-        display: grid;
-        grid-template-columns: 7.5rem 1fr;
-        gap: 0.75rem;
-      }
-      .panel-body dt {
-        color: var(--ink);
-        font-weight: 600;
+      .copy-status {
+        min-height: 1.4em;
+        font-size: 0.85rem;
+        color: var(--url);
+        margin-top: 0.75rem;
       }
       .open-badge {
         display: inline-flex;
@@ -1278,105 +1842,46 @@
           box-shadow: 0 0 0 8px transparent;
         }
       }
-      .copy-status {
-        min-height: 1.4em;
-        font-size: 0.85rem;
-        color: var(--url);
-        padding: 0 1.4rem 1rem;
-        margin-top: -0.5rem;
-      }
-
       /* Contact */
       .contact-card {
-        background: var(--ink);
-        color: color-mix(in srgb, var(--bg) 80%, var(--ink));
-        border-radius: 18px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--rule);
+        border-radius: 12px;
         padding: clamp(1.5rem, 4vw, 2.25rem);
       }
       .contact-card h2 {
-        font: 500 clamp(1.7rem, 4vw, 2.3rem)/1.15 var(--serif);
-        color: var(--bg);
-        margin-bottom: 0.75rem;
+        font: 400 clamp(1.5rem, 3.6vw, 2rem)/1.2 var(--sans);
+        color: var(--ink);
+        margin: 0 0 0.75rem;
       }
-      .contact-card a.mail {
+      .contact-card p {
+        margin: 0 0 1rem;
+        max-width: 60ch;
+      }
+      .contact-card .mail {
         display: inline-block;
-        margin: 1.1rem 0 1.25rem;
-        font: 500 clamp(1.2rem, 3.4vw, 1.6rem) var(--serif);
-        color: var(--bg);
-        text-decoration-color: var(--mark);
-        text-decoration-thickness: 2px;
-        text-underline-offset: 6px;
+        margin: 0 0 1.25rem;
+        font: 400 clamp(1.1rem, 3vw, 1.35rem) var(--sans);
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 4px;
         overflow-wrap: anywhere;
-      }
-      .contact-card .button {
-        background: var(--mark);
-        border-color: var(--mark);
-        color: #14213d;
-      }
-      .contact-card .button.ghost {
-        background: transparent;
-        color: var(--bg);
-        border-color: color-mix(in srgb, var(--bg) 40%, transparent);
       }
       .contact-card .actions {
         display: flex;
         flex-wrap: wrap;
         gap: 0.6rem;
       }
-      .contact-card :focus-visible {
-        outline-color: var(--mark);
+      .contact-card .button {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
       }
-
-      .site-footer {
-        background: var(--soft);
-        border-top: 1px solid var(--rule);
-        font-size: 0.88rem;
-        color: var(--muted);
-      }
-      .site-footer .row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem 1.5rem;
-        padding: 0.9rem clamp(1rem, 3vw, 2rem);
-        padding-left: calc(clamp(1rem, 3vw, 2rem) + 170px + 1.5rem + 0.9rem);
-      }
-      .site-footer .row + .row {
-        border-top: 1px solid var(--rule);
-      }
-      .site-footer strong {
-        color: var(--ink);
-        font-weight: 600;
-      }
-      .site-footer a {
-        color: var(--link);
-        text-decoration: none;
-      }
-      .site-footer a:hover {
-        text-decoration: underline;
-      }
-      .site-footer .location {
-        align-items: center;
-      }
-      .site-footer .country {
-        padding-right: 1.25rem;
-        border-right: 1px solid var(--rule);
-      }
-      .site-footer .place {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-      .site-footer .dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--muted);
-      }
-      .site-footer .links a {
-        color: var(--muted);
-      }
-      .site-footer .copy {
-        margin-left: auto;
+      .contact-card .button.ghost {
+        background: var(--surface);
+        color: var(--accent);
+        border-color: var(--rule);
       }
 
       /* Responsive */
@@ -1402,11 +1907,44 @@
         .serp > aside {
           order: -1;
         }
+        .entity {
+          order: -2;
+        }
         .panel {
-          position: static;
+          border-left: 0;
+          padding-left: 0;
+        }
+        .ent-media {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .ent-collage {
+          grid-column: 1 / -1;
+          min-height: 240px;
         }
       }
       @media (max-width: 640px) {
+        .ent-media {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .ent-collage {
+          grid-template-columns: 1fr 1fr;
+          min-height: 220px;
+        }
+        .ent-shot {
+          padding: 0.6rem 0.65rem 2rem;
+        }
+        .ent-shot-code {
+          font-size: 0.6rem;
+        }
+        .ent-shot-serp .t {
+          font-size: 0.76rem;
+        }
+        .ent-thumb {
+          aspect-ratio: 16 / 7;
+        }
+        .ent-tile {
+          min-height: 104px;
+        }
         main [id] {
           scroll-margin-top: 170px;
         }
@@ -1462,7 +2000,7 @@
         .home,
         .related,
         .bar-actions,
-        .panel-actions {
+        .profiles {
           display: none;
         }
       }
@@ -1521,6 +2059,7 @@
           </div>
           <div class="home-actions">
             <a class="button" href="#results">See results</a>
+            <a class="button lucky" href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener" title="Skip the list and open his best-performing blog">I'm Feeling Lucky</a>
             <a class="button" href="mailto:shubhamrajwar05@gmail.com">Email Shubham</a>
           </div>
           <a class="scroll-cue" href="#results">
@@ -1531,12 +2070,139 @@
       </section>
 
       <div class="serp" id="results">
+        <!-- ENTITY HEADER: what a search for a person shows first -->
+        <section class="entity" aria-labelledby="ent-name">
+          <div class="ent-head">
+            <h1 id="ent-name">Shubham Rajwar</h1>
+            <p class="ent-sub">Content strategist and SEO writer</p>
+          </div>
+          <div class="ent-media">
+            <div class="ent-collage">
+              <div class="ent-photo" role="img" aria-label="Shubham Rajwar's initials">SR<small>Noida, Uttar Pradesh</small></div>
+              <a class="ent-shot ent-shot-serp" href="#work" aria-label="Search results he has written, see Work">
+                <span class="u">sharda.ac.in › blog</span>
+                <span class="t">Top BBA Colleges in Delhi NCR</span>
+                <i style="width: 92%"></i><i style="width: 78%"></i><i style="width: 55%"></i>
+                <small>University blogs</small>
+              </a>
+              <a class="ent-shot ent-shot-code" href="#experience" aria-label="Technical writing at JavaTpoint, see Experience">
+                <span class="c"># 100+ tutorials</span><br />
+                <span class="k">for</span> topic <span class="k">in</span> [<span class="s">"Python"</span>, <span class="s">"Java"</span>,<br />
+                &nbsp;&nbsp;<span class="s">"C/C++"</span>, <span class="s">"SQL"</span>]:<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;write(topic)
+                <small>JavaTpoint</small>
+              </a>
+            </div>
+            <a class="ent-card" href="https://www.sharda.ac.in/blog/top-mba-colleges-in-india/" target="_blank" rel="noopener">
+              <span class="ent-thumb" aria-hidden="true"><b>GEO</b>Top MBA Colleges in India 2026</span>
+              <span class="ent-card-body">
+                <span class="ent-src"><span class="fav" aria-hidden="true">S</span>Sharda University</span>
+                <span class="ent-card-title">Top MBA Colleges in India 2026: NIRF Rankings, Fees &amp; Placements</span>
+                <span class="ent-when">GEO blog, 2026<span class="sr-only"> (opens in a new tab)</span></span>
+              </span>
+            </a>
+            <div class="ent-tiles">
+              <div class="ent-tile"><span class="lab">Age</span><strong>24 years</strong><span class="sm">Noida, India</span></div>
+              <a class="ent-tile" href="#experience"><span class="lab">Experience</span><strong>4+ years</strong><span class="sm">Since Dec 2022</span></a>
+              <a class="ent-tile wide" href="#experience">
+                <span class="lab">Current role</span>
+                <strong>Growthtrack Info Tech</strong>
+                <span class="sm">Content Writer and SEO Strategist, since Sep 2024</span>
+                <span class="ent-clients" aria-label="University clients include SRM University-AP, BML Munjal University, Mahindra University, Shiv Nadar University and Sharda University">
+                  <span title="SRM University-AP" aria-hidden="true">SRM</span><span title="BML Munjal University" aria-hidden="true">BMU</span><span title="Mahindra University" aria-hidden="true">MU</span><span class="more" aria-hidden="true">+2</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+
         <div>
           <!-- WORK -->
           <section class="block" id="work" data-view="work" aria-labelledby="work-title" data-query="shubham rajwar published work">
             <h2 class="sr-only" id="work-title">Published work</h2>
             <p class="stats-line" id="resultCount">About 66 results, all written by Shubham</p>
             <p class="filter-note" id="filterNote" hidden></p>
+
+            <!-- AI OVERVIEW -->
+            <div class="aio" id="aio">
+              <div class="aio-main">
+                <p class="aio-label"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aioG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#7b5cff"/></linearGradient></defs><path fill="url(#aioG)" d="M12 2.5c.7 5.1 4.4 8.8 9.5 9.5-5.1.7-8.8 4.4-9.5 9.5-.7-5.1-4.4-8.8-9.5-9.5 5.1-.7 8.8-4.4 9.5-9.5z"/></svg><span>AI Overview</span></p>
+                <p class="aio-lead"><b>Shubham Rajwar</b> writes for search engines and AI answers at the same time. <mark>He builds pages that answer the query in the first few lines, so Google's AI Overviews, ChatGPT and Gemini have a clean passage to quote</mark>, and he's done it for university clients through AEO rewrites, content audits and GEO blogs at GrowthTrack. <a class="aio-cite" href="https://www.sharda.ac.in/blog/top-mba-colleges-in-india/" target="_blank" rel="noopener"><span class="aio-fav" aria-hidden="true">S</span>Sharda University +10</a></p>
+                <div class="aio-chips" role="group" aria-label="Ask about"><button type="button" class="aio-chip" data-term="aeo" data-q="shubham rajwar aeo experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h9a7 7 0 0 1 7 7"/></svg><span>AEO experience</span></button><button type="button" class="aio-chip" data-term="geo" data-q="shubham rajwar geo experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h9a7 7 0 0 1 7 7"/></svg><span>GEO experience</span></button><button type="button" class="aio-chip" data-term="aio" data-q="shubham rajwar aio experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h9a7 7 0 0 1 7 7"/></svg><span>AIO experience</span></button><button type="button" class="aio-chip" data-term="sxo" data-q="shubham rajwar sxo experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h9a7 7 0 0 1 7 7"/></svg><span>SXO experience</span></button></div>
+                <div class="aio-body" id="aioBody">
+                  <h3>What each one looks like in his work</h3>
+                  <ul class="aio-list">
+                    <li data-term="aeo"><b>AEO (answer engine optimisation):</b> he rewrites existing pages so the answer comes first and common questions get short, direct replies. These rewrites follow the content audits he runs for university clients. <a class="aio-cite" href="https://www.sharda.ac.in/blog/sharda-university-placement-record/" target="_blank" rel="noopener"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</a></li>
+                    <li data-term="geo"><b>GEO (generative engine optimisation):</b> 11 live blogs for Sharda University, written between July and September 2026. Each one is planned around the questions people type into ChatGPT and Gemini, and backs its claims with sources such as NIRF rankings. <a class="aio-cite" href="https://www.sharda.ac.in/blog/btech-artificial-intelligence-machine-learning-guide/" target="_blank" rel="noopener"><span class="aio-fav" aria-hidden="true">S</span>Sharda University +10</a></li>
+                    <li data-term="aio"><b>AIO (AI Overview optimisation):</b> clear headings, comparison tables and FAQ sections, so a single section still makes sense when an AI Overview quotes it on its own. <a class="aio-cite" href="https://www.sharda.ac.in/blog/best-colleges-mba-human-resource-management/" target="_blank" rel="noopener"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</a></li>
+                    <li data-term="sxo"><b>SXO (search experience optimisation):</b> every brief starts from search intent, so the reader gets the answer, a way to compare options and a clear next step on one page. <a class="aio-cite" href="https://www.sharda.ac.in/blog/top-bba-colleges-delhi-ncr/" target="_blank" rel="noopener"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</a></li>
+                  </ul>
+                  <p class="aio-note">He also built an SEO intelligence tool with Google AI Studio and the Claude API that replicates SERP analysis, keyword gap mapping and content generation workflows.</p>
+                </div>
+                <button type="button" class="aio-more" id="aioMore" aria-expanded="false" aria-controls="aioBody" hidden><span>Show more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              </div>
+              <div class="aio-sources">
+                <p class="aio-src-title">11 GEO blogs live on sharda.ac.in</p>
+                <ul id="aioSources">
+                <li><a href="https://www.sharda.ac.in/blog/top-mba-colleges-in-india/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>Top MBA Colleges in India 2026: NIRF Rankings, Fees &amp; Placements</strong>
+                  <span class="aio-src-desc">Compare the top MBA colleges in India by NIRF rankings, placements, fees, admissions and career outcomes. Find the right MBA and explore Sharda University&#x27;s programmes.</span>
+                </a></li>
+                <li><a href="https://www.sharda.ac.in/blog/btech-artificial-intelligence-machine-learning-guide/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>B.Tech. in Artificial Intelligence and Machine Learning: Eligibility, Scope &amp; Careers</strong>
+                  <span class="aio-src-desc">Planning a B.Tech. in Artificial Intelligence and Machine Learning? Get a clear look at eligibility, career scope, salaries and what a strong AI/ML programme should offer.</span>
+                </a></li>
+                <li><a href="https://www.sharda.ac.in/blog/master-of-business-administration-healthcare-management-course-guide/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>MBA in Healthcare Management: Scope, Eligibility &amp; Admission Process</strong>
+                  <span class="aio-src-desc">Explore all the essential details about the MBA in Healthcare Management course, including eligibility criteria, admission process, career scope and more.</span>
+                </a></li>
+                <li class="aio-extra"><a href="https://www.sharda.ac.in/blog/private-mba-colleges-with-good-placements/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>Private MBA Colleges with Good Placements: Top Options to Consider</strong>
+                  <span class="aio-src-desc">Compare private MBA colleges with good placements by average package, fees, top recruiters and ROI, with verified placement data.</span>
+                </a></li>
+                <li class="aio-extra"><a href="https://www.sharda.ac.in/blog/sharda-university-placement-record/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>Sharda University Placement Record: Complete Breakdown</strong>
+                  <span class="aio-src-desc">Discover the latest Sharda University&#x27;s placement record, including highest package, top recruiters and verified placement rates by programme, updated and sourced.</span>
+                </a></li>
+                <li class="aio-extra"><a href="https://www.sharda.ac.in/blog/ma-in-journalism-and-mass-communication-course-guide/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>MA in Journalism and Mass Communication: Eligibility, Subjects &amp; Career Options</strong>
+                  <span class="aio-src-desc">Explore MA in Journalism and Mass Communication eligibility, syllabus, fees and career scope. Compare top universities and start your application today.</span>
+                </a></li>
+                <li class="aio-extra"><a href="https://www.sharda.ac.in/blog/top-bba-colleges-delhi-ncr/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>Top 10 BBA Colleges in Delhi NCR 2026: Fees, Campus Life &amp; ROI</strong>
+                  <span class="aio-src-desc">Top 10 BBA colleges in Delhi NCR compared by fees, admissions, placements, specialisations and campus exposure to help you pick the right fit for 2026.</span>
+                </a></li>
+                <li class="aio-extra"><a href="https://www.sharda.ac.in/blog/sharda-university-recruiters-placement-guide/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>Sharda University Recruiters: Top Companies &amp; Placement Guide</strong>
+                  <span class="aio-src-desc">Discover Sharda University recruiters, eligibility, selection process and top hiring companies. Check verified placement stats and apply today.</span>
+                </a></li>
+                <li class="aio-extra"><a href="https://www.sharda.ac.in/blog/top-mba-in-healthcare-management-colleges/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>Top MBA in Healthcare Management Colleges: Eligibility &amp; Admission Process</strong>
+                  <span class="aio-src-desc">Explore the top MBA in Healthcare Management colleges in India, including their eligibility criteria, placements, rankings, scholarships and other key details.</span>
+                </a></li>
+                <li class="aio-extra"><a href="https://www.sharda.ac.in/blog/best-colleges-mba-human-resource-management/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>Comparing Best Colleges for MBA in Human Resource Management</strong>
+                  <span class="aio-src-desc">Compare the best colleges for MBA in Human Resource Management based on fees, placements, ROI and NIRF rank and make the right decision.</span>
+                </a></li>
+                <li class="aio-extra"><a href="https://www.sharda.ac.in/blog/best-private-mba-colleges-in-delhi/" target="_blank" rel="noopener">
+                  <span class="aio-src-site"><span class="aio-fav" aria-hidden="true">S</span>Sharda University</span>
+                  <strong>Private MBA Colleges in Delhi: Eligibility, Placements &amp; More</strong>
+                  <span class="aio-src-desc">Compare private MBA colleges in Delhi on placements, eligibility, campus life and industry exposure, with the top picks for 2026 admissions.</span>
+                </a></li>
+                </ul>
+                <button type="button" class="aio-all" id="aioAll" aria-expanded="false" hidden>Show all 11</button>
+              </div>
+            </div>
 
             <article class="result" data-page="1" data-tags="career engg seo">
               <div class="site">
@@ -2206,6 +2872,56 @@
           <!-- SKILLS -->
           <section class="block" id="skills" data-view="skills" aria-labelledby="skills-title" data-query="how does shubham rajwar work">
             <h2 class="sr-only" id="skills-title">Skills and process</h2>
+            <div class="sk-group">
+              <h3 class="sk-title">Popular skills <span class="sk-sub">from Shubham's résumé</span></h3>
+              <div class="sk-row">
+                <button type="button" class="sk-nav sk-prev" aria-label="Scroll back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                <ul class="sk-track" id="skRow1" tabindex="0" aria-label="Skills, scroll sideways">
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#1a4fd0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V9l7-5 7 5v10"/><path d="M9 19v-6h6v6"/></svg><span class="sk-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a4fd0" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Current role</span></div>
+                  <h4>Content Strategy &amp; Planning</h4><p class="sk-price">Multi-client delivery</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack</p><p class="sk-note">Keyword research to final draft</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#2a6b45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></div>
+                  <h4>SEO Content Writing</h4><p class="sk-price">66 samples on this page</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack &amp; more</p><p class="sk-note">Blogs and long-form guides</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#7b5cff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.3 3.7 7.4 8 8-4.3.6-7.4 3.7-8 8-.6-4.3-3.7-7.4-8-8 4.3-.6 7.4-3.7 8-8z"/></svg><span class="sk-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a4fd0" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Current role</span></div>
+                  <h4>AEO Optimisation</h4><p class="sk-price">11 GEO blogs live</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack</p><p class="sk-note">Answer-first intros and FAQs</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#d4590f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/><path d="M8 10.5h5"/></svg></div>
+                  <h4>Keyword Research &amp; SERP Analysis</h4><p class="sk-price">Keyword gap mapping</p><p class="sk-src"><span class="sk-logo" style="background:#ff7a00" aria-hidden="true">a</span>Ahrefs &amp; more</p><p class="sk-note">Feeds every content brief</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#0f7c8c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8.5 12 2 2 4-4"/><path d="M9 7h6"/></svg></div>
+                  <h4>Content Auditing</h4><p class="sk-price">Structured audits</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack</p><p class="sk-note">Followed by AEO rewrites</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#b4237a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div>
+                  <h4>Landing Page &amp; Email Copywriting</h4><p class="sk-price">Landing pages, emailers</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack</p><p class="sk-note">Written to brand guidelines</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#2a6b45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h5"/><path d="m14 18 1-4 5-5 3 3-5 5z"/></svg></div>
+                  <h4>Editing &amp; Proofreading</h4><p class="sk-price">Every piece edited</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack</p><p class="sk-note">Natural, student-advisory tone</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#0a66c2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></div>
+                  <h4>Social Media Marketing</h4><p class="sk-price">Instagram and LinkedIn</p><p class="sk-src"><span class="sk-logo" style="background:#5f6b80" aria-hidden="true">F</span>Freelance, D2C brands</p><p class="sk-note">Content calendars and copy</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#202124" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></div>
+                  <h4>Technical Writing</h4><p class="sk-price">100+ tutorials</p><p class="sk-src"><span class="sk-logo" style="background:#e2711d" aria-hidden="true">J</span>JavaTpoint</p><p class="sk-note">Python, Java, C/C++, SQL</p></li>
+                </ul>
+                <button type="button" class="sk-nav sk-next" aria-label="Scroll for more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <div class="sk-group sk-group-2">
+              <div class="sk-head"><h3 class="sk-title">Done on the job</h3><button type="button" class="sk-collapse" id="skCollapse" aria-expanded="true" aria-controls="skPanel2" aria-label="Hide this row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
+              <div id="skPanel2">
+              <div class="sk-row">
+                <button type="button" class="sk-nav sk-prev" aria-label="Scroll back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                <ul class="sk-track" id="skRow2" tabindex="0" aria-label="Skills, scroll sideways">
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#d4590f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span class="sk-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a4fd0" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Current role</span></div>
+                  <h4>Meta descriptions at scale</h4><p class="sk-price">50+ URLs per project</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack</p><p class="sk-note">Titles and descriptions</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#7b5cff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m8 13 3-3 2 2 3-3"/></svg></div>
+                  <h4>SEO intelligence tool</h4><p class="sk-price">SERP analysis, keyword gaps</p><p class="sk-src"><span class="sk-logo" style="background:#d97757" aria-hidden="true">C</span>Claude API &amp; AI Studio</p><p class="sk-note">Built on the side</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#1a4fd0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+                  <h4>Off-page blog campaigns</h4><p class="sk-price">Competitive education keywords</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack</p><p class="sk-note">For university clients</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#0f7c8c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+                  <h4>Infographic briefs</h4><p class="sk-price">For university clients</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack</p><p class="sk-note">Briefs for the design team</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#b4237a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+                  <h4>Website copy and product listings</h4><p class="sk-price">Personal care and healthcare</p><p class="sk-src"><span class="sk-logo" style="background:#5f6b80" aria-hidden="true">F</span>Freelance, D2C brands</p><p class="sk-note">Plus SEO blogs for wellness</p></li>
+                <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#2a6b45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+                  <h4>On-page SEO for tutorials</h4><p class="sk-price">Developer education</p><p class="sk-src"><span class="sk-logo" style="background:#e2711d" aria-hidden="true">J</span>JavaTpoint</p><p class="sk-note">Discoverability and reach</p></li>
+                </ul>
+                <button type="button" class="sk-nav sk-next" aria-label="Scroll for more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+              </div>
+            </div>
             <div class="featured">
               <p class="featured-label">Featured snippet</p>
               <h3>How Shubham takes a piece from idea to live page</h3>
@@ -2217,33 +2933,6 @@
                 <li><span><b>Iterate</b> by reviewing performance and refreshing what slips.</span></li>
               </ol>
             </div>
-            <div class="skill-grid">
-              <div>
-                <h4>Strategy</h4>
-                <ul>
-                  <li>Keyword research and intent mapping</li>
-                  <li>Topic clusters and briefs</li>
-                  <li>Content audits and refresh plans</li>
-                </ul>
-              </div>
-              <div>
-                <h4>Writing</h4>
-                <ul>
-                  <li>Long-form SEO blogs and guides</li>
-                  <li>Landing page and website copy</li>
-                  <li>Emailers and social copy</li>
-                  <li>Technical tutorials</li>
-                </ul>
-              </div>
-              <div>
-                <h4>SEO and AI search</h4>
-                <ul>
-                  <li>AEO rewrites</li>
-                  <li>Metadata at scale</li>
-                  <li>Claude and Gemini API workflows</li>
-                </ul>
-              </div>
-            </div>
           </section>
 
           <!-- TOOLS -->
@@ -2252,9 +2941,9 @@
             <p class="stats-line">15 tools from Shubham's résumé, grouped by what they do</p>
             <h3 class="tools-group">SEO and search data</h3>
             <ul class="tools">
-              <li><a class="tool" href="https://ahrefs.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff7a00" /><text x="12" y="16.6" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">a</text></svg></span><span class="tool-text"><strong>Ahrefs</strong><span>Keyword research, SERP and backlink checks</span><cite>ahrefs.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a class="tool" href="https://ahrefs.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff7a00" /><text x="12" y="16.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">a</text></svg></span><span class="tool-text"><strong>Ahrefs</strong><span>Keyword research, SERP and backlink checks</span><cite>ahrefs.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
               <li><a class="tool" href="https://search.google.com/search-console" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#458CF5" d="M8.548 1.156L6.832 2.872v1.682h1.716zm0 3.398v.035H6.832v-.035H3.386L0 7.844v3.577h2.826V8.94c0-.525.429-.954.954-.954h16.476c.525 0 .954.43.954.954v2.48h2.754V7.844l-3.386-3.29H17.3v.035h-1.717v-.035zm7.035 0H17.3V2.872l-1.717-1.716zM8.679 1.188V2.84h6.773V1.188zm11.471 7.07a.834.834 0 00-.132.01l-.543.002c-5.216.014-10.432-.008-15.648.01-.435-.063-.794.436-.716.883v2.264h17.812c-.016-.888.045-1.782-.034-2.666-.104-.342-.427-.502-.739-.502zm-15.422.634a.689.698 0 01.689.698.689.698 0 01-.689.697.689.698 0 01-.688-.697.689.698 0 01.688-.698zm2.134 0a.689.698 0 01.689.698.689.698 0 01-.689.697.689.698 0 01-.688-.697.689.698 0 01.688-.698zM.036 11.645v9.156c0 1.05.858 1.908 1.907 1.908h.883V11.645zm21.174 0v11.064h.882c1.05 0 1.908-.858 1.908-1.908v-9.156zM4.057 13.133v6.85h6.137v-6.85zm13.243.021v3.777l-1.708.977-1.708-.977v-3.758a4.006 4.006 0 000 7.23v2.441h3.457v-2.442a4.006 4.006 0 00-.041-7.248zm-13.243 8.26v1.43h7.925v-1.43z" /></svg></span><span class="tool-text"><strong>Google Search Console</strong><span>Clicks, impressions and indexing</span><cite>search.google.com/search-console</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
-              <li><a class="tool" href="https://surferseo.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#111827" /><text x="12" y="16.6" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">S</text></svg></span><span class="tool-text"><strong>Surfer SEO</strong><span>On-page and content scoring</span><cite>surferseo.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a class="tool" href="https://surferseo.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#111827" /><text x="12" y="16.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">S</text></svg></span><span class="tool-text"><strong>Surfer SEO</strong><span>On-page and content scoring</span><cite>surferseo.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
             <h3 class="tools-group">AI research and drafting</h3>
             <ul class="tools">
@@ -2266,17 +2955,17 @@
             <h3 class="tools-group">Editing</h3>
             <ul class="tools">
               <li><a class="tool" href="https://grammarly.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#027E6F" d="M12 24H.032V12c0-3.314 1.341-6.314 3.504-8.486C5.703 1.344 8.694 0 12 0c3.305 0 6.297 1.344 8.463 3.514 2.164 2.172 3.505 5.172 3.505 8.486s-1.338 6.314-3.505 8.486C18.297 22.656 15.305 24 12 24m2.889-13.137-1.271 2.205h4.418c-.505 2.882-3.018 5.078-6.036 5.078-3.38 0-6.132-2.757-6.132-6.146S8.618 5.854 12 5.854c1.821 0 3.458.801 4.584 2.069l1.143-1.988c-1.493-1.418-3.506-2.29-5.725-2.29-4.6 0-8.332 3.74-8.332 8.355s3.73 8.354 8.332 8.354c4.603 0 8.332-3.739 8.332-8.354 0-.387-.029-.765-.079-1.137z" /></svg></span><span class="tool-text"><strong>Grammarly</strong><span>Grammar and clarity passes</span><cite>grammarly.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
-              <li><a class="tool" href="https://quillbot.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#499557" /><text x="12" y="16.6" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Q</text></svg></span><span class="tool-text"><strong>Quillbot</strong><span>Paraphrasing and readability</span><cite>quillbot.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a class="tool" href="https://quillbot.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#499557" /><text x="12" y="16.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Q</text></svg></span><span class="tool-text"><strong>Quillbot</strong><span>Paraphrasing and readability</span><cite>quillbot.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
             <h3 class="tools-group">Design</h3>
             <ul class="tools">
-              <li><a class="tool" href="https://canva.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#00c4cc" /><text x="12" y="16.6" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">C</text></svg></span><span class="tool-text"><strong>Canva</strong><span>Infographics and social creatives</span><cite>canva.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a class="tool" href="https://canva.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#00c4cc" /><text x="12" y="16.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">C</text></svg></span><span class="tool-text"><strong>Canva</strong><span>Infographics and social creatives</span><cite>canva.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
               <li><a class="tool" href="https://figma.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F24E1E" d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z" /></svg></span><span class="tool-text"><strong>Figma</strong><span>Design files and mockups</span><cite>figma.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
             <h3 class="tools-group">Publishing and docs</h3>
             <ul class="tools">
               <li><a class="tool" href="https://wordpress.org" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#21759B" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0" /></svg></span><span class="tool-text"><strong>WordPress / CMS</strong><span>Formatting and publishing posts</span><cite>wordpress.org</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
-              <li><a class="tool" href="https://document360.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#5b4cdb" /><text x="12" y="16.6" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">D</text></svg></span><span class="tool-text"><strong>Document360</strong><span>Knowledge-base platform</span><cite>document360.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a class="tool" href="https://document360.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#5b4cdb" /><text x="12" y="16.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">D</text></svg></span><span class="tool-text"><strong>Document360</strong><span>Knowledge-base platform</span><cite>document360.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
               <li><a class="tool" href="https://github.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#181717" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></span><span class="tool-text"><strong>GitHub</strong><span>Version control, and this site</span><cite>github.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
               <li><a class="tool" href="https://gitlab.com" target="_blank" rel="noopener"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FC6D26" d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z" /></svg></span><span class="tool-text"><strong>GitLab</strong><span>Version control</span><cite>gitlab.com</cite></span><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
@@ -2313,33 +3002,28 @@
           </section>
         </div>
 
-        <!-- KNOWLEDGE PANEL -->
-        <aside aria-label="About Shubham Rajwar">
+        <!-- KNOWLEDGE PANEL: About -->
+        <aside aria-labelledby="about-title">
           <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h1>Shubham Rajwar</h1>
-                <p class="role">Content strategist and SEO writer</p>
-              </div>
-              <span class="monogram" aria-hidden="true">SR</span>
-            </div>
-            <div class="panel-actions">
-              <a class="button primary" href="mailto:shubhamrajwar05@gmail.com">Email</a>
-              <a class="button" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener">LinkedIn</a>
-              <button class="button" type="button" id="copyEmail">Copy email</button>
-            </div>
+            <h2 class="about-title" id="about-title">About</h2>
+            <p class="about-text">Shubham Rajwar is a content strategist and SEO writer from Noida with 4+ years in SEO, AEO and technical writing. He currently plans and writes for university clients at Growthtrack Info Tech. <a href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+            <dl class="facts">
+              <div><dt>Age</dt><dd>24 years</dd></div>
+              <div><dt>Based in</dt><dd>Noida, Uttar Pradesh, India</dd></div>
+              <div><dt>Experience</dt><dd>4+ years, 150+ articles and pages</dd></div>
+              <div><dt>Current role</dt><dd>Content Writer and SEO Strategist, <a href="#experience">Growthtrack Info Tech</a></dd></div>
+              <div><dt>Sectors</dt><dd>Higher education, developer education, D2C, healthcare</dd></div>
+              <div><dt>Works</dt><dd>Delhi NCR, remote or hybrid</dd></div>
+              <div><dt>Status</dt><dd><span class="open-badge">Open to full-time roles</span></dd></div>
+            </dl>
+            <p class="facts-note">Updated Dec 2026</p>
+            <h2 class="about-title">Profiles</h2>
+            <ul class="profiles">
+              <li><a href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M6.5 9.5h2.4V18H6.5zM7.7 5.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM10.6 9.5h2.3v1.2c.4-.7 1.3-1.4 2.6-1.4 2.5 0 3 1.6 3 3.8V18H16v-4.3c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V18h-2.4z"/></svg></span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="mailto:shubhamrajwar05@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a5fd6" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>Email</a></li>
+              <li><button type="button" id="copyEmail"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>Copy email</button></li>
+            </ul>
             <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-            <div class="panel-body">
-              <p>Content strategist with 3+ years in SEO, AEO and technical writing. He currently plans and writes for university clients at GrowthTrack.</p>
-              <dl>
-                <div><dt>Status</dt><dd><span class="open-badge">Open to full-time roles</span></dd></div>
-                <div><dt>Based in</dt><dd>Noida, India</dd></div>
-                <div><dt>Works</dt><dd>Delhi NCR, remote or hybrid</dd></div>
-                <div><dt>Experience</dt><dd>3+ years, 150+ articles and pages</dd></div>
-                <div><dt>Current</dt><dd>Growthtrack Info Tech</dd></div>
-                <div><dt>Sectors</dt><dd>Higher education, developer education, D2C, healthcare</dd></div>
-              </dl>
-            </div>
           </div>
         </aside>
       </div>
@@ -2525,6 +3209,7 @@
           if (VIEWS.indexOf(id) === -1) id = "work";
           var changed = id !== activeId;
           activeId = id;
+          document.getElementById("results").dataset.active = id;
           views.forEach(function (v) {
             var on = v.dataset.view === id;
             if (on && changed) v.classList.remove("view-on");
@@ -2536,8 +3221,9 @@
           });
           var q = document.getElementById(id).dataset.query;
           if (changed && !(id === "work" && filterActive)) typeInto(barQuery, q, 28);
-          if (scroll) document.getElementById(id).scrollIntoView({ behavior: still ? "auto" : "smooth" });
+          if (scroll) document.getElementById(id === "work" ? "results" : id).scrollIntoView({ behavior: still ? "auto" : "smooth" });
           drawTimeline();
+          document.querySelectorAll(".sk-row").forEach(function (r) { if (r._update) r._update(); });
         }
         function hashView() {
           var h = location.hash.slice(1);
@@ -2642,6 +3328,7 @@
             else b.removeAttribute("aria-current");
           });
           prevBtn.hidden = n === 1;
+          var aioBox = document.getElementById("aio"); if (aioBox) aioBox.hidden = n !== 1;
           nextBtn.hidden = n === pageCount;
           count.textContent = n === 1
             ? "About " + TOTAL + " results, all written by Shubham"
@@ -2683,6 +3370,7 @@
             if (match) shown++;
           });
           pager.hidden = true;
+          document.getElementById("aio").hidden = true;
           count.textContent = "About " + shown + " result" + (shown === 1 ? "" : "s") + " for \u201c" + q + "\u201d";
           note.hidden = false;
           note.innerHTML = 'Showing one kind of work from every page. <button type="button" id="clearFilter">Show all ' + TOTAL + ' results</button>';
@@ -2692,6 +3380,195 @@
           });
           refresh(true);
         }
+
+        // AI Overview: the answer streams in, holds, erases and starts again
+        (function () {
+          var box = document.getElementById("aio");
+          if (!box) return;
+          var lead = box.querySelector(".aio-lead");
+          var body = document.getElementById("aioBody");
+          var more = document.getElementById("aioMore");
+          var srcBox = box.querySelector(".aio-sources");
+          var all = document.getElementById("aioAll");
+          body.classList.add("clamped");
+          more.hidden = false;
+          function setMore(open) {
+            body.classList.toggle("clamped", !open);
+            more.setAttribute("aria-expanded", open ? "true" : "false");
+            more.querySelector("span").textContent = open ? "Show less" : "Show more";
+          }
+          more.addEventListener("click", function () { setMore(more.getAttribute("aria-expanded") !== "true"); });
+          all.hidden = false;
+          all.addEventListener("click", function () {
+            var open = !srcBox.classList.contains("open");
+            srcBox.classList.toggle("open", open);
+            all.setAttribute("aria-expanded", open ? "true" : "false");
+            all.textContent = open ? "Show fewer" : "Show all 11";
+          });
+          box.querySelectorAll(".aio-chip").forEach(function (chip) {
+            chip.setAttribute("aria-pressed", "false");
+            chip.addEventListener("click", function () {
+              var term = chip.dataset.term;
+              setMore(true);
+              box.querySelectorAll(".aio-chip").forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+              box.querySelectorAll(".aio-list li").forEach(function (li) { li.classList.toggle("hl", li.dataset.term === term); });
+              typeInto(barQuery, chip.dataset.q, 28);
+            });
+          });
+
+          if (still) return;
+          var wrap = document.createElement("div");
+          wrap.className = "aio-lead-wrap aio-typing";
+          lead.parentNode.insertBefore(wrap, lead);
+          wrap.appendChild(lead);
+          var ghost = lead.cloneNode(true);
+          ghost.classList.add("aio-ghost");
+          ghost.setAttribute("aria-hidden", "true");
+          ghost.querySelectorAll("a").forEach(function (a) { a.setAttribute("tabindex", "-1"); });
+          wrap.appendChild(ghost);
+
+          // Units to type: each text node is typed letter by letter, each citation chip pops in whole
+          var units = [];
+          (function walk(node) {
+            node.childNodes.forEach(function (n) {
+              if (n.nodeType === 3) { units.push({ node: n, text: n.nodeValue }); n.nodeValue = ""; }
+              else if (n.classList && n.classList.contains("aio-cite")) { units.push({ chip: n }); n.classList.add("pending"); }
+              else walk(n);
+            });
+          })(ghost);
+          var caret = document.createElement("span");
+          caret.className = "caret";
+          var u = 0, c = 0, timer = null, running = false;
+          function place(after) { after.parentNode.insertBefore(caret, after.nextSibling); }
+          function typeStep() {
+            if (u >= units.length) { timer = setTimeout(eraseStep, 4200); return; }
+            var unit = units[u];
+            if (unit.chip) { unit.chip.classList.remove("pending"); place(unit.chip); u++; timer = setTimeout(typeStep, 260); return; }
+            c = Math.min(c + 2, unit.text.length);
+            unit.node.nodeValue = unit.text.slice(0, c);
+            place(unit.node);
+            if (c >= unit.text.length) { u++; c = 0; }
+            timer = setTimeout(typeStep, 26);
+          }
+          function eraseStep() {
+            if (u <= 0 && c <= 0) { ghost.insertBefore(caret, ghost.firstChild); timer = setTimeout(function () { u = 0; c = 0; typeStep(); }, 900); return; }
+            if (c <= 0) {
+              u--;
+              var unit = units[u];
+              if (unit.chip) { unit.chip.classList.add("pending"); place(unit.chip); c = 0; timer = setTimeout(eraseStep, 80); return; }
+              c = unit.text.length;
+            }
+            var t = units[u];
+            c = Math.max(c - 5, 0);
+            t.node.nodeValue = t.text.slice(0, c);
+            place(t.node);
+            if (c === 0 && u === 0) { ghost.insertBefore(caret, ghost.firstChild); }
+            timer = setTimeout(eraseStep, 12);
+          }
+          ghost.insertBefore(caret, ghost.firstChild);
+          function start() { if (!running) { running = true; timer = setTimeout(u || c ? typeStep : typeStep, 400); } }
+          function stop() { running = false; clearTimeout(timer); }
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (es) {
+              es.forEach(function (e) { if (e.isIntersecting) start(); else stop(); });
+            }).observe(wrap);
+          } else start();
+          document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
+        })();
+
+        // Skills carousels
+        document.querySelectorAll(".sk-row").forEach(function (rowEl) {
+          var track = rowEl.querySelector(".sk-track");
+          var prev = rowEl.querySelector(".sk-prev");
+          var next = rowEl.querySelector(".sk-next");
+          function update() {
+            prev.hidden = track.scrollLeft < 8;
+            next.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+          }
+          function step(dir) { track.scrollBy({ left: dir * Math.max(track.clientWidth - 120, 180), behavior: still ? "auto" : "smooth" }); }
+          prev.addEventListener("click", function () { step(-1); });
+          next.addEventListener("click", function () { step(1); });
+          track.addEventListener("scroll", update, { passive: true });
+          addEventListener("resize", update);
+          rowEl._update = update;
+          update();
+        });
+        var skCollapse = document.getElementById("skCollapse");
+        skCollapse.addEventListener("click", function () {
+          var open = skCollapse.getAttribute("aria-expanded") !== "true";
+          skCollapse.setAttribute("aria-expanded", open ? "true" : "false");
+          skCollapse.setAttribute("aria-label", open ? "Hide this row" : "Show this row");
+          document.getElementById("skPanel2").hidden = !open;
+        });
+
+        // Email buttons: offer Gmail, Outlook, the mail app or a copy, since mailto alone can silently fail
+        (function () {
+          var addr = "shubhamrajwar05@gmail.com";
+          var subj = encodeURIComponent("Full-time content role");
+          var menu = document.createElement("div");
+          menu.className = "mail-menu";
+          menu.id = "mailMenu";
+          menu.setAttribute("role", "menu");
+          menu.hidden = true;
+          menu.innerHTML =
+            '<p>Email ' + addr + ' with</p>' +
+            '<a role="menuitem" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=' + addr + '&su=' + subj + '"><span class="mm-ico" style="background:#ea4335">G</span>Gmail</a>' +
+            '<a role="menuitem" target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?to=' + addr + '&subject=' + subj + '"><span class="mm-ico" style="background:#0a64d4">O</span>Outlook</a>' +
+            '<a role="menuitem" href="mailto:' + addr + '?subject=' + subj + '"><span class="mm-ico" style="background:#5f6b80">@</span>Your mail app</a>' +
+            '<button type="button" role="menuitem" class="mm-copy"><span class="mm-ico" style="background:#202124">&#10697;</span>Copy the address</button>' +
+            '<div class="mm-status" role="status" aria-live="polite"></div>';
+          document.body.appendChild(menu);
+          var opener = null;
+          var status = menu.querySelector(".mm-status");
+          function close(back) {
+            if (menu.hidden) return;
+            menu.hidden = true;
+            status.textContent = "";
+            if (back && opener) opener.focus({ preventScroll: true });
+          }
+          function open(trigger) {
+            opener = trigger;
+            menu.hidden = false;
+            var r = trigger.getBoundingClientRect();
+            var w = menu.offsetWidth, h = menu.offsetHeight;
+            var left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+            var top = r.bottom + 8;
+            if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 8);
+            menu.style.left = left + "px";
+            menu.style.top = top + "px";
+            menu.querySelector("a").focus({ preventScroll: true });
+          }
+          document.addEventListener("click", function (e) {
+            var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+            if (a && !menu.contains(a)) {
+              e.preventDefault();
+              if (!menu.hidden && opener === a) close(false); else open(a);
+              return;
+            }
+            if (!menu.hidden && !menu.contains(e.target)) close(false);
+          });
+          menu.addEventListener("click", function (e) {
+            if (e.target.closest(".mm-copy")) {
+              navigator.clipboard.writeText(addr).then(
+                function () { status.textContent = "Copied. Paste it into any email."; },
+                function () { status.textContent = "Copy didn't work. The address is " + addr + "."; }
+              );
+              return;
+            }
+            if (e.target.closest("a")) setTimeout(function () { close(false); }, 0);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (menu.hidden) return;
+            if (e.key === "Escape") { close(true); return; }
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              var items = Array.prototype.slice.call(menu.querySelectorAll('[role="menuitem"]'));
+              var i = items.indexOf(document.activeElement);
+              items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+            }
+          });
+          addEventListener("scroll", function () { close(false); }, { passive: true });
+        })();
 
         var startView = hashView();
         route(startView || "work", false);
