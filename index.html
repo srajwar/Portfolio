@@ -616,6 +616,25 @@
       .home .hs-box:hover {
         box-shadow: 0 2px 10px rgba(32, 33, 36, 0.2);
       }
+      .hs-field {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        display: flex;
+      }
+      .hs-ghost {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .hs-ghost:empty {
+        display: none;
+      }
       .hs-input {
         flex: 1;
         min-width: 0;
@@ -2429,7 +2448,7 @@
           <div class="hs" id="hs">
             <div class="search-box hs-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <input class="hs-input" id="hsInput" type="text" role="combobox" aria-label="Search Shubham's portfolio" aria-expanded="false" aria-controls="hsList" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+              <span class="hs-field"><span class="hs-ghost" id="hsGhost" aria-hidden="true"></span><input class="hs-input" id="hsInput" type="text" role="combobox" aria-label="Search Shubham's portfolio" aria-expanded="false" aria-controls="hsList" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" /></span>
               <button type="button" class="hs-clear" id="hsClear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
             </div>
             <div class="hs-drop">
@@ -3454,7 +3473,8 @@
           );
         });
 
-        // Quick menu: opens on hover (or tap / keyboard) like a browser's suggestion list
+        var barQuery = document.getElementById("barQuery");
+        // Quick menu: hovering the bar types, clicking it opens the suggestion list
         var omni = document.getElementById("omni");
         var omniToggle = document.getElementById("omniToggle");
         var omniPreview = document.getElementById("omniPreview");
@@ -3476,15 +3496,24 @@
           omniStatus.textContent = "";
         }
         omni.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType; });
-        omni.addEventListener("mouseenter", function () { if (lastPointer !== "touch") openOmni(); });
-        omni.addEventListener("mouseleave", function () {
-          if (lastPointer === "touch") return;
-          clearTimeout(closeTimer);
-          closeTimer = setTimeout(closeOmni, 260);
+        var barSaved = null;
+        var BAR_PHRASES = ["shubham rajwar published work", "shubham rajwar aeo and geo blogs", "shubham rajwar experience", "tools shubham rajwar uses", "how to hire shubham rajwar"];
+        function stopBarTyping() {
+          if (barSaved === null) return;
+          stopLoop(barQuery);
+          barQuery.textContent = barSaved;
+          barSaved = null;
+        }
+        omniToggle.addEventListener("mouseenter", function () {
+          if (lastPointer === "touch" || omni.classList.contains("open") || barSaved !== null) return;
+          barSaved = barQuery.textContent;
+          typeLoop(barQuery, BAR_PHRASES.filter(function (t) { return t !== barSaved; }));
         });
+        omniToggle.addEventListener("mouseleave", stopBarTyping);
         omniToggle.addEventListener("click", function () {
+          stopBarTyping();
           if (!omni.classList.contains("open")) openOmni();
-          else if (lastPointer === "touch") closeOmni();
+          else closeOmni();
         });
         document.addEventListener("pointerdown", function (e) {
           if (!omni.contains(e.target)) closeOmni();
@@ -3569,8 +3598,31 @@
         function escapeHtml(s) {
           return s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
         }
+        // Hover typing: writes a phrase, backspaces it, writes the next, until stopped
+        function typeLoop(el, phrases) {
+          if (still || el._looping) return;
+          var i = 0;
+          el._looping = true;
+          function next() {
+            if (!el._looping) return;
+            typeInto(el, "", 30, function () {
+              if (!el._looping) return;
+              el._hold = setTimeout(function () {
+                if (!el._looping) return;
+                typeInto(el, phrases[i++ % phrases.length], 60, function () {
+                  if (el._looping) el._hold = setTimeout(next, 1500);
+                });
+              }, 250);
+            });
+          }
+          next();
+        }
+        function stopLoop(el) {
+          el._looping = false;
+          clearTimeout(el._hold);
+          clearTimeout(el._timer);
+        }
 
-        var barQuery = document.getElementById("barQuery");
 
         // Scene 2: scrolling lifts the search box into the header
         var home = document.querySelector(".home");
@@ -3976,6 +4028,7 @@
             else input.removeAttribute("aria-activedescendant");
           }
           function open() {
+            stopGhost();
             if (hs.classList.contains("open")) return;
             hs.classList.add("open");
             input.setAttribute("aria-expanded", "true");
@@ -4022,7 +4075,14 @@
             open();
           }
           hs.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType; });
-          hs.querySelector(".hs-box").addEventListener("mouseenter", function () { if (lastPointer !== "touch") open(); });
+          var ghost = document.getElementById("hsGhost");
+          var HOME_PHRASES = ["content strategist who gets results", "seo writer for university blogs", "aeo and geo content writer", "shubham rajwar experience"];
+          function stopGhost() { stopLoop(ghost); ghost.textContent = ""; }
+          hs.querySelector(".hs-box").addEventListener("mouseenter", function () {
+            if (lastPointer === "touch" || hs.classList.contains("open") || input.value) return;
+            typeLoop(ghost, HOME_PHRASES);
+          });
+          hs.querySelector(".hs-box").addEventListener("mouseleave", stopGhost);
           hs.addEventListener("mouseleave", function () {
             if (document.activeElement !== input && !input.value) close();
           });
