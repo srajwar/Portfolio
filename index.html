@@ -1,1438 +1,1376 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shubham Rajwar | Content Strategist & Writer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shubham Rajwar | Content Strategist and SEO Writer</title>
     <meta
       name="description"
-      content="Portfolio of Shubham Rajwar, content strategist and SEO writer with 3+ years in SEO, AEO and technical writing for higher education and developer education brands."
+      content="Shubham Rajwar is a content strategist and SEO writer with 3+ years in SEO, AEO and technical writing. Open to full-time roles in Delhi NCR, remote or hybrid."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="canonical" href="https://srajwar.github.io/Portfolio/" />
+    <meta name="author" content="Shubham Rajwar" />
+    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1525" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Shubham Rajwar | Content Strategist and SEO Writer" />
+    <meta
+      property="og:description"
+      content="SEO, AEO and technical writing for higher education and developer education brands. Open to full-time content strategy and SEO roles."
+    />
+    <meta property="og:url" content="https://srajwar.github.io/Portfolio/" />
+    <meta property="profile:first_name" content="Shubham" />
+    <meta property="profile:last_name" content="Rajwar" />
+    <meta name="twitter:card" content="summary" />
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23ffe45c'%3ESR%3C/text%3E%3C/svg%3E"
     />
+    <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script>
+      (function () {
+        var t = localStorage.getItem("portfolio-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://srajwar.github.io/Portfolio/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Shubham Rajwar",
+          "jobTitle": "Content Strategist and SEO Writer",
+          "email": "mailto:shubhamrajwar05@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Noida",
+            "addressCountry": "IN"
+          },
+          "worksFor": { "@type": "Organization", "name": "Growthtrack Info Tech" },
+          "sameAs": ["https://www.linkedin.com/in/shubham-rajwar-bb8621215/"],
+          "knowsAbout": [
+            "Search engine optimisation",
+            "Answer engine optimisation",
+            "Content strategy",
+            "Content audits",
+            "Technical writing",
+            "Higher education marketing"
+          ]
+        }
+      }
+    </script>
+
     <style>
+      @font-face {
+        font-family: "Instrument Sans";
+        src: url("fonts/instrument-sans.woff2") format("woff2");
+        font-weight: 400 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Newsreader";
+        src: url("fonts/newsreader.woff2") format("woff2");
+        font-weight: 400 600;
+        font-display: swap;
+      }
+
       :root {
-        --bg: #0a0a0f;
-        --panel: #12121a;
-        --panel-2: #171723;
-        --text: #f4f7fb;
-        --muted: #98a2b3;
-        --accent: #7c3aed;
-        --accent-2: #22c55e;
-        --line: rgba(255, 255, 255, 0.12);
-        --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-        --radius: 22px;
-        --max-width: 1180px;
+        --paper: #f6f8fb;
+        --surface: #ffffff;
+        --ink: #14213d;
+        --body: #3d4a60;
+        --muted: #5d6a80;
+        --link: #1a4fd0;
+        --visited: #5b3cc4;
+        --mark: #ffe45c;
+        --mark-ink: #14213d;
+        --rule: #dde3ec;
+        --serif: "Newsreader", Georgia, "Times New Roman", serif;
+        --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --wrap: 1120px;
+        color-scheme: light;
       }
 
-      html[data-theme="light"] {
-        --bg: #f8fafc;
-        --panel: #ffffff;
-        --panel-2: #eef2ff;
-        --text: #111827;
-        --muted: #475467;
-        --accent: #4338ca;
-        --accent-2: #0f9f5f;
-        --line: rgba(17, 24, 39, 0.12);
-        --card-shadow: 0 20px 60px rgba(15, 23, 42, 0.1);
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --paper: #0d1525;
+          --surface: #142036;
+          --ink: #eef2f8;
+          --body: #c3cbd8;
+          --muted: #95a1b5;
+          --link: #8ab4f8;
+          --visited: #c4b0ff;
+          --mark: #ffe45c;
+          --rule: #26334b;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --paper: #0d1525;
+        --surface: #142036;
+        --ink: #eef2f8;
+        --body: #c3cbd8;
+        --muted: #95a1b5;
+        --link: #8ab4f8;
+        --visited: #c4b0ff;
+        --mark: #ffe45c;
+        --rule: #26334b;
+        color-scheme: dark;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd,
+      figure {
         margin: 0;
+      }
+      ul,
+      ol {
         padding: 0;
+        list-style: none;
       }
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .serp-query .typed {
+          border-right-color: transparent;
+        }
       }
 
       body {
-        font-family: "Space Grotesk", sans-serif;
-        background:
-          radial-gradient(
-            circle at top left,
-            rgba(124, 58, 237, 0.18),
-            transparent 35%
-          ),
-          radial-gradient(
-            circle at top right,
-            rgba(34, 197, 94, 0.12),
-            transparent 30%
-          ),
-          var(--bg);
-        color: var(--text);
-        line-height: 1.6;
-        overflow-x: hidden;
-        transition:
-          background 0.3s ease,
-          color 0.3s ease;
+        background: var(--paper);
+        color: var(--body);
+        font: 400 1.0625rem/1.65 var(--sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
 
       a {
-        color: inherit;
-        text-decoration: none;
+        color: var(--link);
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--link);
+        outline-offset: 3px;
+        border-radius: 4px;
       }
 
-      button,
-      input,
-      textarea {
-        font: inherit;
+      h1,
+      h2,
+      h3 {
+        color: var(--ink);
+        font-family: var(--serif);
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+        text-wrap: balance;
       }
 
-      img {
-        max-width: 100%;
-        display: block;
+      .wrap {
+        width: min(100% - 2.5rem, var(--wrap));
+        margin-inline: auto;
       }
 
-      .container {
-        width: min(calc(100% - 2rem), var(--max-width));
-        margin: 0 auto;
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -100px;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 0.6rem 1rem;
+        z-index: 10;
+      }
+      .skip:focus {
+        top: 1rem;
       }
 
-      .section {
-        padding: 96px 0;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-family: "Space Mono", monospace;
-        font-size: 0.78rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--accent-2);
-        margin-bottom: 18px;
-      }
-
-      .eyebrow::before {
-        content: "";
-        width: 28px;
-        height: 1px;
-        background: currentColor;
-      }
-
-      .section-title {
-        font-size: clamp(2rem, 3vw, 3.6rem);
-        line-height: 1;
-        letter-spacing: -0.04em;
-        margin-bottom: 18px;
-      }
-
-      .section-copy {
-        max-width: 720px;
-        color: var(--muted);
-        font-size: 1.03rem;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 14px 22px;
-        background: var(--panel);
-        color: var(--text);
-        cursor: pointer;
-        transition:
-          transform 0.2s ease,
-          border-color 0.2s ease,
-          background 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-
-      .btn:hover {
-        transform: translateY(-2px);
-        border-color: rgba(124, 58, 237, 0.55);
-        box-shadow: 0 12px 24px rgba(124, 58, 237, 0.16);
-      }
-
-      .btn-primary {
-        background: linear-gradient(135deg, var(--accent), #4f46e5);
-        border-color: transparent;
-        color: #fff;
-      }
-
-      .btn-primary:hover {
-        box-shadow: 0 14px 28px rgba(79, 70, 229, 0.3);
-      }
-
-      .chip {
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 8px 14px;
-        font-family: "Space Mono", monospace;
-        font-size: 0.78rem;
-        color: var(--muted);
-        background: rgba(255, 255, 255, 0.02);
-      }
-
+      /* Header */
       .site-header {
         position: sticky;
         top: 0;
-        z-index: 1000;
-        backdrop-filter: blur(18px);
-        background: color-mix(in srgb, var(--bg) 80%, transparent);
-        border-bottom: 1px solid var(--line);
+        z-index: 5;
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--rule);
       }
-
-      .site-nav {
-        min-height: 78px;
+      .site-header .wrap {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 20px;
+        gap: 2rem;
+        min-height: 64px;
       }
-
       .brand {
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--ink);
+        text-decoration: none;
+        margin-right: auto;
+      }
+      .site-nav {
         display: flex;
-        align-items: center;
-        gap: 14px;
-        min-width: 0;
+        gap: 1.5rem;
       }
-
-      .brand-mark {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        background: linear-gradient(135deg, var(--accent), #4f46e5);
-        color: #fff;
-        box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
-      }
-
-      .brand-copy strong {
-        display: block;
-        font-size: 0.98rem;
-      }
-
-      .brand-copy span {
-        display: block;
-        font-size: 0.78rem;
-        color: var(--muted);
-        font-family: "Space Mono", monospace;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 22px;
-      }
-
-      .nav-links a {
-        color: var(--muted);
+      .site-nav a {
+        color: var(--body);
+        text-decoration: none;
         font-size: 0.95rem;
-        transition: color 0.2s ease;
       }
-
-      .nav-links a:hover,
-      .nav-links a.active {
-        color: var(--text);
+      .site-nav a:hover {
+        color: var(--ink);
+        text-decoration: underline;
       }
-
-      .nav-actions {
+      .header-actions {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 0.5rem;
       }
 
-      .theme-toggle {
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0 1.15rem;
+        border-radius: 8px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+        font: 500 0.95rem/1 var(--sans);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        background: color-mix(in srgb, var(--ink) 85%, var(--link));
+      }
+      .button.ghost {
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--rule);
+      }
+      .button.ghost:hover {
+        border-color: var(--ink);
+      }
+      .icon-button {
+        width: 44px;
         padding: 0;
       }
+      .icon-button svg {
+        width: 20px;
+        height: 20px;
+      }
+      .theme-icon-dark {
+        display: none;
+      }
+      :root[data-theme="dark"] .theme-icon-dark {
+        display: block;
+      }
+      :root[data-theme="dark"] .theme-icon-light {
+        display: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) .theme-icon-dark {
+          display: block;
+        }
+        :root:not([data-theme]) .theme-icon-light {
+          display: none;
+        }
+      }
 
+      /* Hero */
       .hero {
-        padding: 72px 0 48px;
+        padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
       }
-
-      .hero-layout {
+      .hero .wrap {
         display: grid;
-        grid-template-columns: 1.3fr 0.9fr;
-        gap: 32px;
-        align-items: stretch;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: clamp(2rem, 5vw, 4.5rem);
+        align-items: center;
       }
-
-      .hero-panel,
-      .hero-card,
-      .panel,
-      .project-card,
-      .testimonial-card,
-      .timeline-item,
-      .contact-card {
-        background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent),
-          var(--panel);
-        border: 1px solid var(--line);
-        box-shadow: var(--card-shadow);
+      .hero h1 {
+        font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        margin-bottom: 1.5rem;
       }
-
-      .hero-panel {
-        border-radius: 30px;
-        padding: 34px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .hero-panel::after {
-        content: "";
-        position: absolute;
-        inset: auto -40px -60px auto;
-        width: 220px;
-        height: 220px;
-        border-radius: 50%;
-        background: radial-gradient(
-          circle,
-          rgba(124, 58, 237, 0.35),
-          transparent 65%
-        );
-        pointer-events: none;
-      }
-
-      .status-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 24px;
-      }
-
-      .hero-title {
-        font-size: clamp(3rem, 7vw, 6rem);
-        line-height: 0.9;
-        letter-spacing: -0.07em;
-        margin-bottom: 22px;
-      }
-
-      .hero-copy {
-        max-width: 620px;
-        font-size: 1.1rem;
+      .hero h1 .role {
+        display: block;
         color: var(--muted);
-        margin-bottom: 30px;
+        font-style: italic;
+        font-weight: 400;
       }
-
-      .hero-actions {
+      .hero h1,
+      .hero .lead,
+      .hero .actions {
+        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      .hero h1 .role {
+        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both;
+      }
+      .hero .lead {
+        animation-delay: 0.22s;
+      }
+      .hero .actions {
+        animation-delay: 0.32s;
+      }
+      .serp {
+        animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+      }
+      .lead {
+        font-size: 1.15rem;
+        max-width: 34em;
+        margin-bottom: 2rem;
+      }
+      .actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 14px;
-        margin-bottom: 34px;
+        gap: 0.75rem;
       }
 
-      .hero-metrics {
+      /* The search result: the one bold moment on the page */
+      .serp {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+        padding: 1.25rem 1.5rem 1.5rem;
+        box-shadow:
+          0 1px 0 var(--rule),
+          0 24px 48px -24px color-mix(in srgb, var(--ink) 30%, transparent);
+      }
+      .serp-query {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        padding: 0.65rem 1.1rem;
+        color: var(--ink);
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .serp-query svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        color: var(--muted);
+      }
+      .serp-query .typed {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        border-right: 2px solid var(--link);
+        padding-right: 2px;
+        animation:
+          type 1.4s steps(42, end) 0.3s both,
+          caret 0.9s step-end 1.7s 3 forwards;
+        max-width: 100%;
+      }
+      @keyframes type {
+        from {
+          max-width: 0;
+        }
+      }
+      @keyframes caret {
+        50% {
+          border-color: transparent;
+        }
+        to {
+          border-color: transparent;
+        }
+      }
+      .serp-result {
+        animation: rise 0.6s ease 1.8s both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+      }
+      .serp-site {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 0.3rem;
+      }
+      .serp-favicon {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        display: grid;
+        place-items: center;
+        font: 600 0.7rem/1 var(--sans);
+        color: var(--ink);
+      }
+      .serp-site strong {
+        display: block;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .serp-title {
+        display: block;
+        font-family: var(--sans);
+        font-size: 1.3rem;
+        line-height: 1.3;
+        font-weight: 500;
+        margin-bottom: 0.35rem;
+      }
+      .serp-snippet {
+        font-size: 0.95rem;
+        color: var(--body);
+      }
+      .serp-snippet b {
+        background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 100% 100%;
+        color: var(--mark-ink);
+        font-weight: 500;
+        padding: 0 0.15em;
+        border-radius: 2px;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+        animation: marker 0.7s cubic-bezier(0.6, 0, 0.3, 1) 2.4s both;
+      }
+      @keyframes marker {
+        from {
+          background-size: 0% 100%;
+        }
+      }
+      mark {
+        background: var(--mark);
+        color: var(--mark-ink);
+        font-weight: 500;
+        padding: 0 0.15em;
+        border-radius: 2px;
+      }
+      .serp-stats {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
+        margin-top: 1.4rem;
+        padding-top: 1.1rem;
+        border-top: 1px dashed var(--rule);
+        gap: 1rem;
       }
-
-      .metric {
-        padding: 20px;
-        border-radius: 20px;
-        background: rgba(255, 255, 255, 0.025);
-        border: 1px solid var(--line);
-      }
-
-      .metric strong {
-        display: block;
-        font-size: 1.8rem;
-        letter-spacing: -0.05em;
-        margin-bottom: 6px;
-      }
-
-      .metric span {
+      .serp-stats dt {
+        font-size: 0.8rem;
         color: var(--muted);
-        font-size: 0.92rem;
       }
-
-      .hero-card {
-        border-radius: 30px;
-        padding: 30px;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
+      .serp-stats dd {
+        font-family: var(--serif);
+        font-size: clamp(1.6rem, 3vw, 2.1rem);
+        color: var(--ink);
+        line-height: 1.1;
+        font-variant-numeric: lining-nums tabular-nums;
       }
-
-      .hero-card-top {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        align-items: start;
-      }
-
-      .availability {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 8px 14px;
-        border-radius: 999px;
-        background: rgba(34, 197, 94, 0.14);
-        color: #bbf7d0;
-        font-family: "Space Mono", monospace;
-        font-size: 0.76rem;
-      }
-
-      .availability::before {
-        content: "";
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: #22c55e;
-        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.14);
-      }
-
-      .profile-block h2 {
-        font-size: 1.65rem;
-        margin-bottom: 8px;
-      }
-
-      .profile-block p,
-      .stack-list li,
-      .contact-list li,
-      .timeline-item p,
-      .project-card p,
-      .testimonial-card p {
+      .serp-caption {
+        margin-top: 0.9rem;
+        font-size: 0.85rem;
         color: var(--muted);
       }
 
-      .stack-list,
-      .contact-list {
-        list-style: none;
-        display: grid;
-        gap: 12px;
+      /* Facts */
+      .facts {
+        border-block: 1px solid var(--rule);
+        background: var(--surface);
       }
-
-      .stack-list li,
-      .contact-list li {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        padding-bottom: 12px;
-        border-bottom: 1px dashed var(--line);
-      }
-
-      .stack-list li span:last-child,
-      .contact-list li span:last-child {
-        color: var(--text);
-        text-align: right;
-      }
-
-      .logo-strip {
+      .facts dl {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
-        margin-top: 22px;
       }
-
-      .logo-strip div {
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 16px;
-        text-align: center;
-        font-family: "Space Mono", monospace;
+      .facts div {
+        padding: 1.4rem 1.5rem 1.4rem 0;
+      }
+      .facts div + div {
+        padding-left: 1.5rem;
+        border-left: 1px solid var(--rule);
+      }
+      .facts dt {
+        font-size: 0.85rem;
         color: var(--muted);
-        background: rgba(255, 255, 255, 0.02);
+        margin-bottom: 0.2rem;
+      }
+      .facts dd {
+        color: var(--ink);
+        font-weight: 500;
+        line-height: 1.4;
       }
 
-      .about-grid,
-      .contact-grid {
+      /* Sections */
+      .section {
+        padding: clamp(4rem, 8vw, 6.5rem) 0;
+      }
+      .section + .section {
+        border-top: 1px solid var(--rule);
+      }
+      .section-head {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-        margin-top: 42px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        gap: 2rem 4rem;
+        margin-bottom: 3rem;
+        align-items: end;
+      }
+      .section-head h2 {
+        font-size: clamp(2rem, 3.6vw, 2.9rem);
+      }
+      .section-head p {
+        max-width: 36em;
       }
 
-      .panel {
-        border-radius: 28px;
-        padding: 30px;
+      /* Work */
+      .work-group + .work-group {
+        margin-top: 3.5rem;
       }
-
-      .capability-list,
-      .timeline,
-      .testimonial-grid,
-      .project-grid {
-        margin-top: 32px;
-      }
-
-      .capability-list {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-      }
-
-      .capability-card {
-        padding: 24px;
-        border: 1px solid var(--line);
-        border-radius: 24px;
-        background: rgba(255, 255, 255, 0.025);
-      }
-
-      .capability-card h3 {
-        margin-bottom: 10px;
-        font-size: 1.15rem;
-      }
-
-      .capability-card p {
-        color: var(--muted);
-      }
-
-      .timeline {
-        display: grid;
-        gap: 18px;
-      }
-
-      .timeline-item {
-        border-radius: 24px;
-        padding: 24px;
-      }
-
-      .timeline-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 10px;
-      }
-
-      .timeline-top span {
-        color: var(--accent-2);
-        font-family: "Space Mono", monospace;
-        font-size: 0.8rem;
-      }
-
-      .filter-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 28px;
-      }
-
-      .filter-btn {
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 10px 16px;
-        background: transparent;
-        color: var(--muted);
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-
-      .filter-btn.active,
-      .filter-btn:hover {
-        color: var(--text);
-        border-color: rgba(124, 58, 237, 0.5);
-        background: rgba(124, 58, 237, 0.12);
-      }
-
-      .project-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
-      }
-
-      .project-card {
-        border-radius: 28px;
-        padding: 26px;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      .project-tag {
-        display: inline-flex;
-        width: fit-content;
-        padding: 8px 12px;
-        border-radius: 999px;
-        font-family: "Space Mono", monospace;
-        font-size: 0.76rem;
-        background: rgba(124, 58, 237, 0.14);
-        color: #ddd6fe;
-      }
-
-      .project-card h3 {
-        font-size: 1.35rem;
-      }
-
-      .project-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .project-meta span {
-        font-size: 0.78rem;
-        color: var(--muted);
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 6px 10px;
-      }
-
-      .project-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: auto;
-      }
-
-      .inline-link {
-        color: var(--accent-2);
-        font-family: "Space Mono", monospace;
-        font-size: 0.82rem;
-      }
-
-      .testimonial-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
-      }
-
-      .testimonial-card {
-        border-radius: 26px;
-        padding: 24px;
-      }
-
-      .testimonial-card p {
-        margin-bottom: 20px;
-      }
-
-      .testimonial-author {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .testimonial-author strong {
+      .work-group > h3 {
+        font-family: var(--sans);
         font-size: 1rem;
-      }
-
-      .testimonial-author span {
+        font-weight: 600;
         color: var(--muted);
-        font-size: 0.92rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--ink);
+        letter-spacing: 0;
       }
-
-      .contact-card {
-        border-radius: 28px;
-        padding: 30px;
-      }
-
-      .contact-form {
+      .work-item {
         display: grid;
-        gap: 16px;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 1rem 3rem;
+        padding: 1.75rem 0;
+        border-bottom: 1px solid var(--rule);
       }
-
-      .field {
-        display: grid;
-        gap: 8px;
+      .work-client {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
       }
-
-      .field label {
-        font-size: 0.88rem;
+      .work-item h4 {
+        margin: 0 0 0.5rem;
+        font-family: var(--serif);
+        font-size: 1.55rem;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+      .work-item h4 a {
+        color: var(--ink);
+        text-decoration-color: var(--rule);
+      }
+      .work-item h4 a:hover {
+        color: var(--link);
+        text-decoration-color: currentColor;
+      }
+      .work-item h4 svg {
+        width: 0.6em;
+        height: 0.6em;
+        margin-left: 0.2em;
+        vertical-align: 0.1em;
         color: var(--muted);
       }
-
-      .field input,
-      .field textarea {
-        width: 100%;
-        border-radius: 18px;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.03);
-        color: var(--text);
-        padding: 16px 18px;
-        outline: none;
-        transition:
-          border-color 0.2s ease,
-          transform 0.2s ease;
+      .work-item h4 svg {
+        transition: transform 0.2s ease;
       }
-
-      .field input:focus,
-      .field textarea:focus {
-        border-color: rgba(124, 58, 237, 0.6);
-        transform: translateY(-1px);
+      .work-item h4 a:hover svg {
+        transform: translate(2px, -2px);
+        color: var(--link);
       }
-
-      .form-note,
-      .success-message {
-        font-size: 0.92rem;
-        color: var(--muted);
+      .work-item p {
+        max-width: 38em;
       }
-
-      .success-message {
-        color: #86efac;
-        border: 1px solid rgba(34, 197, 94, 0.25);
-        background: rgba(34, 197, 94, 0.08);
-        padding: 14px 16px;
-        border-radius: 16px;
-        display: none;
-      }
-
-      .footer {
-        padding: 28px 0 48px;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .footer-inner {
+      .work-metrics {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        border-top: 1px solid var(--line);
-        padding-top: 22px;
+        gap: 2rem;
+        align-self: center;
+      }
+      .work-metrics dt {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .work-metrics dd {
+        font-family: var(--serif);
+        font-size: 1.7rem;
+        color: var(--ink);
+        line-height: 1.15;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      .work-tags {
+        align-self: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .work-tags li {
+        font-size: 0.85rem;
+        color: var(--body);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 0.2rem 0.6rem;
+      }
+      .note {
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+        color: var(--muted);
       }
 
-      [data-reveal] {
-        opacity: 0;
-        transform: translateY(24px);
+      /* Experience */
+      .timeline {
+        position: relative;
+        border-left: 2px solid var(--rule);
+        margin-left: 0.4rem;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: -2px;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--ink);
+        transform-origin: top;
+        transform: scaleY(var(--progress, 1));
+      }
+      .job::before {
         transition:
-          opacity 0.7s ease,
-          transform 0.7s ease;
+          background 0.3s ease,
+          transform 0.3s ease;
+      }
+      .job.reached::before {
+        background: var(--ink);
+        transform: scale(1.15);
+      }
+      .job.reached:first-child::before {
+        background: var(--mark);
+      }
+      .job {
+        position: relative;
+        display: grid;
+        grid-template-columns: 11rem minmax(0, 1fr);
+        gap: 0.5rem 2.5rem;
+        padding: 0 0 2.75rem 2rem;
+      }
+      .job:last-child {
+        padding-bottom: 0;
+      }
+      .job::before {
+        content: "";
+        position: absolute;
+        left: -7px;
+        top: 0.5rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 2px solid var(--ink);
+        z-index: 1;
+      }
+      .job:first-child::before {
+        background: var(--mark);
+      }
+      .job time {
+        font-size: 0.95rem;
+        color: var(--muted);
+        padding-top: 0.3rem;
+      }
+      .job h3 {
+        font-size: 1.45rem;
+        margin-bottom: 0.15rem;
+      }
+      .job .org {
+        color: var(--ink);
+        font-weight: 500;
+        margin-bottom: 0.75rem;
+      }
+      .job ul {
+        display: grid;
+        gap: 0.5rem;
+        max-width: 42em;
+      }
+      .job li {
+        padding-left: 1.1rem;
+        position: relative;
+      }
+      .job li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.7em;
+        width: 6px;
+        height: 1px;
+        background: var(--muted);
       }
 
-      [data-reveal].revealed {
-        opacity: 1;
-        transform: translateY(0);
+      /* Skills */
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2.5rem;
+      }
+      .skills h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .skills li + li {
+        margin-top: 0.45rem;
+      }
+      .process {
+        margin-top: 3.5rem;
+        padding: 1.5rem 1.75rem;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+      }
+      .process h3 {
+        font-family: var(--sans);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 1rem;
+        letter-spacing: 0;
+      }
+      .process ol {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1rem;
+        counter-reset: step;
+      }
+      .process li {
+        counter-increment: step;
+        font-size: 0.95rem;
+      }
+      .process li::before {
+        content: counter(step);
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      .process strong {
+        display: block;
+        color: var(--ink);
+        font-weight: 600;
       }
 
-      .hide {
-        display: none;
+      /* Contact */
+      .contact {
+        background: var(--ink);
+        color: color-mix(in srgb, var(--paper) 78%, var(--ink));
+      }
+      .contact h2 {
+        color: var(--paper);
+        font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+        max-width: 14em;
+        margin-bottom: 1.25rem;
+      }
+      .contact p {
+        max-width: 38em;
+        font-size: 1.1rem;
+      }
+      .contact-email {
+        display: inline-block;
+        margin: 2rem 0 1.5rem;
+        font-family: var(--serif);
+        font-size: clamp(1.5rem, 4vw, 2.6rem);
+        color: var(--paper);
+        text-decoration-color: var(--mark);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 8px;
+        overflow-wrap: anywhere;
+      }
+      .contact-email:hover {
+        text-decoration-thickness: 4px;
+      }
+      .contact .actions .button {
+        background: var(--mark);
+        border-color: var(--mark);
+        color: #14213d;
+      }
+      .contact .actions .button.ghost {
+        background: transparent;
+        color: var(--paper);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+      .contact .actions .button.ghost:hover {
+        border-color: rgba(255, 255, 255, 0.85);
+      }
+      .contact :focus-visible {
+        outline-color: var(--mark);
+      }
+      .copy-status {
+        margin-top: 1rem;
+        min-height: 1.6em;
+        font-size: 0.95rem;
+      }
+      :root[data-theme="dark"] .contact {
+        background: #1b2a47;
+        color: #c3cbd8;
+      }
+      :root[data-theme="dark"] .contact h2,
+      :root[data-theme="dark"] .contact-email,
+      :root[data-theme="dark"] .contact .actions .button.ghost {
+        color: #eef2f8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) .contact {
+          background: #1b2a47;
+          color: #c3cbd8;
+        }
+        :root:not([data-theme]) .contact h2,
+        :root:not([data-theme]) .contact-email,
+        :root:not([data-theme]) .contact .actions .button.ghost {
+          color: #eef2f8;
+        }
       }
 
-      @media (max-width: 1080px) {
-        .hero-layout,
-        .about-grid,
-        .contact-grid,
-        .project-grid,
-        .testimonial-grid,
-        .capability-list {
+      .site-footer {
+        padding: 1.75rem 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .site-footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem 2rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 960px) {
+        .hero .wrap,
+        .section-head {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .facts dl {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .facts div:nth-child(3) {
+          padding-left: 0;
+          border-left: 0;
+        }
+        .facts div:nth-child(n + 3) {
+          border-top: 1px solid var(--rule);
+        }
+        .skills {
           grid-template-columns: 1fr 1fr;
         }
-
-        .hero-card {
-          order: -1;
+        .process ol {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
         }
       }
-
-      @media (max-width: 820px) {
+      @media (max-width: 720px) {
         .site-nav {
-          flex-wrap: wrap;
-          padding: 16px 0;
+          display: none;
         }
-
-        .nav-links {
-          order: 3;
-          width: 100%;
-          justify-content: center;
-          flex-wrap: wrap;
-          padding-top: 8px;
-        }
-
-        .hero-layout,
-        .about-grid,
-        .contact-grid,
-        .project-grid,
-        .testimonial-grid,
-        .capability-list {
+        .work-item,
+        .job {
           grid-template-columns: 1fr;
         }
-
-        .hero-metrics,
-        .logo-strip {
+        .job time {
+          padding-top: 0;
+        }
+        .skills {
+          grid-template-columns: 1fr;
+        }
+        .process ol {
           grid-template-columns: 1fr 1fr;
         }
-
-        .hero-title {
-          font-size: 3.25rem;
+      }
+      @media (max-width: 480px) {
+        body {
+          font-size: 1rem;
         }
-
-        .section {
-          padding: 76px 0;
+        .wrap {
+          width: min(100% - 2rem, var(--wrap));
         }
-
-        .footer-inner {
-          flex-direction: column;
-          align-items: flex-start;
+        .facts dl {
+          grid-template-columns: 1fr;
+        }
+        .facts div,
+        .facts div + div {
+          padding: 1rem 0;
+          border-left: 0;
+        }
+        .facts div + div {
+          border-top: 1px solid var(--rule);
+        }
+        .serp {
+          padding: 1rem 1.1rem 1.25rem;
+        }
+        .serp-stats {
+          gap: 0.5rem;
+        }
+        .actions .button {
+          flex: 1 1 100%;
+        }
+        .header-actions .button:not(.icon-button) {
+          padding: 0 0.9rem;
+        }
+        .work-metrics {
+          gap: 1.25rem;
         }
       }
 
-      @media (max-width: 540px) {
-        .container {
-          width: min(calc(100% - 1.2rem), var(--max-width));
+      @media print {
+        .site-header,
+        .header-actions,
+        .actions,
+        .copy-status {
+          display: none;
         }
-
-        .hero-panel,
-        .hero-card,
-        .panel,
-        .project-card,
-        .testimonial-card,
-        .contact-card {
-          border-radius: 22px;
-          padding: 22px;
+        .contact {
+          background: none;
+          color: #000;
         }
-
-        .hero-metrics,
-        .logo-strip {
-          grid-template-columns: 1fr;
+        .contact h2,
+        .contact-email {
+          color: #000;
         }
-
-        .nav-actions {
-          width: 100%;
-          justify-content: space-between;
-        }
-
-        .hero-actions {
-          flex-direction: column;
-          align-items: stretch;
-        }
-
-        .btn {
-          width: 100%;
+        .serp-query .typed,
+        .serp-result {
+          animation: none;
         }
       }
     </style>
   </head>
   <body>
-    <header class="site-header">
-      <div class="container site-nav">
-        <a class="brand" href="#top" aria-label="Shubham Rajwar home">
-          <div class="brand-mark">SR</div>
-          <div class="brand-copy">
-            <strong>Shubham Rajwar</strong>
-            <span>Writer / Strategist / SEO</span>
-          </div>
-        </a>
+    <a class="skip" href="#main">Skip to content</a>
 
-        <nav class="nav-links" aria-label="Primary">
-          <a href="#about">About</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#main">Shubham Rajwar</a>
+        <nav class="site-nav" aria-label="Sections">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </nav>
-
-        <div class="nav-actions">
-          <button
-            class="btn theme-toggle"
-            id="themeToggle"
-            aria-label="Toggle color theme"
-          >
-            ◐
+        <div class="header-actions">
+          <button class="button ghost icon-button" id="themeToggle" type="button" aria-label="Switch colour theme">
+            <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+            <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
           </button>
-          <a class="btn btn-primary" href="#contact">Get in Touch</a>
+          <a class="button" href="mailto:shubhamrajwar05@gmail.com">Email me</a>
         </div>
       </div>
     </header>
 
-    <main id="top">
-      <section class="hero">
-        <div class="container hero-layout">
-          <div class="hero-panel" data-reveal>
-            <div class="status-row">
-              <span class="chip">Noida, India</span>
-              <span class="chip">Open to full-time roles</span>
-              <span class="chip">Delhi NCR / Remote / Hybrid</span>
-            </div>
-
-            <h1 class="hero-title">
-              SEO and AEO content that ranks, converts, and compounds.
+    <main id="main">
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="wrap">
+          <div>
+            <h1 id="intro-title">
+              Shubham Rajwar
+              <span class="role">Content strategist and SEO writer</span>
             </h1>
-
-            <p class="hero-copy">
-              I'm a content strategist with 3+ years in SEO, AEO and technical
-              writing. At GrowthTrack I run blog, landing page and content audit
-              work for universities like Shiv Nadar University, BML Munjal
-              University, SRM University-AP and Mahindra University. I'm now
-              looking for a full-time content strategy or SEO content role.
+            <p class="lead">
+              I've spent 3+ years writing SEO, AEO and technical content. Right
+              now I plan and write blogs, landing pages and content audits for
+              universities at GrowthTrack. I'm looking for a full-time content
+              strategy or SEO content role.
             </p>
-
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#experience">See My Experience</a>
-              <a class="btn" href="mailto:shubhamrajwar05@gmail.com"
-                >Email Me</a
-              >
-            </div>
-
-            <div class="hero-metrics">
-              <div class="metric">
-                <strong>150+</strong>
-                <span>Articles, pages, and long-form assets shipped</span>
-              </div>
-              <div class="metric">
-                <strong>3+ yrs</strong>
-                <span
-                  >Experience across SEO, editorial, and product content</span
-                >
-              </div>
-              <div class="metric">
-                <strong>200%</strong>
-                <span>Organic growth achieved in top-performing campaigns</span>
-              </div>
+            <div class="actions">
+              <a class="button" href="#work">See published work</a>
+              <a class="button ghost" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener">LinkedIn profile</a>
             </div>
           </div>
 
-          <aside class="hero-card" data-reveal>
-            <div class="hero-card-top">
-              <div class="profile-block">
-                <div class="availability">Open to full-time roles</div>
-                <h2>Content strategist for high-intent audiences</h2>
-                <p>
-                  Mixing research, positioning, and clean storytelling to build
-                  trust at every stage of the funnel.
-                </p>
-              </div>
+          <figure class="serp" aria-label="One of my blogs as a search result, with its traffic numbers">
+            <div class="serp-query" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <span class="typed">best engineering courses for future careers</span>
             </div>
+            <div class="serp-result">
+              <div class="serp-site">
+                <span class="serp-favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong>snu.edu.in › blogs</span>
+              </div>
+              <a class="serp-title" href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener">10 Best Engineering Courses for Future Careers in 2030 &amp; Beyond</a>
+              <p class="serp-snippet">
+                A guide for Class 12th students picking the
+                <b>best engineering courses</b> by career demand, pay and the
+                skills each branch builds.
+              </p>
+              <dl class="serp-stats">
+                <div><dt>Organic visits</dt><dd>49.7k</dd></div>
+                <div><dt>Clicks</dt><dd>59.9k</dd></div>
+                <div><dt>Impressions</dt><dd>2.18M</dd></div>
+              </dl>
+            </div>
+            <figcaption class="serp-caption">My top-performing blog. Figures from the client's SEO performance report.</figcaption>
+          </figure>
+        </div>
+      </section>
 
-            <ul class="stack-list">
-              <li>
-                <span>Primary focus</span
-                ><span>SEO and AEO content, content strategy, technical writing</span>
-              </li>
-              <li>
-                <span>Industries</span
-                ><span>Higher education, developer education, D2C, healthcare</span>
-              </li>
-              <li>
-                <span>Best at</span
-                ><span>Topic clusters, content audits, landing pages, AI-search optimisation</span>
-              </li>
-              <li>
-                <span>Workflow</span
-                ><span>Research → structure → draft → optimize → iterate</span>
-              </li>
-            </ul>
+      <section class="facts" aria-label="Quick facts">
+        <div class="wrap">
+          <dl>
+            <div><dt>Looking for</dt><dd>Full-time content strategist or SEO content role</dd></div>
+            <div><dt>Where</dt><dd>Delhi NCR, remote or hybrid. Based in Noida</dd></div>
+            <div><dt>Experience</dt><dd>3+ years, 150+ articles and pages shipped</dd></div>
+            <div><dt>Sectors</dt><dd>Higher education, developer education, D2C, healthcare</dd></div>
+          </dl>
+        </div>
+      </section>
 
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="work-title">Published work</h2>
+            <p>
+              Six live pieces across three kinds of writing. The traffic
+              numbers sit next to the pieces they belong to, so you can open the
+              page and check the writing behind them.
+            </p>
+          </div>
+
+          <div class="work-group">
+            <h3>SEO content for universities</h3>
+
+            <article class="work-item">
+              <div>
+                <p class="work-client">Shiv Nadar University</p>
+                <h4><a href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener">10 Best Engineering Courses for Future Careers<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
+                <p>A career guide for Class 12th students choosing an engineering branch. It's built around high-volume course queries and answers the decision instead of just listing options.</p>
+              </div>
+              <dl class="work-metrics">
+                <div><dt>Visits</dt><dd>49.7k</dd></div>
+                <div><dt>Clicks</dt><dd>59.9k</dd></div>
+                <div><dt>Impressions</dt><dd>2.18M</dd></div>
+              </dl>
+            </article>
+
+            <article class="work-item">
+              <div>
+                <p class="work-client">The Apollo University</p>
+                <h4><a href="https://apollouniversity.edu.in/blog/top-entrance-exams-after-12th-science-in-india-2026-pcm-pcb/" target="_blank" rel="noopener">Top Entrance Exams After 12th Science (PCM and PCB)<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
+                <p>Maps every major exam to the subjects a student took in Class 12th, with eligibility, exam pattern and career routes in one table-led guide.</p>
+              </div>
+              <dl class="work-metrics">
+                <div><dt>Visits</dt><dd>15.5k</dd></div>
+                <div><dt>Clicks</dt><dd>19.4k</dd></div>
+              </dl>
+            </article>
+
+            <article class="work-item">
+              <div>
+                <p class="work-client">Shiv Nadar University</p>
+                <h4><a href="https://snu.edu.in/blogs/top-10-computer-courses-after-12th-for-a-high-paying-career/" target="_blank" rel="noopener">Top 10 Computer Courses After 12th<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
+                <p>Compares computer courses by career outcome and pay, for students and parents weighing their options right after Class 12th. It ranks on a crowded keyword.</p>
+              </div>
+              <dl class="work-metrics">
+                <div><dt>Visits</dt><dd>14.4k</dd></div>
+                <div><dt>Clicks</dt><dd>19.2k</dd></div>
+                <div><dt>Impressions</dt><dd>1.71M</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="work-group">
+            <h3>Technical writing for developer education</h3>
+
+            <article class="work-item">
+              <div>
+                <p class="work-client">Hero Vired</p>
+                <h4><a href="https://herovired.com/learning-hub/blogs/4-pillars-of-oop/" target="_blank" rel="noopener">The 4 Pillars of OOP, with Examples<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
+                <p>Abstraction, encapsulation, inheritance and polymorphism explained with working code, plus SOLID, DRY and KISS for learners moving past the basics.</p>
+              </div>
+              <ul class="work-tags" aria-label="Topics">
+                <li>Programming concepts</li>
+                <li>Code examples</li>
+              </ul>
+            </article>
+
+            <article class="work-item">
+              <div>
+                <p class="work-client">Hero Vired</p>
+                <h4><a href="https://herovired.com/learning-hub/blogs/what-is-ci-cd-pipeline/" target="_blank" rel="noopener">What Is a CI/CD Pipeline?<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
+                <p>How continuous integration and delivery work, phase by phase, with the tools teams actually use, such as Jenkins and GitLab CI/CD.</p>
+              </div>
+              <ul class="work-tags" aria-label="Topics">
+                <li>DevOps</li>
+                <li>Process explainer</li>
+                <li>Tooling</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="work-group">
+            <h3>B2B content</h3>
+
+            <article class="work-item">
+              <div>
+                <p class="work-client">GrowthTrack agency blog</p>
+                <h4><a href="https://thegrowthtrack.com/blog/8-smart-seo-strategies-to-boost-university-visibility-online/" target="_blank" rel="noopener">8 SEO Strategies to Boost University Visibility<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
+                <p>Thought leadership for university marketing teams, covering site health, intent-led keywords, backlinks and accessibility.</p>
+              </div>
+              <dl class="work-metrics">
+                <div><dt>Impressions</dt><dd>26.8k</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <p class="note">Traffic figures come from client SEO performance reports.</p>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="exp-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="exp-title">Experience</h2>
+            <p>
+              I started in technical writing, moved into SEO content for
+              brands, and now own the content workflow for higher education
+              clients.
+            </p>
+          </div>
+
+          <ol class="timeline">
+            <li class="job">
+              <time datetime="2024-09">Sep 2024 to now</time>
+              <div>
+                <h3>Content Writer and SEO Strategist</h3>
+                <p class="org">Growthtrack Info Tech, Noida</p>
+                <ul>
+                  <li>Write long-form SEO blogs, landing pages, emailers and infographic briefs for SRM University-AP, BML Munjal University, Mahindra University and Shiv Nadar University.</li>
+                  <li>Own the workflow end to end, from keyword research and briefs to final delivery.</li>
+                  <li>Run content audits and AEO rewrites so pages answer questions clearly for AI search.</li>
+                  <li>Write meta descriptions at scale, 50+ URLs per project.</li>
+                  <li>Built an in-house SEO intelligence tool on the Claude and Gemini APIs.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="job">
+              <time datetime="2024-03">Mar 2024 to Aug 2024</time>
+              <div>
+                <h3>Freelance Content Writer</h3>
+                <p class="org">Social media and D2C brands</p>
+                <ul>
+                  <li>Website copy, product listings and SEO blogs for personal care and D2C healthcare brands.</li>
+                  <li>Content calendars and platform-specific copy for Instagram and LinkedIn.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="job">
+              <time datetime="2022-12">Dec 2022 to Feb 2024</time>
+              <div>
+                <h3>Technical Writer</h3>
+                <p class="org">JavaTpoint</p>
+                <ul>
+                  <li>100+ tutorials, guides and articles on Python, Java, C/C++ and SQL for a high-traffic developer education platform.</li>
+                  <li>Wrote with on-page SEO and technical accuracy in mind.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="skills-title">What I bring to a content team</h2>
+            <p>
+              I can plan the strategy and write the pages myself, which means
+              fewer handoffs between the brief and the published piece.
+            </p>
+          </div>
+
+          <div class="skills">
             <div>
-              <div class="eyebrow">Worked with themes like</div>
-              <div class="logo-strip">
-                <div>SEO</div>
-                <div>AEO</div>
-                <div>Higher Ed</div>
-                <div>Docs</div>
-              </div>
+              <h3>Strategy</h3>
+              <ul>
+                <li>Keyword research and intent mapping</li>
+                <li>Topic clusters and content briefs</li>
+                <li>Content audits and refresh plans</li>
+                <li>Landing page structure</li>
+              </ul>
             </div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="section" id="about">
-        <div class="container">
-          <div data-reveal>
-            <div class="eyebrow">About</div>
-            <h2 class="section-title">
-              Content built like product, not filler.
-            </h2>
-            <p class="section-copy">
-              My approach combines editorial clarity with performance thinking.
-              I map user intent, shape content around search demand, and write
-              in a way that keeps both readers and business goals in focus. That
-              means fewer vanity pieces, more durable assets.
-            </p>
-          </div>
-
-          <div class="about-grid">
-            <div class="panel" data-reveal>
-              <h3 style="font-size: 1.5rem; margin-bottom: 14px">What I do</h3>
-              <div class="capability-list">
-                <div class="capability-card">
-                  <h3>SEO Content Strategy</h3>
-                  <p>
-                    Topic clusters, keyword mapping, content briefs, refresh
-                    plans, and growth-oriented editorial systems.
-                  </p>
-                </div>
-                <div class="capability-card">
-                  <h3>Technical Writing</h3>
-                  <p>
-                    Clear explainers, process documentation, product education,
-                    and structured knowledge assets for complex products.
-                  </p>
-                </div>
-                <div class="capability-card">
-                  <h3>Conversion Copy</h3>
-                  <p>
-                    Messaging for landing pages, launch campaigns, and sales
-                    flows designed to reduce friction and improve action.
-                  </p>
-                </div>
-              </div>
+            <div>
+              <h3>Writing</h3>
+              <ul>
+                <li>Long-form SEO blogs and guides</li>
+                <li>Landing page and website copy</li>
+                <li>Emailers and social copy</li>
+                <li>Technical tutorials in Python, Java, C/C++ and SQL</li>
+              </ul>
             </div>
-
-            <div class="panel" data-reveal>
-              <h3 style="font-size: 1.5rem; margin-bottom: 14px">How I work</h3>
-              <ul class="contact-list">
-                <li>
-                  <span>01</span
-                  ><span
-                    >Audit your audience, product, and search landscape</span
-                  >
-                </li>
-                <li>
-                  <span>02</span
-                  ><span>Build a narrative angle that aligns with intent</span>
-                </li>
-                <li>
-                  <span>03</span
-                  ><span
-                    >Write for readability, trust, and discoverability</span
-                  >
-                </li>
-                <li>
-                  <span>04</span
-                  ><span>Ship content with measurable business purpose</span>
-                </li>
-                <li>
-                  <span>05</span
-                  ><span>Review performance and iterate where needed</span>
-                </li>
+            <div>
+              <h3>SEO and AI search</h3>
+              <ul>
+                <li>AEO rewrites for answer engines</li>
+                <li>On-page SEO and metadata at scale</li>
+                <li>Prompt-based workflows on Claude and Gemini APIs</li>
+                <li>Reporting on clicks, impressions and organic visits</li>
               </ul>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section class="section" id="work">
-        <div class="container">
-          <div data-reveal>
-            <div class="eyebrow">Selected work</div>
-            <h2 class="section-title">A portfolio of strategy-led writing.</h2>
-            <p class="section-copy">
-              Published pieces with live links. Traffic figures are from the
-              client SEO performance reports.
-            </p>
-          </div>
-
-          <div
-            class="filter-row"
-            role="tablist"
-            aria-label="Project filters"
-            data-reveal
-          >
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="seo">SEO Content</button>
-            <button class="filter-btn" data-filter="technical">
-              Technical Writing
-            </button>
-            <button class="filter-btn" data-filter="b2b">B2B Content</button>
-          </div>
-
-          <div class="project-grid" id="projectGrid">
-            <article class="project-card" data-category="seo" data-reveal>
-              <span class="project-tag">SEO Content · Shiv Nadar University</span>
-              <h3>10 Best Engineering Courses for Future Careers</h3>
-              <p>
-                A career guide for Class 12th students choosing an engineering branch, built around high-volume course queries and written to answer the decision, not just list options.
-              </p>
-              <div class="project-meta">
-                <span>49.7k organic visits</span>
-                <span>59.9k clicks</span>
-                <span>2.18M impressions</span>
-              </div>
-              <div class="project-links">
-                <a
-                  class="btn"
-                  href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Read the Blog</a
-                >
-                <span class="inline-link">My top-performing piece</span>
-              </div>
-            </article>
-
-            <article class="project-card" data-category="seo" data-reveal>
-              <span class="project-tag">SEO Content · The Apollo University</span>
-              <h3>Top Entrance Exams After 12th Science (PCM & PCB)</h3>
-              <p>
-                Maps every major exam to the subjects a student took in Class 12th, with eligibility, pattern and career routes in one table-led guide.
-              </p>
-              <div class="project-meta">
-                <span>15.5k organic visits</span>
-                <span>19.4k clicks</span>
-                <span>Table-led guide</span>
-              </div>
-              <div class="project-links">
-                <a
-                  class="btn"
-                  href="https://apollouniversity.edu.in/blog/top-entrance-exams-after-12th-science-in-india-2026-pcm-pcb/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Read the Blog</a
-                >
-                <span class="inline-link">Built for PCM and PCB intent</span>
-              </div>
-            </article>
-
-            <article class="project-card" data-category="seo" data-reveal>
-              <span class="project-tag">SEO Content · Shiv Nadar University</span>
-              <h3>Top 10 Computer Courses After 12th</h3>
-              <p>
-                A comparison of computer courses by career outcome and pay, written for students and parents weighing options right after Class 12th.
-              </p>
-              <div class="project-meta">
-                <span>14.4k organic visits</span>
-                <span>19.2k clicks</span>
-                <span>1.71M impressions</span>
-              </div>
-              <div class="project-links">
-                <a
-                  class="btn"
-                  href="https://snu.edu.in/blogs/top-10-computer-courses-after-12th-for-a-high-paying-career/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Read the Blog</a
-                >
-                <span class="inline-link">Ranking on a crowded keyword</span>
-              </div>
-            </article>
-
-            <article class="project-card" data-category="technical" data-reveal>
-              <span class="project-tag">Technical Writing · Hero Vired</span>
-              <h3>The 4 Pillars of OOP, with Examples</h3>
-              <p>
-                Abstraction, encapsulation, inheritance and polymorphism explained with working examples, plus SOLID, DRY and KISS for learners moving past the basics.
-              </p>
-              <div class="project-meta">
-                <span>Programming concepts</span>
-                <span>Code examples</span>
-                <span>Learner audience</span>
-              </div>
-              <div class="project-links">
-                <a
-                  class="btn"
-                  href="https://herovired.com/learning-hub/blogs/4-pillars-of-oop/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Read the Article</a
-                >
-                <span class="inline-link">Complex ideas, kept accurate</span>
-              </div>
-            </article>
-
-            <article class="project-card" data-category="technical" data-reveal>
-              <span class="project-tag">Technical Writing · Hero Vired</span>
-              <h3>What Is a CI/CD Pipeline?</h3>
-              <p>
-                How continuous integration and delivery work, phase by phase, with the benefits and the tools teams actually use, such as Jenkins and GitLab CI/CD.
-              </p>
-              <div class="project-meta">
-                <span>DevOps</span>
-                <span>Process explainer</span>
-                <span>Tooling overview</span>
-              </div>
-              <div class="project-links">
-                <a
-                  class="btn"
-                  href="https://herovired.com/learning-hub/blogs/what-is-ci-cd-pipeline/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Read the Article</a
-                >
-                <span class="inline-link">Workflow made easy to follow</span>
-              </div>
-            </article>
-
-            <article class="project-card" data-category="b2b" data-reveal>
-              <span class="project-tag">B2B Content · GrowthTrack</span>
-              <h3>8 SEO Strategies to Boost University Visibility</h3>
-              <p>
-                Agency thought-leadership for university marketing teams, covering site health, intent-led keywords, backlinks and accessibility.
-              </p>
-              <div class="project-meta">
-                <span>B2B audience</span>
-                <span>26.8k impressions</span>
-                <span>Agency blog</span>
-              </div>
-              <div class="project-links">
-                <a
-                  class="btn"
-                  href="https://thegrowthtrack.com/blog/8-smart-seo-strategies-to-boost-university-visibility-online/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Read the Blog</a
-                >
-                <span class="inline-link">Written for decision-makers</span>
-              </div>
-            </article>
+          <div class="process">
+            <h3>How a piece moves from idea to live page</h3>
+            <ol>
+              <li><strong>Research</strong>Search demand, audience questions and what already ranks</li>
+              <li><strong>Structure</strong>An outline built on intent, agreed before drafting</li>
+              <li><strong>Draft</strong>Plain, specific writing with sources checked</li>
+              <li><strong>Optimise</strong>On-page SEO, metadata and answer-ready sections</li>
+              <li><strong>Iterate</strong>Review performance and refresh what slips</li>
+            </ol>
           </div>
         </div>
       </section>
 
-      <section class="section" id="experience">
-        <div class="container">
-          <div data-reveal>
-            <div class="eyebrow">Experience</div>
-            <h2 class="section-title">
-              Where the work has come from.
-            </h2>
-            <p class="section-copy">
-              My work sits at the intersection of editorial quality and business
-              performance. Here’s the path that shaped that perspective.
-            </p>
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 id="contact-title">Hiring for content strategy or SEO?</h2>
+          <p>
+            I'm open to full-time content strategist, SEO content and content
+            marketing roles in Delhi NCR, remote or hybrid. Email me and I'll
+            send my résumé and more samples, usually within 24 hours.
+          </p>
+          <a class="contact-email" href="mailto:shubhamrajwar05@gmail.com" id="emailLink">shubhamrajwar05@gmail.com</a>
+          <div class="actions">
+            <button class="button" type="button" id="copyEmail">Copy email address</button>
+            <a class="button ghost" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener">Message me on LinkedIn</a>
           </div>
-
-          <div class="timeline">
-            <div class="timeline-item" data-reveal>
-              <div class="timeline-top">
-                <h3>Content Writer &amp; SEO Strategist, Growthtrack Info Tech</h3>
-                <span>Sep 2024 – Present</span>
-              </div>
-              <p>
-                Long-form SEO blogs, landing page copy, emailers and infographic
-                briefs for higher education clients including SRM University-AP,
-                BML Munjal University, Mahindra University and Shiv Nadar
-                University. I own the workflow from keyword research and briefs
-                to final delivery, run content audits and AEO rewrites, write
-                meta descriptions at scale (50+ URLs per project), and built an
-                in-house SEO intelligence tool on the Claude and Gemini APIs.
-              </p>
-            </div>
-
-            <div class="timeline-item" data-reveal>
-              <div class="timeline-top">
-                <h3>Freelance Content Writer, Social Media &amp; D2C</h3>
-                <span>Mar 2024 – Aug 2024</span>
-              </div>
-              <p>
-                Website copy, product listings and SEO blogs for personal care
-                and D2C healthcare brands, plus content calendars and
-                platform-specific copy for Instagram and LinkedIn.
-              </p>
-            </div>
-
-            <div class="timeline-item" data-reveal>
-              <div class="timeline-top">
-                <h3>Technical Writer, JavaTpoint</h3>
-                <span>Dec 2022 – Feb 2024</span>
-              </div>
-              <p>
-                100+ tutorials, guides and articles on Python, Java, C/C++ and
-                SQL for a high-traffic developer education platform, written
-                with on-page SEO and technical accuracy in mind.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="contact">
-        <div class="container">
-          <div data-reveal>
-            <div class="eyebrow">Contact</div>
-            <h2 class="section-title">
-              Hiring for content strategy or SEO?
-            </h2>
-            <p class="section-copy">
-              I'm open to full-time content strategist, SEO content and content
-              marketing roles in Delhi NCR, remote or hybrid. Email me and I'll
-              share my résumé and more samples.
-            </p>
-          </div>
-
-          <div class="contact-grid">
-            <div class="contact-card" data-reveal>
-              <h3 style="font-size: 1.5rem; margin-bottom: 14px">
-                Contact details
-              </h3>
-              <ul class="contact-list" style="margin-top: 18px">
-                <li>
-                  <span>Email</span
-                  ><span id="emailText">shubhamrajwar05@gmail.com</span>
-                </li>
-                <li>
-                  <span>LinkedIn</span
-                  ><a href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noreferrer" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">shubham-rajwar</a>
-                </li>
-                <li><span>Location</span><span>Noida, India</span></li>
-                <li>
-                  <span>Work model</span
-                  ><span>Full-time · Delhi NCR / Remote / Hybrid</span>
-                </li>
-                <li>
-                  <span>Response time</span><span>Usually within 24 hours</span>
-                </li>
-              </ul>
-
-              <div
-                class="hero-actions"
-                style="margin-top: 24px; margin-bottom: 0"
-              >
-                <button class="btn" id="copyEmailBtn">Copy Email</button>
-                <a
-                  class="btn btn-primary"
-                  href="mailto:shubhamrajwar05@gmail.com"
-                  >Start via Email</a
-                >
-              </div>
-
-              <p class="form-note" id="copyFeedback" style="margin-top: 16px">
-                Prefer email for the fastest response.
-              </p>
-            </div>
-
-            <div class="contact-card" data-reveal>
-              <h3 style="font-size: 1.5rem; margin-bottom: 14px">
-                Send a message
-              </h3>
-              <form class="contact-form" id="contactForm">
-                <div class="field">
-                  <label for="name">Name</label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    placeholder="Your name"
-                    required
-                  />
-                </div>
-                <div class="field">
-                  <label for="email">Email</label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="you@example.com"
-                    required
-                  />
-                </div>
-                <div class="field">
-                  <label for="brief">Message</label>
-                  <textarea
-                    id="brief"
-                    name="brief"
-                    rows="5"
-                    placeholder="Tell me about the role, team and what you are looking for."
-                    required
-                  ></textarea>
-                </div>
-                <button class="btn btn-primary" type="submit">
-                  Send via Email
-                </button>
-                <p class="success-message" id="successMessage">
-                  Your email app should open with this message ready to send.
-                </p>
-                <p class="form-note">
-                  This opens your email app. Nothing is stored on this site.
-                </p>
-              </form>
-            </div>
-          </div>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p>© <span id="year"></span> Shubham Rajwar. All rights reserved.</p>
-        <p>
-          Content strategist and SEO writer based in Noida, India.
-        </p>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© <span id="year">2026</span> Shubham Rajwar</p>
+        <p>Content strategist and SEO writer in Noida, India</p>
       </div>
     </footer>
 
     <script>
-      const root = document.documentElement;
-      const savedTheme = localStorage.getItem("portfolio-theme");
-
-      if (savedTheme) {
-        root.setAttribute("data-theme", savedTheme);
-      }
-
-      const themeToggle = document.getElementById("themeToggle");
-      themeToggle.addEventListener("click", () => {
-        const nextTheme =
-          root.getAttribute("data-theme") === "light" ? "dark" : "light";
-        root.setAttribute("data-theme", nextTheme);
-        localStorage.setItem("portfolio-theme", nextTheme);
-      });
-
-      const filterButtons = document.querySelectorAll(".filter-btn");
-      const projectCards = document.querySelectorAll(".project-card");
-
-      filterButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const filter = button.dataset.filter;
-
-          filterButtons.forEach((btn) => btn.classList.remove("active"));
-          button.classList.add("active");
-
-          projectCards.forEach((card) => {
-            const matches =
-              filter === "all" || card.dataset.category === filter;
-            card.classList.toggle("hide", !matches);
-          });
+      (function () {
+        var root = document.documentElement;
+        document.getElementById("themeToggle").addEventListener("click", function () {
+          var current =
+            root.dataset.theme ||
+            (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          var next = current === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          localStorage.setItem("portfolio-theme", next);
         });
-      });
 
-      const revealElements = document.querySelectorAll("[data-reveal]");
+        var status = document.getElementById("copyStatus");
+        var email = document.getElementById("emailLink").textContent.trim();
+        document.getElementById("copyEmail").addEventListener("click", function () {
+          if (!navigator.clipboard) {
+            status.textContent = "Copy isn't available here. The address is " + email + ".";
+            return;
+          }
+          navigator.clipboard.writeText(email).then(
+            function () { status.textContent = "Email address copied."; },
+            function () { status.textContent = "Copy didn't work. The address is " + email + "."; }
+          );
+        });
 
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("revealed");
-              revealObserver.unobserve(entry.target);
-            }
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (still || !("IntersectionObserver" in window)) return;
+
+        // Numbers count up the first time they scroll into view
+        var numbers = document.querySelectorAll(".serp-stats dd, .work-metrics dd");
+        var countObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            countObserver.unobserve(entry.target);
+            countUp(entry.target);
           });
-        },
-        { threshold: 0.14 },
-      );
-
-      revealElements.forEach((element) => revealObserver.observe(element));
-
-      const contactForm = document.getElementById("contactForm");
-      const successMessage = document.getElementById("successMessage");
-
-      contactForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const f = new FormData(contactForm);
-        const subject = encodeURIComponent("Hello from " + f.get("name"));
-        const body = encodeURIComponent(f.get("brief") + "\n\n" + f.get("name") + " (" + f.get("email") + ")");
-        window.location.href = "mailto:shubhamrajwar05@gmail.com?subject=" + subject + "&body=" + body;
-        successMessage.style.display = "block";
-      });
-
-      const copyEmailBtn = document.getElementById("copyEmailBtn");
-      const copyFeedback = document.getElementById("copyFeedback");
-      const emailText = document.getElementById("emailText").textContent;
-
-      copyEmailBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(emailText);
-          copyFeedback.textContent = "Email copied to clipboard.";
-        } catch (error) {
-          copyFeedback.textContent = "Clipboard unavailable. Use: " + emailText;
+        }, { threshold: 0.6 });
+        numbers.forEach(function (el) {
+          var m = el.textContent.trim().match(/^([\d.]+)(\D*)$/);
+          if (!m) return;
+          el.dataset.value = m[1];
+          el.dataset.suffix = m[2];
+          el.dataset.places = (m[1].split(".")[1] || "").length;
+          el.style.minWidth = el.offsetWidth + "px";
+          countObserver.observe(el);
+        });
+        function countUp(el) {
+          var target = parseFloat(el.dataset.value);
+          var places = +el.dataset.places;
+          var suffix = el.dataset.suffix;
+          var delay = el.closest(".serp") ? 1800 : 0;
+          var start;
+          el.textContent = (0).toFixed(places) + suffix;
+          setTimeout(function () {
+            requestAnimationFrame(function step(t) {
+              if (!start) start = t;
+              var k = Math.min((t - start) / 1100, 1);
+              var eased = 1 - Math.pow(1 - k, 3);
+              el.textContent = (target * eased).toFixed(places) + suffix;
+              if (k < 1) requestAnimationFrame(step);
+            });
+          }, delay);
         }
-      });
 
-      const sections = document.querySelectorAll("main section[id]");
-      const navLinks = document.querySelectorAll(".nav-links a");
-
-      const navObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              navLinks.forEach((link) => {
-                link.classList.toggle(
-                  "active",
-                  link.getAttribute("href") === "#" + entry.target.id,
-                );
-              });
-            }
+        // Experience line fills in as you read down it
+        var timeline = document.querySelector(".timeline");
+        var jobs = timeline.querySelectorAll(".job");
+        var ticking = false;
+        function drawTimeline() {
+          ticking = false;
+          var box = timeline.getBoundingClientRect();
+          var line = innerHeight * 0.6;
+          var p = Math.min(Math.max((line - box.top) / box.height, 0), 1);
+          timeline.style.setProperty("--progress", p.toFixed(3));
+          jobs.forEach(function (job) {
+            job.classList.toggle("reached", job.getBoundingClientRect().top + 8 < line);
           });
-        },
-        {
-          threshold: 0.45,
-        },
-      );
-
-      sections.forEach((section) => navObserver.observe(section));
-
-      document.getElementById("year").textContent = new Date().getFullYear();
+        }
+        addEventListener("scroll", function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(drawTimeline);
+          }
+        }, { passive: true });
+        drawTimeline();
+      })();
     </script>
   </body>
 </html>
