@@ -1181,6 +1181,18 @@
         animation: arrive 0.3s ease both;
       }
 
+      /* People also ask, shown between results */
+      .js .serp .paa-inline.block {
+        padding: 0.25rem 0 1.75rem;
+        margin-bottom: 1.5rem;
+        animation: none;
+      }
+      .paa-inline .block-title {
+        font-size: 20px;
+        line-height: 26px;
+        margin-bottom: 0.75rem;
+      }
+
       /* Each tab is its own page once JS is on */
       .js .serp .block[data-view]:not(.view-on) {
         display: none;
@@ -3698,6 +3710,7 @@
           if (scroll) document.getElementById(id === "work" ? "results" : id).scrollIntoView({ behavior: still ? "auto" : "smooth" });
           drawTimeline();
           document.querySelectorAll(".sk-row").forEach(function (r) { if (r._update) r._update(); });
+          placePaa();
         }
         function hashView() {
           var h = location.hash.slice(1);
@@ -3805,6 +3818,7 @@
           prevBtn.hidden = n === 1;
           var aioBox = document.getElementById("aio"); if (aioBox) aioBox.hidden = n !== 1;
           nextBtn.hidden = n === pageCount;
+          placePaa();
           count.textContent = n === 1
             ? "About " + TOTAL + " results, all written by Shubham"
             : "Page " + n + " of about " + TOTAL + " results";
@@ -3833,6 +3847,7 @@
           filterActive = tag !== "all";
           typeInto(barQuery, q, 28);
           if (!filterActive) {
+            placePaa();
             note.hidden = true;
             pager.hidden = false;
             showPage(1, true);
@@ -3846,6 +3861,7 @@
           });
           pager.hidden = true;
           document.getElementById("aio").hidden = true;
+          placePaa();
           count.textContent = "About " + shown + " result" + (shown === 1 ? "" : "s") + " for \u201c" + q + "\u201d";
           note.hidden = false;
           note.innerHTML = 'Showing one kind of work from every page. <button type="button" id="clearFilter">Show all ' + TOTAL + ' results</button>';
@@ -4242,6 +4258,23 @@
             all.forEach(function (o) { if (o !== d && o.open) o.open = false; });
           });
         });
+
+        // People also ask sits between the results on page 1, the way a search page shows it
+        var paaHome = null;
+        function placePaa() {
+          var paa = document.getElementById("questions");
+          if (!paaHome) { paaHome = document.createComment("people also ask"); paa.parentNode.insertBefore(paaHome, paa); }
+          var firstPage = Array.prototype.filter.call(document.querySelectorAll("#work .result"), function (r) { return r.dataset.page === "1"; });
+          var inline = activeId === "work" && currentPage === 1 && !filterActive && firstPage.length > 2;
+          if (inline) {
+            if (paa.previousElementSibling !== firstPage[1]) firstPage[1].after(paa);
+            paa.classList.add("paa-inline", "view-on");
+          } else {
+            if (paaHome.nextSibling !== paa) paaHome.after(paa);
+            paa.classList.remove("paa-inline");
+            paa.classList.toggle("view-on", activeId === "questions");
+          }
+        }
 
         var startView = hashView();
         route(startView || "work", false);
