@@ -531,6 +531,9 @@
       }
 
       /* Home screen: the opening scene */
+      .home[hidden] {
+        display: none !important;
+      }
       .home {
         min-height: calc(100svh - 110px);
         display: grid;
@@ -2460,7 +2463,7 @@
           <div class="ent-media">
             <div class="ent-collage">
               <div class="ent-photo" role="img" aria-label="Shubham Rajwar's initials">SR<small>Noida, Uttar Pradesh</small></div>
-              <a class="ent-shot ent-shot-serp" href="#work" aria-label="Search results he has written, see Work">
+              <a class="ent-shot ent-shot-serp" href="https://www.sharda.ac.in/blog/top-bba-colleges-delhi-ncr/" target="_blank" rel="noopener" aria-label="Top BBA Colleges in Delhi NCR, a blog he wrote for Sharda University (opens in a new tab)">
                 <span class="u">sharda.ac.in › blog</span>
                 <span class="t">Top BBA Colleges in Delhi NCR</span>
                 <i style="width: 92%"></i><i style="width: 78%"></i><i style="width: 55%"></i>
@@ -3571,10 +3574,11 @@
 
         // Scene 2: scrolling lifts the search box into the header
         var home = document.querySelector(".home");
+        var introGone = false;
         var ticking = false;
         function onScroll() {
           ticking = false;
-          var p = Math.min(Math.max(scrollY / (home.offsetHeight * 0.7), 0), 1);
+          var p = introGone ? 1 : Math.min(Math.max(scrollY / (home.offsetHeight * 0.7), 0), 1);
           root.style.setProperty("--p", p.toFixed(3));
           drawTimeline();
         }
@@ -3618,10 +3622,11 @@
           var id = a.getAttribute("href").slice(1);
           if (VIEWS.indexOf(id) === -1) return;
           e.preventDefault();
-          if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+          if (location.hash !== "#" + id) history.pushState({ serp: 1 }, "", "#" + id);
           route(id, true);
         });
-        addEventListener("popstate", function () {
+        addEventListener("popstate", function (e) {
+          if (introGone && !(e.state && e.state.serp)) { restoreIntro(); return; }
           if (hashView() || location.hash === "" ) route(hashView() || "work", true);
         });
 
@@ -4005,7 +4010,7 @@
             close();
             input.blur();
             if (id === "contact") { document.getElementById("contact").scrollIntoView({ behavior: still ? "auto" : "smooth" }); return; }
-            if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+            if (location.hash !== "#" + id) history.pushState({ serp: 1 }, "", "#" + id);
             route(id, true);
           }
           function submit() {
@@ -4102,9 +4107,41 @@
           });
         })();
 
+        // One-way intro: once you've scrolled past it, it's gone until Back or a reload
+        function hideIntro() {
+          if (introGone) return;
+          var h = home.offsetHeight;
+          introGone = true;
+          home.hidden = true;
+          root.classList.add("intro-gone");
+          root.style.setProperty("--p", "1");
+          window.scrollTo(0, Math.max(0, scrollY - h));
+          history.pushState({ serp: 1 }, "", location.hash || "#work");
+        }
+        function restoreIntro() {
+          introGone = false;
+          home.hidden = false;
+          root.classList.remove("intro-gone");
+          window.scrollTo(0, 0);
+          root.style.setProperty("--p", "0");
+        }
+        var idle = null;
+        function checkIntro() {
+          if (introGone || home.hidden) return;
+          var headerH = document.querySelector(".site-header").offsetHeight;
+          if (home.getBoundingClientRect().bottom <= headerH + 60) hideIntro();
+        }
+        addEventListener("scroll", function () {
+          clearTimeout(idle);
+          idle = setTimeout(checkIntro, 160);
+        }, { passive: true });
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        var navType = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type;
+
         var startView = hashView();
         route(startView || "work", false);
-        if (startView) requestAnimationFrame(function () { document.getElementById(startView).scrollIntoView(); });
+        if (navType === "reload") window.scrollTo(0, 0);
+        else if (startView) requestAnimationFrame(function () { document.getElementById(startView).scrollIntoView(); });
       })();
     </script>
   </body>
