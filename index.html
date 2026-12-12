@@ -10,14 +10,14 @@
     />
     <link rel="canonical" href="https://srajwar.github.io/Portfolio/" />
     <meta name="author" content="Shubham Rajwar" />
-    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1525" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1420" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="Shubham Rajwar | Content Strategist and SEO Writer" />
     <meta
       property="og:description"
-      content="SEO, AEO and technical writing for higher education and developer education brands. Open to full-time content strategy and SEO roles."
+      content="My portfolio, laid out as a search results page. SEO, AEO and technical writing for higher education and developer education brands."
     />
     <meta property="og:url" content="https://srajwar.github.io/Portfolio/" />
     <meta property="profile:first_name" content="Shubham" />
@@ -33,8 +33,10 @@
 
     <script>
       (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
         var t = localStorage.getItem("portfolio-theme");
-        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        if (t === "light" || t === "dark") d.dataset.theme = t;
       })();
     </script>
 
@@ -82,46 +84,51 @@
       }
 
       :root {
-        --paper: #f6f8fb;
+        --bg: #ffffff;
         --surface: #ffffff;
+        --soft: #f3f5f9;
         --ink: #14213d;
-        --body: #3d4a60;
-        --muted: #5d6a80;
+        --text: #2f3a4f;
+        --muted: #5f6b80;
         --link: #1a4fd0;
-        --visited: #5b3cc4;
+        --url: #2a6b45;
+        --rule: #e2e6ee;
         --mark: #ffe45c;
-        --mark-ink: #14213d;
-        --rule: #dde3ec;
-        --serif: "Newsreader", Georgia, "Times New Roman", serif;
+        --skel: #e9edf3;
+        --shadow: 0 2px 6px rgba(20, 33, 61, 0.08), 0 8px 24px rgba(20, 33, 61, 0.06);
+        --serif: "Newsreader", Georgia, serif;
         --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-        --wrap: 1120px;
+        --p: 0;
         color-scheme: light;
       }
-
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --paper: #0d1525;
-          --surface: #142036;
+          --bg: #0f1420;
+          --surface: #161d2d;
+          --soft: #1b2436;
           --ink: #eef2f8;
-          --body: #c3cbd8;
-          --muted: #95a1b5;
+          --text: #c6cedb;
+          --muted: #96a2b6;
           --link: #8ab4f8;
-          --visited: #c4b0ff;
-          --mark: #ffe45c;
-          --rule: #26334b;
+          --url: #7fcf9f;
+          --rule: #283247;
+          --skel: #222c40;
+          --shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
           color-scheme: dark;
         }
       }
       :root[data-theme="dark"] {
-        --paper: #0d1525;
-        --surface: #142036;
+        --bg: #0f1420;
+        --surface: #161d2d;
+        --soft: #1b2436;
         --ink: #eef2f8;
-        --body: #c3cbd8;
-        --muted: #95a1b5;
+        --text: #c6cedb;
+        --muted: #96a2b6;
         --link: #8ab4f8;
-        --visited: #c4b0ff;
-        --mark: #ffe45c;
-        --rule: #26334b;
+        --url: #7fcf9f;
+        --rule: #283247;
+        --skel: #222c40;
+        --shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
         color-scheme: dark;
       }
 
@@ -147,117 +154,98 @@
         padding: 0;
         list-style: none;
       }
-
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 80px;
+        scroll-padding-top: 140px;
       }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        *,
-        *::before,
-        *::after {
-          animation: none !important;
-          transition: none !important;
-        }
-        .serp-query .typed {
-          border-right-color: transparent;
-        }
-      }
-
       body {
-        background: var(--paper);
-        color: var(--body);
-        font: 400 1.0625rem/1.65 var(--sans);
+        background: var(--bg);
+        color: var(--text);
+        font: 400 1rem/1.6 var(--sans);
         -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
       }
-
       a {
         color: var(--link);
         text-underline-offset: 3px;
-        text-decoration-thickness: 1px;
       }
-      a:hover {
-        text-decoration-thickness: 2px;
+      button {
+        font: inherit;
+        color: inherit;
       }
       :focus-visible {
         outline: 3px solid var(--link);
-        outline-offset: 3px;
-        border-radius: 4px;
+        outline-offset: 2px;
+        border-radius: 6px;
       }
-
-      h1,
-      h2,
-      h3 {
-        color: var(--ink);
-        font-family: var(--serif);
-        font-weight: 500;
-        letter-spacing: -0.01em;
-        line-height: 1.15;
-        text-wrap: balance;
-      }
-
-      .wrap {
-        width: min(100% - 2.5rem, var(--wrap));
-        margin-inline: auto;
-      }
-
       .skip {
         position: absolute;
         left: 1rem;
         top: -100px;
+        z-index: 50;
         background: var(--ink);
-        color: var(--paper);
+        color: var(--bg);
         padding: 0.6rem 1rem;
-        z-index: 10;
       }
       .skip:focus {
         top: 1rem;
       }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
 
-      /* Header */
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        background: color-mix(in srgb, var(--paper) 88%, transparent);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--rule);
-      }
-      .site-header .wrap {
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        min-height: 64px;
-      }
-      .brand {
+      .wordmark {
         font-family: var(--serif);
-        font-size: 1.25rem;
         font-weight: 500;
         color: var(--ink);
+        letter-spacing: -0.02em;
         text-decoration: none;
-        margin-right: auto;
+        line-height: 1;
+        white-space: nowrap;
       }
-      .site-nav {
-        display: flex;
-        gap: 1.5rem;
+      .wordmark span {
+        background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 88% / 100% 0.28em;
+        padding: 0 0.04em;
       }
-      .site-nav a {
-        color: var(--body);
-        text-decoration: none;
-        font-size: 0.95rem;
-      }
-      .site-nav a:hover {
-        color: var(--ink);
-        text-decoration: underline;
-      }
-      .header-actions {
+
+      .search-box {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.75rem;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        color: var(--ink);
+        min-width: 0;
+      }
+      .search-box svg {
+        flex: none;
+        color: var(--muted);
+      }
+      .query {
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .caret {
+        display: inline-block;
+        width: 2px;
+        height: 1.15em;
+        margin-left: 1px;
+        vertical-align: -0.2em;
+        background: var(--link);
+        animation: blink 1s step-end infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
       }
 
       .button {
@@ -265,391 +253,418 @@
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
-        min-height: 44px;
-        padding: 0 1.15rem;
-        border-radius: 8px;
-        border: 1px solid var(--ink);
-        background: var(--ink);
-        color: var(--paper);
-        font: 500 0.95rem/1 var(--sans);
+        min-height: 42px;
+        padding: 0 1.1rem;
+        border-radius: 999px;
+        border: 1px solid var(--rule);
+        background: var(--soft);
+        color: var(--ink);
+        font-weight: 500;
+        font-size: 0.95rem;
         text-decoration: none;
         cursor: pointer;
+        white-space: nowrap;
       }
       .button:hover {
-        background: color-mix(in srgb, var(--ink) 85%, var(--link));
+        border-color: var(--muted);
       }
-      .button.ghost {
-        background: transparent;
-        color: var(--ink);
-        border-color: var(--rule);
-      }
-      .button.ghost:hover {
+      .button.primary {
+        background: var(--ink);
         border-color: var(--ink);
+        color: var(--bg);
+      }
+      .button.primary:hover {
+        opacity: 0.9;
       }
       .icon-button {
-        width: 44px;
+        width: 42px;
         padding: 0;
       }
       .icon-button svg {
-        width: 20px;
-        height: 20px;
+        width: 19px;
+        height: 19px;
       }
-      .theme-icon-dark {
+      .theme-dark-icon {
         display: none;
       }
-      :root[data-theme="dark"] .theme-icon-dark {
+      :root[data-theme="dark"] .theme-dark-icon {
         display: block;
       }
-      :root[data-theme="dark"] .theme-icon-light {
+      :root[data-theme="dark"] .theme-light-icon {
         display: none;
       }
       @media (prefers-color-scheme: dark) {
-        :root:not([data-theme]) .theme-icon-dark {
+        :root:not([data-theme]) .theme-dark-icon {
           display: block;
         }
-        :root:not([data-theme]) .theme-icon-light {
+        :root:not([data-theme]) .theme-light-icon {
           display: none;
         }
       }
 
-      /* Hero */
-      .hero {
-        padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+      /* Header that the home search box "moves into" */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid color-mix(in srgb, var(--rule) calc(var(--p) * 100%), transparent);
       }
-      .hero .wrap {
+      .bar {
         display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-        gap: clamp(2rem, 5vw, 4.5rem);
+        grid-template-columns: auto minmax(0, 690px) 1fr;
         align-items: center;
+        gap: 1.5rem;
+        padding: 0.85rem clamp(1rem, 3vw, 2rem) 0.5rem;
       }
-      .hero h1 {
-        font-size: clamp(2.6rem, 5.4vw, 4.4rem);
-        line-height: 1.04;
-        letter-spacing: -0.025em;
-        margin-bottom: 1.5rem;
+      .bar .wordmark {
+        font-size: 1.35rem;
+        width: 170px;
       }
-      .hero h1 .role {
-        display: block;
-        color: var(--muted);
-        font-style: italic;
-        font-weight: 400;
-      }
-      .hero h1,
-      .hero .lead,
-      .hero .actions {
-        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      }
-      .hero h1 .role {
-        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both;
-      }
-      .hero .lead {
-        animation-delay: 0.22s;
-      }
-      .hero .actions {
-        animation-delay: 0.32s;
-      }
-      .serp {
-        animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
-      }
-      .lead {
-        font-size: 1.15rem;
-        max-width: 34em;
-        margin-bottom: 2rem;
-      }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-      }
-
-      /* The search result: the one bold moment on the page */
-      .serp {
-        background: var(--surface);
-        border: 1px solid var(--rule);
-        border-radius: 16px;
-        padding: 1.25rem 1.5rem 1.5rem;
-        box-shadow:
-          0 1px 0 var(--rule),
-          0 24px 48px -24px color-mix(in srgb, var(--ink) 30%, transparent);
-      }
-      .serp-query {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        border: 1px solid var(--rule);
-        border-radius: 999px;
-        padding: 0.65rem 1.1rem;
-        color: var(--ink);
+      .bar .search-box {
+        padding: 0.6rem 1.1rem;
+        box-shadow: var(--shadow);
         font-size: 1rem;
-        margin-bottom: 1.5rem;
       }
-      .serp-query svg {
-        flex: none;
+      .bar .search-box svg {
         width: 18px;
         height: 18px;
-        color: var(--muted);
       }
-      .serp-query .typed {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        border-right: 2px solid var(--link);
-        padding-right: 2px;
-        animation:
-          type 1.4s steps(42, end) 0.3s both,
-          caret 0.9s step-end 1.7s 3 forwards;
-        max-width: 100%;
+      .js .bar .wordmark,
+      .js .bar .search-box {
+        opacity: clamp(0, calc((var(--p) - 0.55) * 3), 1);
+        transform: translateY(calc((1 - min(1, calc(var(--p) * 1.4))) * 14px));
       }
-      @keyframes type {
-        from {
-          max-width: 0;
-        }
-      }
-      @keyframes caret {
-        50% {
-          border-color: transparent;
-        }
-        to {
-          border-color: transparent;
-        }
-      }
-      .serp-result {
-        animation: rise 0.6s ease 1.8s both;
-      }
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(14px);
-        }
-      }
-      .serp-site {
+      .bar-actions {
+        justify-self: end;
         display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        font-size: 0.85rem;
-        color: var(--muted);
-        margin-bottom: 0.3rem;
+        gap: 0.5rem;
       }
-      .serp-favicon {
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        background: var(--paper);
-        border: 1px solid var(--rule);
+      .tabs {
+        display: flex;
+        gap: 0.25rem;
+        padding: 0 clamp(1rem, 3vw, 2rem);
+        padding-left: calc(clamp(1rem, 3vw, 2rem) + 170px + 1.5rem);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .js .tabs {
+        opacity: clamp(0, calc((var(--p) - 0.55) * 3), 1);
+      }
+      .tabs a {
+        position: relative;
+        padding: 0.55rem 0.9rem 0.7rem;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+        white-space: nowrap;
+      }
+      .tabs a:hover {
+        color: var(--ink);
+      }
+      .tabs a[aria-current="true"] {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .tabs a::after {
+        content: "";
+        position: absolute;
+        left: 0.9rem;
+        right: 0.9rem;
+        bottom: 0;
+        height: 3px;
+        border-radius: 3px 3px 0 0;
+        background: var(--ink);
+        transform: scaleX(0);
+        transition: transform 0.25s ease;
+      }
+      .tabs a[aria-current="true"]::after {
+        transform: scaleX(1);
+      }
+
+      /* Home screen: the opening scene */
+      .home {
+        min-height: calc(100svh - 110px);
         display: grid;
         place-items: center;
-        font: 600 0.7rem/1 var(--sans);
-        color: var(--ink);
+        padding: 2rem 1rem 4rem;
+        margin-top: -1px;
       }
-      .serp-site strong {
-        display: block;
-        color: var(--ink);
-        font-weight: 500;
+      .home-inner {
+        width: min(100%, 820px);
+        text-align: center;
       }
-      .serp-title {
-        display: block;
-        font-family: var(--sans);
-        font-size: 1.3rem;
-        line-height: 1.3;
-        font-weight: 500;
-        margin-bottom: 0.35rem;
+      .js .home-inner {
+        opacity: calc(1 - var(--p) * 1.3);
+        transform: translateY(calc(var(--p) * -90px)) scale(calc(1 - var(--p) * 0.12));
       }
-      .serp-snippet {
-        font-size: 0.95rem;
-        color: var(--body);
+      .home .wordmark {
+        display: inline-block;
+        font-size: clamp(2.6rem, 11vw, 6.2rem);
+        margin-bottom: 0.4rem;
       }
-      .serp-snippet b {
-        background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 100% 100%;
-        color: var(--mark-ink);
-        font-weight: 500;
-        padding: 0 0.15em;
-        border-radius: 2px;
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
-        animation: marker 0.7s cubic-bezier(0.6, 0, 0.3, 1) 2.4s both;
+      .home-tag {
+        color: var(--muted);
+        margin-bottom: 2rem;
       }
-      @keyframes marker {
-        from {
-          background-size: 0% 100%;
+      .home .search-box {
+        max-width: 640px;
+        margin-inline: auto;
+        padding: 0.95rem 1.4rem;
+        font-size: clamp(1rem, 2.6vw, 1.15rem);
+        box-shadow: var(--shadow);
+        text-align: left;
+      }
+      .home .search-box svg {
+        width: 20px;
+        height: 20px;
+      }
+      .home-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.75rem;
+      }
+      .scroll-cue {
+        margin-top: 3.5rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+        text-decoration: none;
+      }
+      .scroll-cue svg {
+        width: 18px;
+        height: 18px;
+        animation: nudge 1.8s ease-in-out infinite;
+      }
+      @keyframes nudge {
+        50% {
+          transform: translateY(5px);
         }
       }
-      mark {
-        background: var(--mark);
-        color: var(--mark-ink);
-        font-weight: 500;
-        padding: 0 0.15em;
-        border-radius: 2px;
-      }
-      .serp-stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        margin-top: 1.4rem;
-        padding-top: 1.1rem;
-        border-top: 1px dashed var(--rule);
-        gap: 1rem;
-      }
-      .serp-stats dt {
-        font-size: 0.8rem;
-        color: var(--muted);
-      }
-      .serp-stats dd {
-        font-family: var(--serif);
-        font-size: clamp(1.6rem, 3vw, 2.1rem);
-        color: var(--ink);
-        line-height: 1.1;
-        font-variant-numeric: lining-nums tabular-nums;
-      }
-      .serp-caption {
-        margin-top: 0.9rem;
-        font-size: 0.85rem;
-        color: var(--muted);
-      }
 
-      /* Facts */
-      .facts {
-        border-block: 1px solid var(--rule);
-        background: var(--surface);
-      }
-      .facts dl {
+      /* Results layout */
+      .serp {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: minmax(0, 652px) minmax(0, 380px);
+        gap: 2rem clamp(2rem, 5vw, 4.5rem);
+        padding: 1.25rem clamp(1rem, 3vw, 2rem) 4rem;
+        padding-left: calc(clamp(1rem, 3vw, 2rem) + 170px + 1.5rem + 0.9rem);
+        align-items: start;
       }
-      .facts div {
-        padding: 1.4rem 1.5rem 1.4rem 0;
+      .serp > aside {
+        align-self: stretch;
       }
-      .facts div + div {
-        padding-left: 1.5rem;
-        border-left: 1px solid var(--rule);
-      }
-      .facts dt {
-        font-size: 0.85rem;
+      .stats-line {
+        font-size: 0.88rem;
         color: var(--muted);
-        margin-bottom: 0.2rem;
+        margin-bottom: 1.5rem;
       }
-      .facts dd {
-        color: var(--ink);
-        font-weight: 500;
-        line-height: 1.4;
+      .block {
+        padding-bottom: 2.5rem;
       }
-
-      /* Sections */
-      .section {
-        padding: clamp(4rem, 8vw, 6.5rem) 0;
-      }
-      .section + .section {
+      .block + .block {
+        padding-top: 2.5rem;
         border-top: 1px solid var(--rule);
       }
-      .section-head {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-        gap: 2rem 4rem;
-        margin-bottom: 3rem;
-        align-items: end;
-      }
-      .section-head h2 {
-        font-size: clamp(2rem, 3.6vw, 2.9rem);
-      }
-      .section-head p {
-        max-width: 36em;
+      .block-title {
+        font: 500 1.35rem/1.25 var(--sans);
+        color: var(--ink);
+        margin-bottom: 1.25rem;
       }
 
-      /* Work */
-      .work-group + .work-group {
-        margin-top: 3.5rem;
+      /* A single search result */
+      .result {
+        position: relative;
+        padding: 0.25rem 0;
+        margin-bottom: 2rem;
       }
-      .work-group > h3 {
-        font-family: var(--sans);
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--muted);
-        padding-bottom: 0.75rem;
-        border-bottom: 1px solid var(--ink);
-        letter-spacing: 0;
+      .result[hidden] {
+        display: none;
       }
-      .work-item {
-        display: grid;
-        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-        gap: 1rem 3rem;
-        padding: 1.75rem 0;
-        border-bottom: 1px solid var(--rule);
-      }
-      .work-client {
-        font-size: 0.9rem;
-        color: var(--muted);
-        margin-bottom: 0.35rem;
-      }
-      .work-item h4 {
-        margin: 0 0 0.5rem;
-        font-family: var(--serif);
-        font-size: 1.55rem;
-        font-weight: 500;
-        line-height: 1.2;
-      }
-      .work-item h4 a {
-        color: var(--ink);
-        text-decoration-color: var(--rule);
-      }
-      .work-item h4 a:hover {
-        color: var(--link);
-        text-decoration-color: currentColor;
-      }
-      .work-item h4 svg {
-        width: 0.6em;
-        height: 0.6em;
-        margin-left: 0.2em;
-        vertical-align: 0.1em;
-        color: var(--muted);
-      }
-      .work-item h4 svg {
-        transition: transform 0.2s ease;
-      }
-      .work-item h4 a:hover svg {
-        transform: translate(2px, -2px);
-        color: var(--link);
-      }
-      .work-item p {
-        max-width: 38em;
-      }
-      .work-metrics {
+      .site {
         display: flex;
-        gap: 2rem;
-        align-self: center;
+        align-items: center;
+        gap: 0.7rem;
+        margin-bottom: 0.3rem;
+        font-size: 0.88rem;
+        line-height: 1.3;
       }
-      .work-metrics dt {
-        font-size: 0.8rem;
-        color: var(--muted);
-      }
-      .work-metrics dd {
-        font-family: var(--serif);
-        font-size: 1.7rem;
+      .favicon {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--soft);
+        border: 1px solid var(--rule);
         color: var(--ink);
-        line-height: 1.15;
-        font-variant-numeric: lining-nums tabular-nums;
+        font-size: 0.72rem;
+        font-weight: 600;
       }
-      .work-tags {
-        align-self: center;
+      .site strong {
+        display: block;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .site cite {
+        font-style: normal;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .result h3 {
+        font: 400 1.28rem/1.3 var(--sans);
+        margin-bottom: 0.3rem;
+      }
+      .result h3 a {
+        text-decoration: none;
+      }
+      .result h3 a:hover {
+        text-decoration: underline;
+      }
+      .result h3 a:visited {
+        color: #6b3fc8;
+      }
+      :root[data-theme="dark"] .result h3 a:visited {
+        color: #c4a8ff;
+      }
+      .snippet {
+        font-size: 0.95rem;
+        color: var(--text);
+        max-width: 60ch;
+      }
+      .snippet b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .rich {
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem;
+        margin-top: 0.7rem;
       }
-      .work-tags li {
-        font-size: 0.85rem;
-        color: var(--body);
+      .rich li {
         border: 1px solid var(--rule);
-        border-radius: 6px;
-        padding: 0.2rem 0.6rem;
-      }
-      .note {
-        margin-top: 1.5rem;
-        font-size: 0.9rem;
+        border-radius: 8px;
+        padding: 0.3rem 0.7rem;
+        font-size: 0.84rem;
         color: var(--muted);
+        line-height: 1.35;
+      }
+      .rich strong {
+        display: block;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 1rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .rich .label-only {
+        padding: 0.3rem 0.7rem;
       }
 
-      /* Experience */
+      /* Results load in as you reach them */
+      .js .result.loading > * {
+        visibility: hidden;
+      }
+      .js .result.loading::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle 14px at 14px 18px, var(--skel) 98%, transparent) no-repeat,
+          linear-gradient(var(--skel), var(--skel)) 40px 8px / 30% 10px no-repeat,
+          linear-gradient(var(--skel), var(--skel)) 40px 24px / 22% 8px no-repeat,
+          linear-gradient(var(--skel), var(--skel)) 0 48px / 82% 18px no-repeat,
+          linear-gradient(var(--skel), var(--skel)) 0 78px / 100% 10px no-repeat,
+          linear-gradient(var(--skel), var(--skel)) 0 96px / 70% 10px no-repeat;
+        animation: pulse 1s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.55;
+        }
+      }
+      .result.loaded > * {
+        animation: arrive 0.45s ease both;
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
+
+      /* Featured snippet: how I work */
+      .featured {
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 1.25rem 1.4rem 1.4rem;
+        margin-bottom: 2rem;
+      }
+      .featured-label {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 0.6rem;
+      }
+      .featured h3 {
+        font: 500 1.2rem/1.35 var(--sans);
+        color: var(--ink);
+        margin-bottom: 0.9rem;
+      }
+      .steps {
+        counter-reset: s;
+        display: grid;
+        gap: 0.65rem;
+      }
+      .steps li {
+        counter-increment: s;
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 0.75rem;
+        font-size: 0.95rem;
+      }
+      .steps li::before {
+        content: counter(s);
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--soft);
+        border: 1px solid var(--rule);
+        display: grid;
+        place-items: center;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .steps b {
+        color: var(--ink);
+      }
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+      .skill-grid h4 {
+        margin: 0 0 0.5rem;
+        font-size: 0.95rem;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .skill-grid li {
+        font-size: 0.92rem;
+        padding: 0.2rem 0;
+      }
+
+      /* Experience, shown like a timeline result */
       .timeline {
         position: relative;
+        margin-left: 0.85rem;
         border-left: 2px solid var(--rule);
-        margin-left: 0.4rem;
       }
       .timeline::before {
         content: "";
@@ -662,24 +677,9 @@
         transform-origin: top;
         transform: scaleY(var(--progress, 1));
       }
-      .job::before {
-        transition:
-          background 0.3s ease,
-          transform 0.3s ease;
-      }
-      .job.reached::before {
-        background: var(--ink);
-        transform: scale(1.15);
-      }
-      .job.reached:first-child::before {
-        background: var(--mark);
-      }
       .job {
         position: relative;
-        display: grid;
-        grid-template-columns: 11rem minmax(0, 1fr);
-        gap: 0.5rem 2.5rem;
-        padding: 0 0 2.75rem 2rem;
+        padding: 0 0 2rem 1.6rem;
       }
       .job:last-child {
         padding-bottom: 0;
@@ -687,674 +687,810 @@
       .job::before {
         content: "";
         position: absolute;
-        left: -7px;
-        top: 0.5rem;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: var(--paper);
-        border: 2px solid var(--ink);
         z-index: 1;
+        left: -8px;
+        top: 0.35rem;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--ink);
+        transition: background 0.3s ease;
       }
-      .job:first-child::before {
+      .job.reached::before {
+        background: var(--ink);
+      }
+      .job:first-child.reached::before {
         background: var(--mark);
       }
       .job time {
-        font-size: 0.95rem;
+        display: block;
+        font-size: 0.85rem;
         color: var(--muted);
-        padding-top: 0.3rem;
       }
       .job h3 {
-        font-size: 1.45rem;
-        margin-bottom: 0.15rem;
+        font: 500 1.1rem/1.35 var(--sans);
+        color: var(--ink);
       }
       .job .org {
-        color: var(--ink);
-        font-weight: 500;
-        margin-bottom: 0.75rem;
+        font-size: 0.92rem;
+        color: var(--url);
+        margin-bottom: 0.5rem;
       }
       .job ul {
         display: grid;
-        gap: 0.5rem;
-        max-width: 42em;
+        gap: 0.3rem;
+        font-size: 0.95rem;
       }
       .job li {
-        padding-left: 1.1rem;
         position: relative;
+        padding-left: 1rem;
       }
       .job li::before {
         content: "";
         position: absolute;
         left: 0;
-        top: 0.7em;
-        width: 6px;
-        height: 1px;
+        top: 0.72em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
         background: var(--muted);
       }
 
-      /* Skills */
-      .skills {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 2.5rem;
+      /* People also ask */
+      .paa {
+        border-top: 1px solid var(--rule);
       }
-      .skills h3 {
-        font-size: 1.4rem;
-        margin-bottom: 0.9rem;
-        padding-bottom: 0.75rem;
+      .paa details {
         border-bottom: 1px solid var(--rule);
       }
-      .skills li + li {
-        margin-top: 0.45rem;
-      }
-      .process {
-        margin-top: 3.5rem;
-        padding: 1.5rem 1.75rem;
-        border-radius: 12px;
-        background: var(--surface);
-        border: 1px solid var(--rule);
-      }
-      .process h3 {
-        font-family: var(--sans);
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--ink);
-        margin-bottom: 1rem;
-        letter-spacing: 0;
-      }
-      .process ol {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+      .paa summary {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         gap: 1rem;
-        counter-reset: step;
+        padding: 0.95rem 0.25rem;
+        cursor: pointer;
+        color: var(--ink);
+        font-weight: 500;
       }
-      .process li {
-        counter-increment: step;
+      .paa summary::-webkit-details-marker {
+        display: none;
+      }
+      .paa summary svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        color: var(--muted);
+        transition: transform 0.25s ease;
+      }
+      .paa details[open] summary svg {
+        transform: rotate(180deg);
+      }
+      .paa .answer {
+        padding: 0 0.25rem 1.1rem;
+        font-size: 0.95rem;
+        max-width: 60ch;
+      }
+      .paa details[open] .answer {
+        animation: arrive 0.3s ease both;
+      }
+
+      /* Related searches */
+      .related {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+      .related button {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-align: left;
+        padding: 0.8rem 1rem;
+        border-radius: 999px;
+        border: 0;
+        background: var(--soft);
+        cursor: pointer;
+        font-size: 0.95rem;
+        color: var(--ink);
+      }
+      .related button:hover {
+        background: color-mix(in srgb, var(--soft) 70%, var(--rule));
+      }
+      .related button[aria-pressed="true"] {
+        outline: 2px solid var(--ink);
+      }
+      .related svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        color: var(--muted);
+      }
+      .filter-note {
+        margin: -0.75rem 0 1.5rem;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+      .filter-note button {
+        border: 0;
+        background: none;
+        padding: 0;
+        color: var(--link);
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Knowledge panel */
+      .panel {
+        position: sticky;
+        top: 128px;
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .panel-head {
+        padding: 1.4rem 1.4rem 1.1rem;
+        border-bottom: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+        align-items: center;
+      }
+      .panel h1 {
+        font: 500 1.9rem/1.1 var(--serif);
+        color: var(--ink);
+        letter-spacing: -0.015em;
+      }
+      .panel .role {
+        color: var(--muted);
+        margin-top: 0.3rem;
         font-size: 0.95rem;
       }
-      .process li::before {
-        content: counter(step);
+      .monogram {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
         display: grid;
         place-items: center;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        border: 1px solid var(--ink);
-        color: var(--ink);
-        font-size: 0.8rem;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
+        background: var(--ink);
+        color: var(--mark);
+        font: 500 1.5rem/1 var(--serif);
       }
-      .process strong {
-        display: block;
+      .panel-actions {
+        display: flex;
+        gap: 0.5rem;
+        padding: 1rem 1.4rem;
+        border-bottom: 1px solid var(--rule);
+        flex-wrap: wrap;
+      }
+      .panel-actions .button {
+        flex: 1;
+      }
+      .panel-body {
+        padding: 1.1rem 1.4rem 1.3rem;
+        font-size: 0.93rem;
+      }
+      .panel-body > p {
+        margin-bottom: 1rem;
+      }
+      .panel-body dl {
+        display: grid;
+        gap: 0.45rem;
+      }
+      .panel-body dl div {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.75rem;
+      }
+      .panel-body dt {
         color: var(--ink);
         font-weight: 600;
+      }
+      .open-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--url);
+        font-weight: 500;
+      }
+      .open-badge::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 0 0 currentColor;
+        animation: ping 2.4s ease-out infinite;
+      }
+      @keyframes ping {
+        0% {
+          box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 50%, transparent);
+        }
+        70%,
+        100% {
+          box-shadow: 0 0 0 8px transparent;
+        }
+      }
+      .copy-status {
+        min-height: 1.4em;
+        font-size: 0.85rem;
+        color: var(--url);
+        padding: 0 1.4rem 1rem;
+        margin-top: -0.5rem;
       }
 
       /* Contact */
-      .contact {
+      .contact-card {
         background: var(--ink);
-        color: color-mix(in srgb, var(--paper) 78%, var(--ink));
+        color: color-mix(in srgb, var(--bg) 80%, var(--ink));
+        border-radius: 18px;
+        padding: clamp(1.5rem, 4vw, 2.25rem);
       }
-      .contact h2 {
-        color: var(--paper);
-        font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-        max-width: 14em;
-        margin-bottom: 1.25rem;
+      .contact-card h2 {
+        font: 500 clamp(1.7rem, 4vw, 2.3rem)/1.15 var(--serif);
+        color: var(--bg);
+        margin-bottom: 0.75rem;
       }
-      .contact p {
-        max-width: 38em;
-        font-size: 1.1rem;
-      }
-      .contact-email {
+      .contact-card a.mail {
         display: inline-block;
-        margin: 2rem 0 1.5rem;
-        font-family: var(--serif);
-        font-size: clamp(1.5rem, 4vw, 2.6rem);
-        color: var(--paper);
+        margin: 1.1rem 0 1.25rem;
+        font: 500 clamp(1.2rem, 3.4vw, 1.6rem) var(--serif);
+        color: var(--bg);
         text-decoration-color: var(--mark);
         text-decoration-thickness: 2px;
-        text-underline-offset: 8px;
+        text-underline-offset: 6px;
         overflow-wrap: anywhere;
       }
-      .contact-email:hover {
-        text-decoration-thickness: 4px;
-      }
-      .contact .actions .button {
+      .contact-card .button {
         background: var(--mark);
         border-color: var(--mark);
         color: #14213d;
       }
-      .contact .actions .button.ghost {
+      .contact-card .button.ghost {
         background: transparent;
-        color: var(--paper);
-        border-color: rgba(255, 255, 255, 0.35);
+        color: var(--bg);
+        border-color: color-mix(in srgb, var(--bg) 40%, transparent);
       }
-      .contact .actions .button.ghost:hover {
-        border-color: rgba(255, 255, 255, 0.85);
+      .contact-card .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
       }
-      .contact :focus-visible {
+      .contact-card :focus-visible {
         outline-color: var(--mark);
-      }
-      .copy-status {
-        margin-top: 1rem;
-        min-height: 1.6em;
-        font-size: 0.95rem;
-      }
-      :root[data-theme="dark"] .contact {
-        background: #1b2a47;
-        color: #c3cbd8;
-      }
-      :root[data-theme="dark"] .contact h2,
-      :root[data-theme="dark"] .contact-email,
-      :root[data-theme="dark"] .contact .actions .button.ghost {
-        color: #eef2f8;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme]) .contact {
-          background: #1b2a47;
-          color: #c3cbd8;
-        }
-        :root:not([data-theme]) .contact h2,
-        :root:not([data-theme]) .contact-email,
-        :root:not([data-theme]) .contact .actions .button.ghost {
-          color: #eef2f8;
-        }
       }
 
       .site-footer {
-        padding: 1.75rem 0;
-        font-size: 0.9rem;
+        background: var(--soft);
+        border-top: 1px solid var(--rule);
+        font-size: 0.88rem;
         color: var(--muted);
       }
-      .site-footer .wrap {
+      .site-footer .row {
         display: flex;
-        justify-content: space-between;
         flex-wrap: wrap;
-        gap: 0.5rem 2rem;
+        gap: 0.5rem 1.5rem;
+        padding: 0.9rem clamp(1rem, 3vw, 2rem);
+        padding-left: calc(clamp(1rem, 3vw, 2rem) + 170px + 1.5rem + 0.9rem);
+      }
+      .site-footer .row + .row {
+        border-top: 1px solid var(--rule);
+      }
+      .site-footer strong {
+        color: var(--ink);
+        font-weight: 600;
       }
 
       /* Responsive */
-      @media (max-width: 960px) {
-        .hero .wrap,
-        .section-head {
+      @media (max-width: 1180px) {
+        .serp,
+        .site-footer .row {
+          padding-left: clamp(1rem, 3vw, 2rem);
+        }
+        .tabs {
+          padding-left: clamp(1rem, 3vw, 2rem);
+        }
+        .bar {
+          grid-template-columns: auto minmax(0, 1fr) auto;
+        }
+        .bar .wordmark {
+          width: auto;
+        }
+      }
+      @media (max-width: 920px) {
+        .serp {
           grid-template-columns: minmax(0, 1fr);
         }
-        .facts dl {
-          grid-template-columns: repeat(2, 1fr);
+        .serp > aside {
+          order: -1;
         }
-        .facts div:nth-child(3) {
-          padding-left: 0;
-          border-left: 0;
-        }
-        .facts div:nth-child(n + 3) {
-          border-top: 1px solid var(--rule);
-        }
-        .skills {
-          grid-template-columns: 1fr 1fr;
-        }
-        .process ol {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+        .panel {
+          position: static;
         }
       }
-      @media (max-width: 720px) {
-        .site-nav {
+      @media (max-width: 640px) {
+        html {
+          scroll-padding-top: 160px;
+        }
+        .bar {
+          grid-template-columns: 1fr auto;
+          gap: 0.6rem 0.75rem;
+        }
+        .bar .search-box {
+          grid-column: 1 / -1;
+          grid-row: 2;
+        }
+        .bar-actions .button:not(.icon-button) {
           display: none;
         }
-        .work-item,
-        .job {
+        .skill-grid,
+        .related {
           grid-template-columns: 1fr;
         }
-        .job time {
-          padding-top: 0;
-        }
-        .skills {
-          grid-template-columns: 1fr;
-        }
-        .process ol {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-      @media (max-width: 480px) {
-        body {
-          font-size: 1rem;
-        }
-        .wrap {
-          width: min(100% - 2rem, var(--wrap));
-        }
-        .facts dl {
-          grid-template-columns: 1fr;
-        }
-        .facts div,
-        .facts div + div {
-          padding: 1rem 0;
-          border-left: 0;
-        }
-        .facts div + div {
-          border-top: 1px solid var(--rule);
-        }
-        .serp {
-          padding: 1rem 1.1rem 1.25rem;
-        }
-        .serp-stats {
-          gap: 0.5rem;
-        }
-        .actions .button {
-          flex: 1 1 100%;
-        }
-        .header-actions .button:not(.icon-button) {
-          padding: 0 0.9rem;
-        }
-        .work-metrics {
-          gap: 1.25rem;
+        .home .search-box {
+          padding: 0.85rem 1.1rem;
         }
       }
 
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
       @media print {
         .site-header,
-        .header-actions,
-        .actions,
-        .copy-status {
+        .home,
+        .related,
+        .bar-actions,
+        .panel-actions {
           display: none;
-        }
-        .contact {
-          background: none;
-          color: #000;
-        }
-        .contact h2,
-        .contact-email {
-          color: #000;
-        }
-        .serp-query .typed,
-        .serp-result {
-          animation: none;
         }
       }
     </style>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#results">Skip to results</a>
 
     <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="#main">Shubham Rajwar</a>
-        <nav class="site-nav" aria-label="Sections">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div class="header-actions">
-          <button class="button ghost icon-button" id="themeToggle" type="button" aria-label="Switch colour theme">
-            <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
-            <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+      <div class="bar">
+        <a class="wordmark" href="#top" aria-label="Back to top">Shubham <span>Rajwar</span></a>
+        <div class="search-box" role="presentation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <span class="query" id="barQuery">content strategist and seo writer</span>
+        </div>
+        <div class="bar-actions">
+          <button class="button icon-button" id="themeToggle" type="button" aria-label="Switch colour theme">
+            <svg class="theme-light-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+            <svg class="theme-dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
           </button>
-          <a class="button" href="mailto:shubhamrajwar05@gmail.com">Email me</a>
+          <a class="button primary" href="mailto:shubhamrajwar05@gmail.com">Email me</a>
         </div>
       </div>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#work" data-section="work">Work</a>
+        <a href="#questions" data-section="questions">Questions</a>
+        <a href="#experience" data-section="experience">Experience</a>
+        <a href="#skills" data-section="skills">Skills</a>
+        <a href="#contact" data-section="contact">Contact</a>
+      </nav>
     </header>
 
-    <main id="main">
-      <section class="hero" aria-labelledby="intro-title">
-        <div class="wrap">
-          <div>
-            <h1 id="intro-title">
-              Shubham Rajwar
-              <span class="role">Content strategist and SEO writer</span>
-            </h1>
-            <p class="lead">
-              I've spent 3+ years writing SEO, AEO and technical content. Right
-              now I plan and write blogs, landing pages and content audits for
-              universities at GrowthTrack. I'm looking for a full-time content
-              strategy or SEO content role.
-            </p>
-            <div class="actions">
-              <a class="button" href="#work">See published work</a>
-              <a class="button ghost" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener">LinkedIn profile</a>
-            </div>
+    <main id="top">
+      <section class="home" aria-label="Introduction">
+        <div class="home-inner">
+          <p class="wordmark" aria-hidden="true">Shubham <span>Rajwar</span></p>
+          <p class="home-tag">The search ends here. Content strategist and SEO writer, Noida.</p>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <span class="query" id="homeQuery">content strategist who gets results</span>
           </div>
-
-          <figure class="serp" aria-label="One of my blogs as a search result, with its traffic numbers">
-            <div class="serp-query" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <span class="typed">best engineering courses for future careers</span>
-            </div>
-            <div class="serp-result">
-              <div class="serp-site">
-                <span class="serp-favicon" aria-hidden="true">S</span>
-                <span><strong>Shiv Nadar University</strong>snu.edu.in › blogs</span>
-              </div>
-              <a class="serp-title" href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener">10 Best Engineering Courses for Future Careers in 2030 &amp; Beyond</a>
-              <p class="serp-snippet">
-                A guide for Class 12th students picking the
-                <b>best engineering courses</b> by career demand, pay and the
-                skills each branch builds.
-              </p>
-              <dl class="serp-stats">
-                <div><dt>Organic visits</dt><dd>49.7k</dd></div>
-                <div><dt>Clicks</dt><dd>59.9k</dd></div>
-                <div><dt>Impressions</dt><dd>2.18M</dd></div>
-              </dl>
-            </div>
-            <figcaption class="serp-caption">My top-performing blog. Figures from the client's SEO performance report.</figcaption>
-          </figure>
+          <div class="home-actions">
+            <a class="button" href="#results">See results</a>
+            <a class="button" href="mailto:shubhamrajwar05@gmail.com">Email Shubham</a>
+          </div>
+          <a class="scroll-cue" href="#results">
+            Scroll to search
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
         </div>
       </section>
 
-      <section class="facts" aria-label="Quick facts">
-        <div class="wrap">
-          <dl>
-            <div><dt>Looking for</dt><dd>Full-time content strategist or SEO content role</dd></div>
-            <div><dt>Where</dt><dd>Delhi NCR, remote or hybrid. Based in Noida</dd></div>
-            <div><dt>Experience</dt><dd>3+ years, 150+ articles and pages shipped</dd></div>
-            <div><dt>Sectors</dt><dd>Higher education, developer education, D2C, healthcare</dd></div>
-          </dl>
-        </div>
-      </section>
+      <div class="serp" id="results">
+        <div>
+          <!-- WORK -->
+          <section class="block" id="work" aria-labelledby="work-title" data-query="shubham rajwar published work">
+            <h2 class="sr-only" id="work-title">Published work</h2>
+            <p class="stats-line" id="resultCount">About 6 results, all written by Shubham</p>
+            <p class="filter-note" id="filterNote" hidden></p>
 
-      <section class="section" id="work" aria-labelledby="work-title">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 id="work-title">Published work</h2>
-            <p>
-              Six live pieces across three kinds of writing. The traffic
-              numbers sit next to the pieces they belong to, so you can open the
-              page and check the writing behind them.
-            </p>
-          </div>
-
-          <div class="work-group">
-            <h3>SEO content for universities</h3>
-
-            <article class="work-item">
-              <div>
-                <p class="work-client">Shiv Nadar University</p>
-                <h4><a href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener">10 Best Engineering Courses for Future Careers<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
-                <p>A career guide for Class 12th students choosing an engineering branch. It's built around high-volume course queries and answers the decision instead of just listing options.</p>
+            <article class="result" data-tags="seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › 10-best-engineering-courses</cite></span>
               </div>
-              <dl class="work-metrics">
-                <div><dt>Visits</dt><dd>49.7k</dd></div>
-                <div><dt>Clicks</dt><dd>59.9k</dd></div>
-                <div><dt>Impressions</dt><dd>2.18M</dd></div>
-              </dl>
-            </article>
-
-            <article class="work-item">
-              <div>
-                <p class="work-client">The Apollo University</p>
-                <h4><a href="https://apollouniversity.edu.in/blog/top-entrance-exams-after-12th-science-in-india-2026-pcm-pcb/" target="_blank" rel="noopener">Top Entrance Exams After 12th Science (PCM and PCB)<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
-                <p>Maps every major exam to the subjects a student took in Class 12th, with eligibility, exam pattern and career routes in one table-led guide.</p>
-              </div>
-              <dl class="work-metrics">
-                <div><dt>Visits</dt><dd>15.5k</dd></div>
-                <div><dt>Clicks</dt><dd>19.4k</dd></div>
-              </dl>
-            </article>
-
-            <article class="work-item">
-              <div>
-                <p class="work-client">Shiv Nadar University</p>
-                <h4><a href="https://snu.edu.in/blogs/top-10-computer-courses-after-12th-for-a-high-paying-career/" target="_blank" rel="noopener">Top 10 Computer Courses After 12th<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
-                <p>Compares computer courses by career outcome and pay, for students and parents weighing their options right after Class 12th. It ranks on a crowded keyword.</p>
-              </div>
-              <dl class="work-metrics">
-                <div><dt>Visits</dt><dd>14.4k</dd></div>
-                <div><dt>Clicks</dt><dd>19.2k</dd></div>
-                <div><dt>Impressions</dt><dd>1.71M</dd></div>
-              </dl>
-            </article>
-          </div>
-
-          <div class="work-group">
-            <h3>Technical writing for developer education</h3>
-
-            <article class="work-item">
-              <div>
-                <p class="work-client">Hero Vired</p>
-                <h4><a href="https://herovired.com/learning-hub/blogs/4-pillars-of-oop/" target="_blank" rel="noopener">The 4 Pillars of OOP, with Examples<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
-                <p>Abstraction, encapsulation, inheritance and polymorphism explained with working code, plus SOLID, DRY and KISS for learners moving past the basics.</p>
-              </div>
-              <ul class="work-tags" aria-label="Topics">
-                <li>Programming concepts</li>
-                <li>Code examples</li>
+              <h3><a href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener">10 Best Engineering Courses for Future Careers in 2030 &amp; Beyond</a></h3>
+              <p class="snippet">Not sure which engineering branch to pick after Class 12th? Compare the <b>best engineering courses</b> by career demand, salary and the skills each one builds, so you can choose with confidence.</p>
+              <ul class="rich" aria-label="Results from the client's SEO report">
+                <li><strong data-count>49.7k</strong>organic visits</li>
+                <li><strong data-count>59.9k</strong>clicks</li>
+                <li><strong data-count>2.18M</strong>impressions</li>
               </ul>
             </article>
 
-            <article class="work-item">
-              <div>
-                <p class="work-client">Hero Vired</p>
-                <h4><a href="https://herovired.com/learning-hub/blogs/what-is-ci-cd-pipeline/" target="_blank" rel="noopener">What Is a CI/CD Pipeline?<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
-                <p>How continuous integration and delivery work, phase by phase, with the tools teams actually use, such as Jenkins and GitLab CI/CD.</p>
+            <article class="result" data-tags="seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">A</span>
+                <span><strong>The Apollo University</strong><cite>apollouniversity.edu.in › blog › top-entrance-exams-after-12th</cite></span>
               </div>
-              <ul class="work-tags" aria-label="Topics">
-                <li>DevOps</li>
-                <li>Process explainer</li>
-                <li>Tooling</li>
+              <h3><a href="https://apollouniversity.edu.in/blog/top-entrance-exams-after-12th-science-in-india-2026-pcm-pcb/" target="_blank" rel="noopener">Top Entrance Exams After 12th Science in India 2026 (PCM &amp; PCB)</a></h3>
+              <p class="snippet">Find the <b>entrance exams after 12th science</b> that match your subjects. Eligibility, exam pattern and career routes for PCM and PCB students, all in one table.</p>
+              <ul class="rich" aria-label="Results from the client's SEO report">
+                <li><strong data-count>15.5k</strong>organic visits</li>
+                <li><strong data-count>19.4k</strong>clicks</li>
               </ul>
             </article>
-          </div>
 
-          <div class="work-group">
-            <h3>B2B content</h3>
-
-            <article class="work-item">
-              <div>
-                <p class="work-client">GrowthTrack agency blog</p>
-                <h4><a href="https://thegrowthtrack.com/blog/8-smart-seo-strategies-to-boost-university-visibility-online/" target="_blank" rel="noopener">8 SEO Strategies to Boost University Visibility<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" /></svg></a></h4>
-                <p>Thought leadership for university marketing teams, covering site health, intent-led keywords, backlinks and accessibility.</p>
+            <article class="result" data-tags="seo">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">S</span>
+                <span><strong>Shiv Nadar University</strong><cite>snu.edu.in › blogs › top-10-computer-courses-after-12th</cite></span>
               </div>
-              <dl class="work-metrics">
-                <div><dt>Impressions</dt><dd>26.8k</dd></div>
-              </dl>
+              <h3><a href="https://snu.edu.in/blogs/top-10-computer-courses-after-12th-for-a-high-paying-career/" target="_blank" rel="noopener">Top 10 Computer Courses After 12th for a High-Paying Career</a></h3>
+              <p class="snippet">Weighing <b>computer courses after 12th</b>? Compare the top 10 by career outcome and pay, written for students and parents deciding what comes next.</p>
+              <ul class="rich" aria-label="Results from the client's SEO report">
+                <li><strong data-count>14.4k</strong>organic visits</li>
+                <li><strong data-count>19.2k</strong>clicks</li>
+                <li><strong data-count>1.71M</strong>impressions</li>
+              </ul>
             </article>
-          </div>
 
-          <p class="note">Traffic figures come from client SEO performance reports.</p>
-        </div>
-      </section>
+            <article class="result" data-tags="tech">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">H</span>
+                <span><strong>Hero Vired</strong><cite>herovired.com › learning-hub › blogs › 4-pillars-of-oop</cite></span>
+              </div>
+              <h3><a href="https://herovired.com/learning-hub/blogs/4-pillars-of-oop/" target="_blank" rel="noopener">4 Pillars of OOP: Concepts Explained with Examples</a></h3>
+              <p class="snippet">Learn the <b>4 pillars of OOP</b>: abstraction, encapsulation, inheritance and polymorphism, with working code examples, plus SOLID, DRY and KISS principles.</p>
+              <ul class="rich" aria-label="Topics">
+                <li class="label-only">Programming concepts</li>
+                <li class="label-only">Code examples</li>
+              </ul>
+            </article>
 
-      <section class="section" id="experience" aria-labelledby="exp-title">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 id="exp-title">Experience</h2>
-            <p>
-              I started in technical writing, moved into SEO content for
-              brands, and now own the content workflow for higher education
-              clients.
-            </p>
-          </div>
+            <article class="result" data-tags="tech">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">H</span>
+                <span><strong>Hero Vired</strong><cite>herovired.com › learning-hub › blogs › what-is-ci-cd-pipeline</cite></span>
+              </div>
+              <h3><a href="https://herovired.com/learning-hub/blogs/what-is-ci-cd-pipeline/" target="_blank" rel="noopener">What Is a CI/CD Pipeline? Phases, Benefits and Tools</a></h3>
+              <p class="snippet">How a <b>CI/CD pipeline</b> works, phase by phase. See the benefits and the tools teams actually use, such as Jenkins and GitLab CI/CD.</p>
+              <ul class="rich" aria-label="Topics">
+                <li class="label-only">DevOps</li>
+                <li class="label-only">Process explainer</li>
+              </ul>
+            </article>
 
-          <ol class="timeline">
-            <li class="job">
-              <time datetime="2024-09">Sep 2024 to now</time>
-              <div>
+            <article class="result" data-tags="b2b">
+              <div class="site">
+                <span class="favicon" aria-hidden="true">G</span>
+                <span><strong>GrowthTrack</strong><cite>thegrowthtrack.com › blog › seo-strategies-university-visibility</cite></span>
+              </div>
+              <h3><a href="https://thegrowthtrack.com/blog/8-smart-seo-strategies-to-boost-university-visibility-online/" target="_blank" rel="noopener">8 Smart SEO Strategies to Boost University Visibility Online</a></h3>
+              <p class="snippet">Eight <b>SEO strategies for universities</b>, from site health and intent-led keywords to backlinks and accessibility, written for higher education marketing teams.</p>
+              <ul class="rich" aria-label="Results from the client's SEO report">
+                <li><strong data-count>26.8k</strong>impressions</li>
+              </ul>
+            </article>
+          </section>
+
+          <!-- PEOPLE ALSO ASK -->
+          <section class="block" id="questions" aria-labelledby="paa-title" data-query="questions about shubham rajwar">
+            <h2 class="block-title" id="paa-title">People also ask</h2>
+            <div class="paa">
+              <details>
+                <summary>What does Shubham Rajwar do?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+                <p class="answer">He plans and writes SEO, AEO and technical content. At GrowthTrack he handles blogs, landing pages and content audits for universities, from keyword research to the final draft.</p>
+              </details>
+              <details>
+                <summary>What kind of role is he looking for?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+                <p class="answer">A full-time content strategist, SEO content or content marketing role. Delhi NCR, remote and hybrid all work for him.</p>
+              </details>
+              <details>
+                <summary>Which piece has performed best?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+                <p class="answer">His Shiv Nadar University guide to engineering courses: 49.7k organic visits, 59.9k clicks and 2.18M impressions, according to the client's SEO report.</p>
+              </details>
+              <details>
+                <summary>Can he write technical content too?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+                <p class="answer">He wrote 100+ tutorials on Python, Java, C/C++ and SQL at JavaTpoint, and explainers on OOP and CI/CD for Hero Vired.</p>
+              </details>
+              <details>
+                <summary>Does he work with AI tools?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+                <p class="answer">He built an in-house SEO intelligence tool on the Claude and Gemini APIs, and he rewrites pages for AEO so they answer questions clearly in AI search.</p>
+              </details>
+            </div>
+          </section>
+
+          <!-- EXPERIENCE -->
+          <section class="block" id="experience" aria-labelledby="exp-title" data-query="shubham rajwar experience">
+            <h2 class="block-title" id="exp-title">Experience</h2>
+            <ol class="timeline">
+              <li class="job">
+                <time datetime="2024-09">Sep 2024 to now</time>
                 <h3>Content Writer and SEO Strategist</h3>
                 <p class="org">Growthtrack Info Tech, Noida</p>
                 <ul>
-                  <li>Write long-form SEO blogs, landing pages, emailers and infographic briefs for SRM University-AP, BML Munjal University, Mahindra University and Shiv Nadar University.</li>
-                  <li>Own the workflow end to end, from keyword research and briefs to final delivery.</li>
-                  <li>Run content audits and AEO rewrites so pages answer questions clearly for AI search.</li>
-                  <li>Write meta descriptions at scale, 50+ URLs per project.</li>
+                  <li>Long-form SEO blogs, landing pages, emailers and infographic briefs for SRM University-AP, BML Munjal University, Mahindra University and Shiv Nadar University.</li>
+                  <li>Owns the workflow from keyword research and briefs to final delivery.</li>
+                  <li>Content audits, AEO rewrites, and meta descriptions at scale (50+ URLs per project).</li>
                   <li>Built an in-house SEO intelligence tool on the Claude and Gemini APIs.</li>
                 </ul>
-              </div>
-            </li>
-            <li class="job">
-              <time datetime="2024-03">Mar 2024 to Aug 2024</time>
-              <div>
+              </li>
+              <li class="job">
+                <time datetime="2024-03">Mar 2024 to Aug 2024</time>
                 <h3>Freelance Content Writer</h3>
                 <p class="org">Social media and D2C brands</p>
                 <ul>
                   <li>Website copy, product listings and SEO blogs for personal care and D2C healthcare brands.</li>
                   <li>Content calendars and platform-specific copy for Instagram and LinkedIn.</li>
                 </ul>
-              </div>
-            </li>
-            <li class="job">
-              <time datetime="2022-12">Dec 2022 to Feb 2024</time>
-              <div>
+              </li>
+              <li class="job">
+                <time datetime="2022-12">Dec 2022 to Feb 2024</time>
                 <h3>Technical Writer</h3>
                 <p class="org">JavaTpoint</p>
                 <ul>
                   <li>100+ tutorials, guides and articles on Python, Java, C/C++ and SQL for a high-traffic developer education platform.</li>
-                  <li>Wrote with on-page SEO and technical accuracy in mind.</li>
+                </ul>
+              </li>
+            </ol>
+          </section>
+
+          <!-- SKILLS -->
+          <section class="block" id="skills" aria-labelledby="skills-title" data-query="how does shubham rajwar work">
+            <h2 class="sr-only" id="skills-title">Skills and process</h2>
+            <div class="featured">
+              <p class="featured-label">Featured snippet</p>
+              <h3>How Shubham takes a piece from idea to live page</h3>
+              <ol class="steps">
+                <li><span><b>Research</b> search demand, audience questions and what already ranks.</span></li>
+                <li><span><b>Structure</b> an outline around intent and agree it before drafting.</span></li>
+                <li><span><b>Draft</b> in plain, specific language with sources checked.</span></li>
+                <li><span><b>Optimise</b> on-page SEO, metadata and answer-ready sections.</span></li>
+                <li><span><b>Iterate</b> by reviewing performance and refreshing what slips.</span></li>
+              </ol>
+            </div>
+            <div class="skill-grid">
+              <div>
+                <h4>Strategy</h4>
+                <ul>
+                  <li>Keyword research and intent mapping</li>
+                  <li>Topic clusters and briefs</li>
+                  <li>Content audits and refresh plans</li>
                 </ul>
               </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section" id="skills" aria-labelledby="skills-title">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 id="skills-title">What I bring to a content team</h2>
-            <p>
-              I can plan the strategy and write the pages myself, which means
-              fewer handoffs between the brief and the published piece.
-            </p>
-          </div>
-
-          <div class="skills">
-            <div>
-              <h3>Strategy</h3>
-              <ul>
-                <li>Keyword research and intent mapping</li>
-                <li>Topic clusters and content briefs</li>
-                <li>Content audits and refresh plans</li>
-                <li>Landing page structure</li>
-              </ul>
+              <div>
+                <h4>Writing</h4>
+                <ul>
+                  <li>Long-form SEO blogs and guides</li>
+                  <li>Landing page and website copy</li>
+                  <li>Emailers and social copy</li>
+                  <li>Technical tutorials</li>
+                </ul>
+              </div>
+              <div>
+                <h4>SEO and AI search</h4>
+                <ul>
+                  <li>AEO rewrites</li>
+                  <li>Metadata at scale</li>
+                  <li>Claude and Gemini API workflows</li>
+                </ul>
+              </div>
             </div>
-            <div>
-              <h3>Writing</h3>
-              <ul>
-                <li>Long-form SEO blogs and guides</li>
-                <li>Landing page and website copy</li>
-                <li>Emailers and social copy</li>
-                <li>Technical tutorials in Python, Java, C/C++ and SQL</li>
-              </ul>
-            </div>
-            <div>
-              <h3>SEO and AI search</h3>
-              <ul>
-                <li>AEO rewrites for answer engines</li>
-                <li>On-page SEO and metadata at scale</li>
-                <li>Prompt-based workflows on Claude and Gemini APIs</li>
-                <li>Reporting on clicks, impressions and organic visits</li>
-              </ul>
-            </div>
-          </div>
+          </section>
 
-          <div class="process">
-            <h3>How a piece moves from idea to live page</h3>
-            <ol>
-              <li><strong>Research</strong>Search demand, audience questions and what already ranks</li>
-              <li><strong>Structure</strong>An outline built on intent, agreed before drafting</li>
-              <li><strong>Draft</strong>Plain, specific writing with sources checked</li>
-              <li><strong>Optimise</strong>On-page SEO, metadata and answer-ready sections</li>
-              <li><strong>Iterate</strong>Review performance and refresh what slips</li>
-            </ol>
-          </div>
-        </div>
-      </section>
+          <!-- RELATED SEARCHES -->
+          <section class="block" aria-labelledby="related-title">
+            <h2 class="block-title" id="related-title">Related searches</h2>
+            <div class="related">
+              <button type="button" data-filter="seo" data-q="seo content for universities" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>SEO content for universities</button>
+              <button type="button" data-filter="tech" data-q="technical writing samples" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>Technical writing samples</button>
+              <button type="button" data-filter="b2b" data-q="b2b content for agencies" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>B2B content for agencies</button>
+              <button type="button" data-filter="all" data-q="shubham rajwar published work" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>All published work</button>
+            </div>
+          </section>
 
-      <section class="section contact" id="contact" aria-labelledby="contact-title">
-        <div class="wrap">
-          <h2 id="contact-title">Hiring for content strategy or SEO?</h2>
-          <p>
-            I'm open to full-time content strategist, SEO content and content
-            marketing roles in Delhi NCR, remote or hybrid. Email me and I'll
-            send my résumé and more samples, usually within 24 hours.
-          </p>
-          <a class="contact-email" href="mailto:shubhamrajwar05@gmail.com" id="emailLink">shubhamrajwar05@gmail.com</a>
-          <div class="actions">
-            <button class="button" type="button" id="copyEmail">Copy email address</button>
-            <a class="button ghost" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-          </div>
-          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          <!-- CONTACT -->
+          <section class="block" id="contact" aria-labelledby="contact-title" data-query="how to hire shubham rajwar">
+            <div class="contact-card">
+              <h2 id="contact-title">Found what you were searching for?</h2>
+              <p>I'm open to full-time content strategist, SEO content and content marketing roles in Delhi NCR, remote or hybrid. Email me and I'll send my résumé and more samples, usually within 24 hours.</p>
+              <a class="mail" href="mailto:shubhamrajwar05@gmail.com">shubhamrajwar05@gmail.com</a>
+              <div class="actions">
+                <a class="button" href="mailto:shubhamrajwar05@gmail.com">Email me</a>
+                <a class="button ghost" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener">Message on LinkedIn</a>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+
+        <!-- KNOWLEDGE PANEL -->
+        <aside aria-label="About Shubham Rajwar">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h1>Shubham Rajwar</h1>
+                <p class="role">Content strategist and SEO writer</p>
+              </div>
+              <span class="monogram" aria-hidden="true">SR</span>
+            </div>
+            <div class="panel-actions">
+              <a class="button primary" href="mailto:shubhamrajwar05@gmail.com">Email</a>
+              <a class="button" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener">LinkedIn</a>
+              <button class="button" type="button" id="copyEmail">Copy email</button>
+            </div>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+            <div class="panel-body">
+              <p>Content strategist with 3+ years in SEO, AEO and technical writing. He currently plans and writes for university clients at GrowthTrack.</p>
+              <dl>
+                <div><dt>Status</dt><dd><span class="open-badge">Open to full-time roles</span></dd></div>
+                <div><dt>Based in</dt><dd>Noida, India</dd></div>
+                <div><dt>Works</dt><dd>Delhi NCR, remote or hybrid</dd></div>
+                <div><dt>Experience</dt><dd>3+ years, 150+ articles and pages</dd></div>
+                <div><dt>Current</dt><dd>Growthtrack Info Tech</dd></div>
+                <div><dt>Sectors</dt><dd>Higher education, developer education, D2C, healthcare</dd></div>
+              </dl>
+            </div>
+          </div>
+        </aside>
+      </div>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap">
-        <p>© <span id="year">2026</span> Shubham Rajwar</p>
-        <p>Content strategist and SEO writer in Noida, India</p>
-      </div>
+      <div class="row"><span><strong>Noida, India</strong></span><span>Open to full-time roles</span></div>
+      <div class="row"><span>© <span id="year">2026</span> Shubham Rajwar</span><span>Traffic figures come from client SEO performance reports.</span></div>
     </footer>
 
     <script>
       (function () {
         var root = document.documentElement;
+        var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Theme
         document.getElementById("themeToggle").addEventListener("click", function () {
-          var current =
-            root.dataset.theme ||
-            (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          var current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
           var next = current === "dark" ? "light" : "dark";
           root.dataset.theme = next;
           localStorage.setItem("portfolio-theme", next);
         });
 
+        // Copy email
         var status = document.getElementById("copyStatus");
-        var email = document.getElementById("emailLink").textContent.trim();
         document.getElementById("copyEmail").addEventListener("click", function () {
-          if (!navigator.clipboard) {
-            status.textContent = "Copy isn't available here. The address is " + email + ".";
-            return;
-          }
+          var email = "shubhamrajwar05@gmail.com";
+          if (!navigator.clipboard) { status.textContent = "Copy isn't available here. The address is " + email + "."; return; }
           navigator.clipboard.writeText(email).then(
             function () { status.textContent = "Email address copied."; },
             function () { status.textContent = "Copy didn't work. The address is " + email + "."; }
           );
         });
 
-        document.getElementById("year").textContent = new Date().getFullYear();
-
-        var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (still || !("IntersectionObserver" in window)) return;
-
-        // Numbers count up the first time they scroll into view
-        var numbers = document.querySelectorAll(".serp-stats dd, .work-metrics dd");
-        var countObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            countObserver.unobserve(entry.target);
-            countUp(entry.target);
-          });
-        }, { threshold: 0.6 });
-        numbers.forEach(function (el) {
-          var m = el.textContent.trim().match(/^([\d.]+)(\D*)$/);
-          if (!m) return;
-          el.dataset.value = m[1];
-          el.dataset.suffix = m[2];
-          el.dataset.places = (m[1].split(".")[1] || "").length;
-          el.style.minWidth = el.offsetWidth + "px";
-          countObserver.observe(el);
-        });
-        function countUp(el) {
-          var target = parseFloat(el.dataset.value);
-          var places = +el.dataset.places;
-          var suffix = el.dataset.suffix;
-          var delay = el.closest(".serp") ? 1800 : 0;
-          var start;
-          el.textContent = (0).toFixed(places) + suffix;
-          setTimeout(function () {
-            requestAnimationFrame(function step(t) {
-              if (!start) start = t;
-              var k = Math.min((t - start) / 1100, 1);
-              var eased = 1 - Math.pow(1 - k, 3);
-              el.textContent = (target * eased).toFixed(places) + suffix;
-              if (k < 1) requestAnimationFrame(step);
-            });
-          }, delay);
+        // Typing helper: types text into an element, word-processor style
+        function typeInto(el, text, speed, done) {
+          if (el._timer) clearTimeout(el._timer);
+          if (still) { el.textContent = text; if (done) done(); return; }
+          var current = el.textContent;
+          var caret = '<span class="caret" aria-hidden="true"></span>';
+          function erase() {
+            if (current.length && text.indexOf(current) !== 0) {
+              current = current.slice(0, -1);
+              el.innerHTML = escapeHtml(current) + caret;
+              el._timer = setTimeout(erase, 14);
+            } else type();
+          }
+          function type() {
+            if (current.length < text.length) {
+              current = text.slice(0, current.length + 1);
+              el.innerHTML = escapeHtml(current) + caret;
+              el._timer = setTimeout(type, speed);
+            } else {
+              el.innerHTML = escapeHtml(current) + caret;
+              if (done) done();
+            }
+          }
+          erase();
+        }
+        function escapeHtml(s) {
+          return s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
         }
 
-        // Experience line fills in as you read down it
+        // Scene 1: the home search types itself
+        var homeQuery = document.getElementById("homeQuery");
+        var barQuery = document.getElementById("barQuery");
+        var homeText = homeQuery.textContent;
+        if (!still) homeQuery.textContent = "";
+        setTimeout(function () { typeInto(homeQuery, homeText, 55); }, 450);
+
+        // Scene 2: scrolling lifts the search box into the header
+        var home = document.querySelector(".home");
+        var ticking = false;
+        function onScroll() {
+          ticking = false;
+          var p = Math.min(Math.max(scrollY / (home.offsetHeight * 0.7), 0), 1);
+          root.style.setProperty("--p", p.toFixed(3));
+          drawTimeline();
+        }
+        addEventListener("scroll", function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+        }, { passive: true });
+
+        // Scene 3: the query rewrites itself for each section you reach
+        var tabs = document.querySelectorAll(".tabs a");
+        var sections = document.querySelectorAll("section[data-query]");
+        var activeId = null;
+        var defaultQuery = barQuery.textContent;
+        if ("IntersectionObserver" in window) {
+          var sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting || entry.target.id === activeId) return;
+              activeId = entry.target.id;
+              tabs.forEach(function (t) {
+                t.setAttribute("aria-current", t.dataset.section === activeId ? "true" : "false");
+              });
+              if (!filterActive) typeInto(barQuery, entry.target.dataset.query, 28);
+            });
+          }, { rootMargin: "-40% 0px -55% 0px" });
+          sections.forEach(function (s) { sectionObserver.observe(s); });
+        }
+
+        // Scene 4: results load in as you reach them, numbers count up
+        var results = document.querySelectorAll(".result");
+        if (!still && "IntersectionObserver" in window) {
+          results.forEach(function (r) { r.classList.add("loading"); });
+          var resultObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var r = entry.target;
+              resultObserver.unobserve(r);
+              setTimeout(function () {
+                r.classList.remove("loading");
+                r.classList.add("loaded");
+                r.querySelectorAll("[data-count]").forEach(countUp);
+              }, 380);
+            });
+          }, { threshold: 0.35 });
+          results.forEach(function (r) { resultObserver.observe(r); });
+        }
+        function countUp(el) {
+          var m = el.textContent.trim().match(/^([\d.]+)(\D*)$/);
+          if (!m) return;
+          var target = parseFloat(m[1]);
+          var places = (m[1].split(".")[1] || "").length;
+          var start;
+          el.style.display = "block";
+          requestAnimationFrame(function step(t) {
+            if (!start) start = t;
+            var k = Math.min((t - start) / 1000, 1);
+            el.textContent = (target * (1 - Math.pow(1 - k, 3))).toFixed(places) + m[2];
+            if (k < 1) requestAnimationFrame(step);
+          });
+        }
+
+        // Scene 5: the experience line draws as you read
         var timeline = document.querySelector(".timeline");
         var jobs = timeline.querySelectorAll(".job");
-        var ticking = false;
         function drawTimeline() {
-          ticking = false;
           var box = timeline.getBoundingClientRect();
           var line = innerHeight * 0.6;
           var p = Math.min(Math.max((line - box.top) / box.height, 0), 1);
@@ -1363,13 +1499,43 @@
             job.classList.toggle("reached", job.getBoundingClientRect().top + 8 < line);
           });
         }
-        addEventListener("scroll", function () {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(drawTimeline);
+        onScroll();
+
+        // Related searches filter the results and retype the query
+        var filterActive = false;
+        var note = document.getElementById("filterNote");
+        var count = document.getElementById("resultCount");
+        var related = document.querySelectorAll(".related button");
+        related.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyFilter(btn.dataset.filter, btn.dataset.q);
+            related.forEach(function (b) { b.setAttribute("aria-pressed", b === btn && btn.dataset.filter !== "all" ? "true" : "false"); });
+            document.getElementById("work").scrollIntoView({ behavior: still ? "auto" : "smooth" });
+          });
+        });
+        function applyFilter(tag, q) {
+          var shown = 0;
+          results.forEach(function (r) {
+            var match = tag === "all" || r.dataset.tags === tag;
+            r.hidden = !match;
+            if (match) shown++;
+          });
+          filterActive = tag !== "all";
+          count.textContent = filterActive
+            ? "About " + shown + " result" + (shown === 1 ? "" : "s") + " for “" + q + "”"
+            : "About 6 results, all written by Shubham";
+          if (filterActive) {
+            note.hidden = false;
+            note.innerHTML = 'Showing one kind of work. <button type="button" id="clearFilter">Show all 6 results</button>';
+            document.getElementById("clearFilter").addEventListener("click", function () {
+              applyFilter("all", defaultQuery);
+              related.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+            });
+          } else {
+            note.hidden = true;
           }
-        }, { passive: true });
-        drawTimeline();
+          typeInto(barQuery, q, 28);
+        }
       })();
     </script>
   </body>
