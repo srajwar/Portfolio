@@ -593,6 +593,229 @@
         }
       }
 
+      /* Home search: empty box that opens into a suggestion card */
+      .hs {
+        position: relative;
+        max-width: 640px;
+        margin-inline: auto;
+        border-radius: 26px;
+        text-align: left;
+        transition: box-shadow 0.2s ease, background-color 0.2s ease;
+      }
+      .home .hs-box {
+        max-width: none;
+        padding: 0.85rem 1.1rem 0.85rem 1.4rem;
+        cursor: text;
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+      .home .hs-box:hover {
+        box-shadow: 0 2px 10px rgba(32, 33, 36, 0.2);
+      }
+      .hs-input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+        color: var(--ink);
+        caret-color: var(--link);
+        padding: 0.1rem 0;
+      }
+      .hs-clear {
+        border: 0;
+        background: none;
+        color: var(--muted);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+      .hs-clear[hidden] {
+        display: none;
+      }
+      .hs-clear:hover {
+        background: var(--soft);
+      }
+      .hs-clear svg {
+        width: 18px;
+        height: 18px;
+      }
+      .hs-drop {
+        display: none;
+      }
+      .hs.open {
+        background: var(--surface);
+        box-shadow: 0 4px 22px rgba(32, 33, 36, 0.2);
+        padding-bottom: 1.1rem;
+      }
+      .hs.open .hs-box {
+        border-color: transparent;
+        box-shadow: none;
+        background: transparent;
+      }
+      .hs.open .hs-drop {
+        display: block;
+        animation: hs-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      @keyframes hs-in {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: none; }
+      }
+      .hs-list {
+        list-style: none;
+        border-top: 1px solid var(--rule);
+        margin: 0 1.1rem;
+        padding: 0.35rem 0 0.2rem;
+      }
+      .hs-opt {
+        display: grid;
+        grid-template-columns: 22px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.42rem 0.4rem;
+        margin: 0 -1.1rem;
+        padding-inline: 1.5rem 1.4rem;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .hs-opt[aria-selected="true"],
+      .hs-opt:hover {
+        background: var(--soft);
+      }
+      .hs-ic {
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+      }
+      .hs-ic svg {
+        width: 18px;
+        height: 18px;
+      }
+      .hs-label {
+        color: #681da8;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .hs-label b {
+        font-weight: 700;
+      }
+      .hs-hint {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .hs-dym {
+        margin: 0 1.1rem;
+        border-top: 1px solid var(--rule);
+        padding: 0.9rem 0.4rem 0.3rem;
+        font-size: 0.92rem;
+      }
+      .hs-dym-title {
+        color: #d93025;
+        margin-bottom: 0.35rem;
+      }
+      .hs-dym-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.8rem;
+        margin-bottom: 0.6rem;
+      }
+      .hs-dym-links a {
+        color: var(--link);
+        font-weight: 700;
+        font-style: italic;
+      }
+      .hs-dym-note {
+        color: var(--muted);
+      }
+      .hs .home-actions {
+        justify-content: center;
+      }
+      .hs.open .home-actions {
+        margin-top: 1rem;
+      }
+
+      /* Shortcuts: 9-dot apps menu */
+      .apps {
+        position: relative;
+      }
+      .apps-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+      .apps-btn:hover,
+      .apps-btn[aria-expanded="true"] {
+        background: var(--soft);
+      }
+      .apps-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+      .apps-panel {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        z-index: 40;
+        width: min(316px, calc(100vw - 24px));
+        background: var(--surface);
+        border-radius: 24px;
+        box-shadow: 0 4px 22px rgba(32, 33, 36, 0.22);
+        padding: 1rem 0.75rem;
+        animation: hs-in 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .apps-grid {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.25rem;
+      }
+      .app {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.8rem 0.25rem 0.7rem;
+        border-radius: 16px;
+        border: 0;
+        background: none;
+        width: 100%;
+        font: 400 0.85rem/1.2 var(--sans);
+        color: var(--ink);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .app:hover,
+      .app:focus-visible {
+        background: #e8f0fe;
+      }
+      .app-ic {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--soft);
+        display: grid;
+        place-items: center;
+        transition: transform 0.2s ease;
+      }
+      .app:hover .app-ic {
+        transform: scale(1.08);
+      }
+      .app-ic svg {
+        width: 24px;
+        height: 24px;
+      }
+
       /* Results layout */
       .serp {
         display: grid;
@@ -1923,6 +2146,9 @@
         }
       }
       @media (max-width: 640px) {
+        .hs-hint {
+          display: none;
+        }
         .ent-media {
           grid-template-columns: minmax(0, 1fr);
         }
@@ -2035,6 +2261,12 @@
           </div>
         </div>
         <div class="bar-actions">
+          <div class="apps" id="apps">
+            <button type="button" class="apps-btn" id="appsBtn" aria-expanded="false" aria-controls="appsPanel" aria-label="Shortcuts"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></button>
+            <div class="apps-panel" id="appsPanel" hidden>
+              <ul class="apps-grid"><li><a class="app" href="#work"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a5fd6" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Work</a></li><li><a class="app" href="#experience"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#188038" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>Experience</a></li><li><a class="app" href="#skills"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e37400" stroke-width="1.8"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Skills</a></li><li><a class="app" href="#tools"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3l3.2 3.2 5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>Tools</a></li><li><a class="app" href="#questions"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#a142f4" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17.2v.1"/></svg></span>Questions</a></li><li><a class="app" href="#contact"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#d93025" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></span>Contact</a></li><li><a class="app" href="mailto:shubhamrajwar05@gmail.com"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a5fd6" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>Email</a></li><li><a class="app" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M6.5 9.5h2.4V18H6.5zM7.7 5.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM10.6 9.5h2.3v1.2c.4-.7 1.3-1.4 2.6-1.4 2.5 0 3 1.6 3 3.8V18H16v-4.3c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V18h-2.4z"/></svg></span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li><li><button type="button" class="app" id="appCopy"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span id="appCopyText">Copy email</span></button></li></ul>
+            </div>
+          </div>
           <a class="button primary" href="mailto:shubhamrajwar05@gmail.com">Email me</a>
         </div>
       </div>
@@ -2053,14 +2285,25 @@
         <div class="home-inner">
           <p class="wordmark" aria-hidden="true">Shubham <span>Rajwar</span></p>
           <p class="home-tag">The search ends here. Content strategist and SEO writer, Noida.</p>
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-            <span class="query" id="homeQuery">content strategist who gets results</span>
-          </div>
-          <div class="home-actions">
-            <a class="button" href="#results">See results</a>
+          <div class="hs" id="hs">
+            <div class="search-box hs-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input class="hs-input" id="hsInput" type="text" role="combobox" aria-label="Search Shubham's portfolio" aria-expanded="false" aria-controls="hsList" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+              <button type="button" class="hs-clear" id="hsClear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+            </div>
+            <div class="hs-drop">
+              <ul class="hs-list" id="hsList" role="listbox" aria-label="Suggestions"><li class="hs-opt" role="option" id="hs-o0" aria-selected="false" data-go="work" data-terms="everything about shubham all about overview home"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">everything about shubham</span><span class="hs-hint">66 blogs, ranked</span></li><li class="hs-opt" role="option" id="hs-o1" aria-selected="false" data-go="work" data-terms="work works writing blogs articles portfolio published seo results"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">work</span><span class="hs-hint">Published blogs</span></li><li class="hs-opt" role="option" id="hs-o2" aria-selected="false" data-go="questions" data-terms="questions faq people also ask hiring"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">questions</span><span class="hs-hint">People also ask</span></li><li class="hs-opt" role="option" id="hs-o3" aria-selected="false" data-go="experience" data-terms="experience jobs resume cv career growthtrack javatpoint timeline"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">experience</span><span class="hs-hint">Since Dec 2022</span></li><li class="hs-opt" role="option" id="hs-o4" aria-selected="false" data-go="skills" data-terms="skills process aeo geo strategy abilities"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">skills</span><span class="hs-hint">How he works</span></li><li class="hs-opt" role="option" id="hs-o5" aria-selected="false" data-go="tools" data-terms="tools software ahrefs search console stack apps"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">tools</span><span class="hs-hint">15 tools</span></li><li class="hs-opt" role="option" id="hs-o6" aria-selected="false" data-go="contact" data-terms="contact email hire linkedin reach message"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">contact</span><span class="hs-hint">Email or LinkedIn</span></li></ul>
+              <div class="hs-dym" id="hsDym" hidden>
+                <p class="hs-dym-title">Did you mean:</p>
+                <p class="hs-dym-links"><a href="#work">work</a> <a href="#experience">experience</a> <a href="#skills">skills</a> <a href="#tools">tools</a> <a href="#questions">questions</a> <a href="#contact">contact</a></p>
+                <p class="hs-dym-note">Your search, <b id="hsDymQ"></b>, didn't match any section. Try one of the words above.</p>
+              </div>
+            </div>
+            <div class="home-actions">
+            <a class="button" href="#results" id="hsGo">See results</a>
             <a class="button lucky" href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener" title="Skip the list and open his best-performing blog">I'm Feeling Lucky</a>
             <a class="button" href="mailto:shubhamrajwar05@gmail.com">Email Shubham</a>
+          </div>
           </div>
           <a class="scroll-cue" href="#results">
             Scroll to search
@@ -3179,12 +3422,7 @@
           return s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
         }
 
-        // Scene 1: the home search types itself
-        var homeQuery = document.getElementById("homeQuery");
         var barQuery = document.getElementById("barQuery");
-        var homeText = homeQuery.textContent;
-        if (!still) homeQuery.textContent = "";
-        setTimeout(function () { typeInto(homeQuery, homeText, 55); }, 450);
 
         // Scene 2: scrolling lifts the search box into the header
         var home = document.querySelector(".home");
@@ -3568,6 +3806,155 @@
             }
           });
           addEventListener("scroll", function () { close(false); }, { passive: true });
+        })();
+
+        // Home search: empty box that opens into suggestions on hover, click or focus
+        (function () {
+          var hs = document.getElementById("hs");
+          var input = document.getElementById("hsInput");
+          var clear = document.getElementById("hsClear");
+          var dym = document.getElementById("hsDym");
+          var opts = Array.prototype.slice.call(hs.querySelectorAll(".hs-opt"));
+          var active = -1;
+          var lastPointer = "mouse";
+          function visible() { return opts.filter(function (o) { return !o.hidden; }); }
+          function setActive(i) {
+            var v = visible();
+            active = i;
+            opts.forEach(function (o) { o.setAttribute("aria-selected", "false"); });
+            if (i >= 0 && v[i]) { v[i].setAttribute("aria-selected", "true"); input.setAttribute("aria-activedescendant", v[i].id); }
+            else input.removeAttribute("aria-activedescendant");
+          }
+          function open() {
+            if (hs.classList.contains("open")) return;
+            hs.classList.add("open");
+            input.setAttribute("aria-expanded", "true");
+          }
+          function close() {
+            hs.classList.remove("open");
+            input.setAttribute("aria-expanded", "false");
+            setActive(-1);
+          }
+          function esc(t) { return t.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+          function filter() {
+            var q = input.value.trim().toLowerCase();
+            clear.hidden = !input.value;
+            var words = q.split(/\s+/).filter(Boolean);
+            var shown = 0;
+            opts.forEach(function (o) {
+              var label = o.querySelector(".hs-label");
+              if (!label.dataset.text) label.dataset.text = label.textContent;
+              var text = label.dataset.text;
+              var hay = (text + " " + o.dataset.terms).split(/\s+/);
+              var ok = words.every(function (w) { return hay.some(function (h) { return h.indexOf(w) === 0; }); });
+              o.hidden = !ok;
+              if (ok) shown++;
+              var i = q ? text.toLowerCase().indexOf(q) : -1;
+              label.innerHTML = i >= 0 ? esc(text.slice(0, i)) + "<b>" + esc(text.slice(i, i + q.length)) + "</b>" + esc(text.slice(i + q.length)) : esc(text);
+            });
+            dym.hidden = true;
+            setActive(q && shown ? 0 : -1);
+            return shown;
+          }
+          function go(id) {
+            close();
+            input.blur();
+            if (id === "contact") { document.getElementById("contact").scrollIntoView({ behavior: still ? "auto" : "smooth" }); return; }
+            if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+            route(id, true);
+          }
+          function submit() {
+            var v = visible();
+            if (!input.value.trim()) { go("work"); return; }
+            if (v.length) { go((v[active] || v[0]).dataset.go); return; }
+            document.getElementById("hsDymQ").textContent = input.value.trim();
+            dym.hidden = false;
+            open();
+          }
+          hs.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType; });
+          hs.addEventListener("mouseenter", function () { if (lastPointer !== "touch") open(); });
+          hs.addEventListener("mouseleave", function () {
+            if (document.activeElement !== input && !input.value) close();
+          });
+          hs.querySelector(".hs-box").addEventListener("click", function () { input.focus(); open(); });
+          input.addEventListener("focus", open);
+          input.addEventListener("input", function () { open(); filter(); });
+          clear.addEventListener("click", function (e) { e.stopPropagation(); input.value = ""; filter(); input.focus(); });
+          input.addEventListener("keydown", function (e) {
+            var v = visible();
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              open();
+              if (!v.length) return;
+              var n = e.key === "ArrowDown" ? active + 1 : active - 1;
+              if (n >= v.length) n = 0;
+              if (n < 0) n = v.length - 1;
+              setActive(n);
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              submit();
+            } else if (e.key === "Escape") {
+              if (input.value) { input.value = ""; filter(); } else { close(); input.blur(); }
+            }
+          });
+          opts.forEach(function (o) {
+            o.addEventListener("mousedown", function (e) { e.preventDefault(); });
+            o.addEventListener("click", function () { go(o.dataset.go); });
+          });
+          document.getElementById("hsGo").addEventListener("click", function (e) {
+            if (!input.value.trim()) return;
+            e.preventDefault();
+            e.stopPropagation();
+            submit();
+          }, true);
+          dym.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+          document.addEventListener("click", function (e) { if (!hs.contains(e.target)) close(); });
+          hs.addEventListener("focusout", function (e) {
+            if (!hs.contains(e.relatedTarget) && !hs.matches(":hover")) close();
+          });
+          addEventListener("scroll", function () { if (scrollY > home.offsetHeight * 0.25) { close(); input.blur(); } }, { passive: true });
+        })();
+
+        // Shortcuts: the 9-dot menu
+        (function () {
+          var btn = document.getElementById("appsBtn");
+          var panel = document.getElementById("appsPanel");
+          var copyText = document.getElementById("appCopyText");
+          function set(open) {
+            panel.hidden = !open;
+            btn.setAttribute("aria-expanded", String(open));
+            if (open) panel.querySelector(".app").focus({ preventScroll: true });
+          }
+          btn.addEventListener("click", function () { set(panel.hidden); });
+          document.addEventListener("click", function (e) {
+            if (!panel.hidden && !document.getElementById("apps").contains(e.target)) set(false);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (panel.hidden) return;
+            if (e.key === "Escape") { set(false); btn.focus(); return; }
+            var items = Array.prototype.slice.call(panel.querySelectorAll(".app"));
+            var i = items.indexOf(document.activeElement);
+            if (i < 0) return;
+            var step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3 }[e.key];
+            if (!step) return;
+            e.preventDefault();
+            items[(i + step + items.length) % items.length].focus();
+          });
+          panel.addEventListener("click", function (e) {
+            var a = e.target.closest(".app");
+            if (!a) return;
+            if (a.id === "appCopy") {
+              var email = "shubhamrajwar05@gmail.com";
+              if (!navigator.clipboard) { copyText.textContent = email; return; }
+              navigator.clipboard.writeText(email).then(function () {
+                copyText.textContent = "Copied";
+                setTimeout(function () { copyText.textContent = "Copy email"; }, 1800);
+              });
+              return;
+            }
+            if (a.getAttribute("href").indexOf("mailto:") === 0) { setTimeout(function () { set(false); }, 0); return; }
+            set(false);
+          });
         })();
 
         var startView = hashView();
