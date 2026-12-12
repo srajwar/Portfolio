@@ -3229,23 +3229,23 @@
           <section class="block" id="questions" data-view="questions" aria-labelledby="paa-title" data-query="questions about shubham rajwar">
             <h2 class="block-title" id="paa-title">People also ask</h2>
             <div class="paa">
-              <details>
+              <details name="paa">
                 <summary>What does Shubham Rajwar do?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
                 <p class="answer">He plans and writes SEO, AEO and technical content. At GrowthTrack he handles blogs, landing pages and content audits for universities, from keyword research to the final draft.</p>
               </details>
-              <details>
+              <details name="paa">
                 <summary>What kind of role is he looking for?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
                 <p class="answer">A full-time content strategist, SEO content or content marketing role. Delhi NCR, remote and hybrid all work for him.</p>
               </details>
-              <details>
+              <details name="paa">
                 <summary>Which piece has performed best?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
                 <p class="answer">His guide to the best engineering courses for the future, written for Shiv Nadar University. It's the first result on this page, because every result here is ranked by how it performs in search.</p>
               </details>
-              <details>
+              <details name="paa">
                 <summary>Can he write technical content too?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
                 <p class="answer">He wrote 100+ tutorials on Python, Java, C/C++ and SQL at JavaTpoint, and 24 explainers for Hero Vired on DevOps, data, AI and finance. You can filter for them under "People also search for" on the Work tab.</p>
               </details>
-              <details>
+              <details name="paa">
                 <summary>Does he work with AI tools?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
                 <p class="answer">He built an in-house SEO intelligence tool on the Claude and Gemini APIs, and he rewrites pages for AEO so they answer questions clearly in AI search.</p>
               </details>
@@ -4214,6 +4214,14 @@
         }, { passive: true });
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         var navType = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type;
+
+        // People also ask: opening one question folds the one that was open
+        document.querySelectorAll(".paa details").forEach(function (d, i, all) {
+          d.addEventListener("toggle", function () {
+            if (!d.open) return;
+            all.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+          });
+        });
 
         var startView = hashView();
         route(startView || "work", false);
