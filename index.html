@@ -746,6 +746,26 @@
         margin: 0 0 1rem;
       }
       .fs-text b, .fs-src b { color: var(--ink); }
+      .fs-hero {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1rem;
+        border-radius: 12px;
+        background: var(--chip);
+        margin: 0 0 1rem;
+      }
+      .fs-rank { font-size: 1.6rem; font-weight: 700; color: #1a73e8; }
+      .fs-hl b { display: block; font-weight: 400; color: var(--ink); }
+      .fs-hl small, .fs-big small { color: var(--muted); font-size: 0.75rem; }
+      .fs-big { text-align: right; }
+      .fs-big b { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+      .fs-sub { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.6rem; }
+      @media (max-width: 640px) {
+        .fs-hero { grid-template-columns: auto 1fr; }
+        .fs-big { grid-column: 1 / -1; text-align: left; }
+      }
       .fs-bars {
         list-style: none;
         padding: 0;
@@ -850,7 +870,10 @@
       /* Videos result */
       .vids { margin: 0 0 1.8rem; }
       .vid-ic { width: 18px; height: 18px; border-radius: 4px; background: #ea4335; clip-path: polygon(25% 15%, 85% 50%, 25% 85%); }
-      .vid-card { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 1rem; align-items: start; }
+      .vid-row { list-style: none; padding: 0 0 0.4rem; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+      .vid-card { scroll-snap-align: start; }
+      .vid-card .vid-frame { margin-bottom: 0.5rem; }
+      .vid-note { font-size: 0.8rem; color: var(--muted); margin: 0.4rem 0 0; }
       .vid-frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--rule); background: #000; aspect-ratio: 16 / 9; }
       .vid-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
       .vid-play { position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.62); display: grid; place-items: center; cursor: pointer; }
@@ -858,10 +881,10 @@
       .vid-play:hover { background: #ea4335; }
       .vid-len { position: absolute; right: 8px; bottom: 8px; background: rgba(0, 0, 0, 0.75); color: #fff; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; pointer-events: none; }
       .vid-frame.playing .vid-play, .vid-frame.playing .vid-len { display: none; }
-      .vid-t { color: var(--link); font-size: 1.05rem; margin: 0 0 0.25rem; }
+      .vid-t { color: var(--link); font-size: 0.98rem; line-height: 1.35; margin: 0 0 0.25rem; }
       .vid-s { color: var(--muted); font-size: 0.8rem; margin: 0 0 0.4rem; }
       .vid-d { color: var(--text); font-size: 0.9rem; margin: 0; }
-      @media (max-width: 640px) { .vid-card { grid-template-columns: 1fr; } }
+      @media (max-width: 640px) { .vid-row { grid-auto-columns: 82%; } }
       /* Images tab */
       .img-grid {
         list-style: none;
@@ -890,6 +913,52 @@
       .img-tile:hover img { transform: translateY(-2px); box-shadow: var(--shadow); }
       .img-site { font-size: 0.75rem; color: var(--muted); }
       .img-title { font-size: 0.85rem; color: var(--ink); line-height: 1.3; }
+      /* Patang Dash game */
+      .pd {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: grid;
+        place-items: center;
+        background: rgba(32, 33, 36, 0.62);
+        padding: 1rem;
+      }
+      .pd[hidden] { display: none; }
+      .pd-box {
+        position: relative;
+        width: min(780px, 100%);
+        background: var(--surface);
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+        overflow: hidden;
+      }
+      .pd-top { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem 0.6rem 1.1rem; }
+      .pd-title { font-weight: 700; color: var(--ink); margin: 0; flex: 1; }
+      .pd-score { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); min-width: 3ch; text-align: right; }
+      .pd-btn { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--soft); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+      .pd-btn svg { width: 20px; height: 20px; }
+      .pd-btn[aria-pressed="true"] .pd-wave { display: none; }
+      #pdCanvas { display: block; width: 100%; height: auto; touch-action: none; cursor: pointer; }
+      .pd-card {
+        position: absolute;
+        left: 50%;
+        top: 55%;
+        transform: translate(-50%, -50%);
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 1.2rem 1.4rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+        width: min(340px, 86%);
+      }
+      .pd-card[hidden] { display: none; }
+      .pd-h { font-size: 1.3rem; font-weight: 700; color: var(--ink); margin: 0 0 0.4rem; }
+      .pd-p { color: var(--text); margin: 0 0 0.9rem; font-size: 0.95rem; }
+      @media (max-width: 640px) {
+        .pd { padding: 0; align-items: center; }
+        .pd-box { border-radius: 0; }
+        #pdCanvas { aspect-ratio: 760 / 520; }
+      }
       .home-tag {
         color: var(--muted);
         margin-bottom: 2rem;
@@ -2381,6 +2450,9 @@
       .about-text a {
         color: var(--link);
       }
+      .resume-h { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0 0.5rem; }
+      .resume-pair { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.4rem; }
+      .resume-pair .resume-dl { margin: 0; }
       .resume-dl {
         display: flex;
         align-items: center;
@@ -2880,6 +2952,24 @@
     </header>
 
     <div class="load-bar" id="loadBar" aria-hidden="true"></div>
+    <!-- I'm Feeling Lucky: Patang Dash, a tiny kite game -->
+    <div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pdTitle" hidden>
+      <div class="pd-box">
+        <div class="pd-top">
+          <p class="pd-title" id="pdTitle">Patang Dash</p>
+          <span class="pd-score" id="pdScore" aria-live="off">0</span>
+          <button type="button" class="pd-btn" id="pdMute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="pd-wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+          <button type="button" class="pd-btn" id="pdClose" aria-label="Close the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <canvas id="pdCanvas" width="760" height="440" aria-label="Patang Dash game. Tap, click or press Space to lift your kite."></canvas>
+        <div class="pd-card" id="pdCard">
+          <p class="pd-h" id="pdH">Fly the kite</p>
+          <p class="pd-p" id="pdP">Tap, click or press Space to lift your patang. Dodge the birds, catch the stars.</p>
+          <button type="button" class="button primary" id="pdGo">Start</button>
+        </div>
+      </div>
+    </div>
+
     <main id="top">
       <section class="home" aria-label="Introduction">
         <div class="home-inner">
@@ -2901,7 +2991,7 @@
             </div>
             <div class="home-actions">
             <a class="button" href="#results" id="hsGo">See results</a>
-            <a class="button lucky" href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener" title="Skip the list and open his best-performing blog">I'm Feeling Lucky</a>
+            <button type="button" class="button lucky" id="luckyBtn" title="Take a short break: play Patang Dash">I'm Feeling Lucky</button>
             <a class="button" href="mailto:shubhamrajwar05@gmail.com">Email Shubham</a>
           </div>
           </div>
@@ -3051,8 +3141,14 @@
               <section class="fsnip" aria-labelledby="fs-title">
                 <p class="fs-kicker">Featured snippet · Case study</p>
                 <h3 class="fs-title" id="fs-title">How one guide earned 59,900 Google clicks</h3>
-                <p class="fs-text">I wrote Shiv Nadar University's guide to the best engineering courses for the future in January 2026. By July it had become my best performer, with <b>59,900 Google clicks</b> and about <b>49,800 organic visits</b>. These are my five most-clicked pieces over the same period:</p>
-                <ol class="fs-bars"><li><span class="fs-l"><b>10 Best Engineering Courses for Future</b><small>Shiv Nadar University</small></span><span class="fs-track"><span class="fs-fill" style="--w:100.0%"></span></span><span class="fs-v">59,900</span></li><li><span class="fs-l"><b>Top Entrance Exams After 12th Science</b><small>The Apollo University</small></span><span class="fs-track"><span class="fs-fill" style="--w:32.3%"></span></span><span class="fs-v">19,374</span></li><li><span class="fs-l"><b>Top 10 Computer Courses After 12th</b><small>Shiv Nadar University</small></span><span class="fs-track"><span class="fs-fill" style="--w:32.1%"></span></span><span class="fs-v">19,200</span></li><li><span class="fs-l"><b>B.Sc. Nursing Course Details</b><small>Ramaiah University</small></span><span class="fs-track"><span class="fs-fill" style="--w:29.9%"></span></span><span class="fs-v">17,900</span></li><li><span class="fs-l"><b>Hotel Management Course After 12th</b><small>Ramaiah University</small></span><span class="fs-track"><span class="fs-fill" style="--w:16.4%"></span></span><span class="fs-v">9,830</span></li></ol>
+                <p class="fs-text">I wrote Shiv Nadar University's guide to the best engineering courses for the future in January 2026. By July it had become my best performer.</p>
+                <div class="fs-hero">
+                  <span class="fs-rank">#1</span>
+                  <span class="fs-hl"><b>10 Best Engineering Courses for Future</b><small>Shiv Nadar University · about 49,800 organic visits</small></span>
+                  <span class="fs-big"><b>59,900</b><small>Google clicks, about 3× my next-best piece</small></span>
+                </div>
+                <p class="fs-sub">My next five pieces, compared with each other:</p>
+                <ol class="fs-bars" start="2"><li><span class="fs-l"><b>Top Entrance Exams After 12th Science</b><small>The Apollo University</small></span><span class="fs-track"><span class="fs-fill" style="--w:100.0%"></span></span><span class="fs-v">19,374</span></li><li><span class="fs-l"><b>Top 10 Computer Courses After 12th</b><small>Shiv Nadar University</small></span><span class="fs-track"><span class="fs-fill" style="--w:99.1%"></span></span><span class="fs-v">19,200</span></li><li><span class="fs-l"><b>B.Sc. Nursing Course Details</b><small>Ramaiah University</small></span><span class="fs-track"><span class="fs-fill" style="--w:92.4%"></span></span><span class="fs-v">17,900</span></li><li><span class="fs-l"><b>Hotel Management Course After 12th</b><small>Ramaiah University</small></span><span class="fs-track"><span class="fs-fill" style="--w:50.7%"></span></span><span class="fs-v">9,830</span></li><li><span class="fs-l"><b>PhD in India Without NET</b><small>Shiv Nadar University</small></span><span class="fs-track"><span class="fs-fill" style="--w:43.6%"></span></span><span class="fs-v">8,450</span></li></ol>
                 <p class="fs-src">Google clicks from Search Console, Aug 2025 to Jul 2026. Across all 178 pieces I wrote in that report: <b>247,000+ clicks</b>.</p>
                 <a class="fs-link" href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener">Read the guide on snu.edu.in</a>
               </section>
@@ -3062,18 +3158,35 @@
               </section>
               <section class="vids" aria-labelledby="vid-title">
                 <h3 class="ts-head" id="vid-title"><span class="vid-ic" aria-hidden="true"></span>Videos</h3>
-                <div class="vid-card">
-                  <div class="vid-frame">
-                    <video id="howVideo" src="media/how-i-work.mp4" poster="media/how-i-work.jpg" preload="none" playsinline muted controls width="1280" height="720" aria-label="How I turn a search into a page that ranks, 40-second animated explainer"></video>
-                    <button type="button" class="vid-play" id="vidPlay" aria-label="Play the 40-second explainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button>
-                    <span class="vid-len">0:40</span>
-                  </div>
-                  <div class="vid-meta">
+                <ul class="vid-row"><li class="vid-card">
+                    <div class="vid-frame">
+                      <video src="media/how-i-work.mp4" poster="media/how-i-work.jpg" preload="none" playsinline controls width="1280" height="720" aria-label="How I turn a search into a page that ranks, animated explainer with voiceover"></video>
+                      <button type="button" class="vid-play" aria-label="Play: How I turn a search into a page that ranks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button>
+                      <span class="vid-len">1:03</span>
+                    </div>
                     <p class="vid-t">How I turn a search into a page that ranks</p>
                     <p class="vid-s">Shubham Rajwar · Animated explainer · Dec 2026</p>
-                    <p class="vid-d">Research, structure, an answer-first draft, then the climb to the top result: my process in four steps, using my most-clicked guide as the example.</p>
-                  </div>
-                </div>
+                    <p class="vid-d">Research, structure, an answer-first draft, then the climb to the top result.</p>
+                  </li><li class="vid-card">
+                    <div class="vid-frame">
+                      <video src="media/what-is-aeo.mp4" poster="media/what-is-aeo.jpg" preload="none" playsinline controls width="1280" height="720" aria-label="What is AEO? Answer engine optimisation in 30 seconds, animated explainer with voiceover"></video>
+                      <button type="button" class="vid-play" aria-label="Play: What is AEO? Answer engine optimisation in 30 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button>
+                      <span class="vid-len">0:37</span>
+                    </div>
+                    <p class="vid-t">What is AEO? Answer engine optimisation in 30 seconds</p>
+                    <p class="vid-s">Shubham Rajwar · Animated explainer · Dec 2026</p>
+                    <p class="vid-d">Why AI answers quote some pages and not others, and how I write for them.</p>
+                  </li><li class="vid-card">
+                    <div class="vid-frame">
+                      <video src="media/refresh-a-page.mp4" poster="media/refresh-a-page.jpg" preload="none" playsinline controls width="1280" height="720" aria-label="How I refresh a page that stopped ranking, animated explainer with voiceover"></video>
+                      <button type="button" class="vid-play" aria-label="Play: How I refresh a page that stopped ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button>
+                      <span class="vid-len">0:35</span>
+                    </div>
+                    <p class="vid-t">How I refresh a page that stopped ranking</p>
+                    <p class="vid-s">Shubham Rajwar · Animated explainer · Dec 2026</p>
+                    <p class="vid-d">Check the data, fix what's stale, answer the new questions, publish.</p>
+                  </li></ul>
+                <p class="vid-note">Each video has a voiceover, music and sound. Tap play to listen.</p>
               </section>
             </div>
 
@@ -3877,11 +3990,12 @@
             <div class="contact-card">
               <p class="cc-eyebrow"><span class="open-badge">Open to full-time roles</span></p>
               <h2 id="contact-title">Found what you were <span>searching for?</span></h2>
-              <p>I'm open to full-time content strategist, SEO content and content marketing roles in Delhi NCR, remote or hybrid. Download my résumé below, or email me and I'll send more samples, usually within 24 hours.</p>
+              <p>I'm open to full-time content strategist, SEO content and content marketing roles in Delhi NCR, remote or hybrid. Download the résumé that fits your role below, or email me and I'll send more samples, usually within 24 hours.</p>
               <a class="mail" href="mailto:shubhamrajwar05@gmail.com"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#202124" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>shubhamrajwar05@gmail.com</a>
               <div class="actions">
                 <a class="button" href="mailto:shubhamrajwar05@gmail.com">Email me</a>
-                <a class="button ghost" href="Shubham_Rajwar_Resume.pdf" download="Shubham_Rajwar_Resume.pdf">Download résumé</a>
+                <a class="button ghost" href="Shubham_Rajwar_Resume.pdf" download="Shubham_Rajwar_Resume.pdf">Résumé: Content &amp; SEO</a>
+                <a class="button ghost" href="Shubham_Rajwar_Technical_Writer_Resume.pdf" download="Shubham_Rajwar_Technical_Writer_Resume.pdf">Résumé: Technical writing</a>
                 <a class="button ghost" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener">Message on LinkedIn</a>
               </div>
               <ul class="cc-facts" aria-label="At a glance">
@@ -3909,7 +4023,11 @@
               <div><dt>Status</dt><dd><span class="open-badge">Open to full-time roles</span></dd></div>
             </dl>
             <p class="facts-note">Updated Dec 2026</p>
-            <a class="resume-dl" href="Shubham_Rajwar_Resume.pdf" download="Shubham_Rajwar_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download résumé <span>PDF, 1 page</span></a>
+            <p class="resume-h">Download résumé</p>
+            <div class="resume-pair">
+              <a class="resume-dl" href="Shubham_Rajwar_Resume.pdf" download="Shubham_Rajwar_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Content &amp; SEO <span>PDF</span></a>
+              <a class="resume-dl" href="Shubham_Rajwar_Technical_Writer_Resume.pdf" download="Shubham_Rajwar_Technical_Writer_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Technical writing <span>PDF</span></a>
+            </div>
             <h2 class="about-title">Profiles</h2>
             <ul class="profiles">
               <li><a href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M6.5 9.5h2.4V18H6.5zM7.7 5.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM10.6 9.5h2.3v1.2c.4-.7 1.3-1.4 2.6-1.4 2.5 0 3 1.6 3 3.8V18H16v-4.3c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V18h-2.4z"/></svg></span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -4734,16 +4852,162 @@
           new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { fs.classList.add("grow"); o.disconnect(); } }, { threshold: 0.4 }).observe(fs);
         })();
 
-        // Videos: the play button starts the explainer in place
+        // Videos: each play button starts its explainer in place, with sound; starting one pauses the others
         (function () {
-          var v = document.getElementById("howVideo"), b = document.getElementById("vidPlay");
-          if (!v || !b) return;
-          v.controls = false;
-          b.addEventListener("click", function () {
-            v.controls = true;
-            v.parentNode.classList.add("playing");
-            v.play();
+          var vids = Array.prototype.slice.call(document.querySelectorAll(".vid-frame video"));
+          vids.forEach(function (v) {
+            v.controls = false;
+            var b = v.parentNode.querySelector(".vid-play");
+            b.addEventListener("click", function () {
+              vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+              v.controls = true; v.parentNode.classList.add("playing"); v.play();
+            });
+            v.addEventListener("play", function () { vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); }); });
           });
+        })();
+
+        // I'm Feeling Lucky: Patang Dash
+        (function () {
+          var btn = document.getElementById("luckyBtn"), box = document.getElementById("pd");
+          if (!btn || !box) return;
+          var cv = document.getElementById("pdCanvas"), cx = cv.getContext("2d");
+          var card = document.getElementById("pdCard"), go = document.getElementById("pdGo");
+          var H = document.getElementById("pdH"), P = document.getElementById("pdP"), sc = document.getElementById("pdScore");
+          var muteBtn = document.getElementById("pdMute");
+          var W = 760, HT = 440, raf = 0, last = 0, state = "idle", lastFocus = null;
+          var kite, birds, stars, clouds, roofs, t, score, speed, best = 0, muted = false, ac = null;
+          try { best = +localStorage.getItem("pdBest") || 0; muted = localStorage.getItem("pdMute") === "1"; } catch (e) {}
+          muteBtn.setAttribute("aria-pressed", String(muted));
+          function size() {
+            HT = matchMedia("(max-width: 640px)").matches ? 520 : 440;
+            cv.height = HT;
+          }
+          function tone(f, d, type, vol, slide) {
+            if (muted) return;
+            try {
+              ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+              var o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+              o.type = type || "sine"; o.frequency.setValueAtTime(f, n);
+              if (slide) o.frequency.exponentialRampToValueAtTime(slide, n + d);
+              g.gain.setValueAtTime(vol || 0.15, n); g.gain.exponentialRampToValueAtTime(0.001, n + d);
+              o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n + d);
+            } catch (e) {}
+          }
+          function reset() {
+            size();
+            kite = { x: W * 0.26, y: HT * 0.45, vy: 0, tilt: 0 };
+            birds = []; stars = []; t = 0; score = 0; speed = 3.2;
+            clouds = []; for (var i = 0; i < 6; i++) clouds.push({ x: Math.random() * W, y: 30 + Math.random() * HT * 0.45, s: 0.6 + Math.random() * 0.8 });
+            roofs = []; var x = 0; while (x < W + 200) { var w = 50 + Math.random() * 70; roofs.push({ x: x, w: w, h: 40 + Math.random() * 70, c: Math.random() < 0.3 }); x += w + 4; }
+            sc.textContent = "0";
+          }
+          function lift() {
+            if (state !== "play") return;
+            if (t < 1100) t = 1100;
+            kite.vy = -5.2; tone(520, 0.12, "triangle", 0.12, 760);
+          }
+          function start() {
+            reset(); state = "play"; card.hidden = true; last = 0; cv.focus && cv.focus();
+            cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+          }
+          function over() {
+            state = "over"; tone(220, 0.35, "sawtooth", 0.12, 70);
+            if (score > best) { best = score; try { localStorage.setItem("pdBest", best); } catch (e) {} }
+            H.textContent = "Score " + score;
+            P.textContent = (score >= best && score > 0 ? "New best! " : "Best: " + best + ". ") + "One more go?";
+            go.textContent = "Play again"; card.hidden = false; go.focus();
+          }
+          function step(dt) {
+            t += dt; speed = 3.2 + Math.min(4, t / 900);
+            var grace = t < 1100;
+            if (grace) { kite.y = HT * 0.45 + Math.sin(t / 160) * 6; kite.vy = 0; }
+            else { kite.vy += 0.24 * dt / 16.7; kite.vy = Math.min(kite.vy, 6); kite.y += kite.vy * dt / 16.7; }
+            if (kite.y < 26) { kite.y = 26; kite.vy = Math.max(kite.vy, 0.5); }
+            kite.tilt += ((kite.vy * 0.05) - kite.tilt) * 0.2;
+            var mv = speed * dt / 16.7;
+            clouds.forEach(function (c) { c.x -= mv * 0.25 * c.s; if (c.x < -120) { c.x = W + 60; c.y = 30 + Math.random() * HT * 0.45; } });
+            roofs.forEach(function (r) { r.x -= mv * 0.6; });
+            if (roofs[0].x + roofs[0].w < 0) { var rr = roofs.shift(), lx = roofs[roofs.length - 1]; rr.x = lx.x + lx.w + 4; rr.h = 40 + Math.random() * 70; rr.w = 50 + Math.random() * 70; rr.c = Math.random() < 0.3; roofs.push(rr); }
+            if (Math.random() < 0.012 * dt / 16.7 + t / 4e6) birds.push({ x: W + 30, y: 40 + Math.random() * (HT - 200), f: Math.random() * 6, vy: (Math.random() - 0.5) * 0.6 });
+            if (Math.random() < 0.01 * dt / 16.7) stars.push({ x: W + 20, y: 50 + Math.random() * (HT - 220), r: 0 });
+            birds.forEach(function (b) { b.x -= mv * 1.25; b.y += b.vy; b.f += 0.25; });
+            stars.forEach(function (s) { s.x -= mv; s.r += 0.05; });
+            birds = birds.filter(function (b) { return b.x > -40; });
+            stars = stars.filter(function (s) { return s.x > -30 && !s.got; });
+            var ground = HT - 60;
+            if (kite.y > ground) return over();
+            for (var i = 0; i < birds.length; i++) if (Math.abs(birds[i].x - kite.x) < 26 && Math.abs(birds[i].y - kite.y) < 22) return over();
+            stars.forEach(function (s) { if (Math.abs(s.x - kite.x) < 26 && Math.abs(s.y - kite.y) < 26) { s.got = true; score += 5; tone(880, 0.18, "sine", 0.14, 1320); } });
+            var dist = Math.floor(t / 400);
+            if (dist > (kite.d || 0)) { score += dist - (kite.d || 0); kite.d = dist; }
+            sc.textContent = score;
+          }
+          function draw() {
+            var dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+            var g = cx.createLinearGradient(0, 0, 0, HT);
+            g.addColorStop(0, dark ? "#1b2a4a" : "#8ec5ff"); g.addColorStop(1, dark ? "#3a2e4f" : "#ffe7c2");
+            cx.fillStyle = g; cx.fillRect(0, 0, W, HT);
+            cx.fillStyle = dark ? "#f5f3ce" : "#ffd84d"; cx.beginPath(); cx.arc(W - 90, 70, 34, 0, 7); cx.fill();
+            cx.fillStyle = dark ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.9)";
+            clouds.forEach(function (c) { cx.beginPath(); cx.ellipse(c.x, c.y, 46 * c.s, 16 * c.s, 0, 0, 7); cx.ellipse(c.x + 24 * c.s, c.y - 10 * c.s, 30 * c.s, 14 * c.s, 0, 0, 7); cx.fill(); });
+            var base = HT - 40;
+            roofs.forEach(function (r) {
+              cx.fillStyle = dark ? "#2b2438" : "#e9a66b"; cx.fillRect(r.x, base - r.h, r.w, r.h + 40);
+              cx.fillStyle = dark ? "#3d3350" : "#d9874a"; cx.fillRect(r.x - 3, base - r.h - 6, r.w + 6, 8);
+              cx.fillStyle = dark ? "#ffd56a" : "#fff3d6";
+              for (var wy = base - r.h + 14; wy < base - 10; wy += 22) for (var wx = r.x + 10; wx < r.x + r.w - 12; wx += 18) cx.fillRect(wx, wy, 8, 10);
+              if (r.c) { cx.fillStyle = dark ? "#4a3d60" : "#c46a3b"; cx.fillRect(r.x + r.w * 0.6, base - r.h - 22, 8, 18); }
+            });
+            stars.forEach(function (s) {
+              cx.save(); cx.translate(s.x, s.y); cx.rotate(s.r); cx.fillStyle = "#fbbc05"; cx.beginPath();
+              for (var k = 0; k < 10; k++) { var a = k * Math.PI / 5, rad = k % 2 ? 6 : 14; cx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+              cx.closePath(); cx.fill(); cx.restore();
+            });
+            cx.strokeStyle = dark ? "#e8eaed" : "#202124"; cx.lineWidth = 2.5;
+            birds.forEach(function (b) {
+              var w = Math.sin(b.f) * 7; cx.beginPath(); cx.moveTo(b.x - 14, b.y - w); cx.quadraticCurveTo(b.x - 6, b.y - 8, b.x, b.y); cx.quadraticCurveTo(b.x + 6, b.y - 8, b.x + 14, b.y - w); cx.stroke();
+            });
+            cx.strokeStyle = dark ? "rgba(255,255,255,0.5)" : "rgba(32,33,36,0.45)"; cx.lineWidth = 1.2;
+            cx.beginPath(); cx.moveTo(kite.x, kite.y + 18); cx.quadraticCurveTo(kite.x - 60, kite.y + 120, kite.x - 140, HT); cx.stroke();
+            cx.save(); cx.translate(kite.x, kite.y); cx.rotate(kite.tilt);
+            cx.fillStyle = "#ea4335"; cx.beginPath(); cx.moveTo(0, -22); cx.lineTo(18, 0); cx.lineTo(0, 22); cx.lineTo(-18, 0); cx.closePath(); cx.fill();
+            cx.fillStyle = "#fbbc05"; cx.beginPath(); cx.moveTo(0, -22); cx.lineTo(18, 0); cx.lineTo(0, 0); cx.closePath(); cx.fill();
+            cx.fillStyle = "#4285f4"; cx.beginPath(); cx.moveTo(0, 22); cx.lineTo(-18, 0); cx.lineTo(0, 0); cx.closePath(); cx.fill();
+            cx.strokeStyle = "#202124"; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(0, -22); cx.lineTo(0, 22); cx.moveTo(-18, 0); cx.lineTo(18, 0); cx.stroke();
+            cx.fillStyle = "#34a853"; cx.beginPath(); cx.moveTo(0, 22); cx.lineTo(-6, 32); cx.lineTo(6, 32); cx.closePath(); cx.fill();
+            cx.restore();
+            if (state === "play" && t < 1100) {
+              cx.fillStyle = dark ? "#e8eaed" : "#202124"; cx.font = "700 22px Arial, sans-serif"; cx.textAlign = "center";
+              cx.fillText("Get ready… tap to fly", W / 2, HT * 0.25); cx.textAlign = "left";
+            }
+          }
+          function loop(now) {
+            if (!last) last = now; var dt = Math.min(40, now - last); last = now;
+            if (state === "play") step(dt);
+            draw();
+            if (state === "play") raf = requestAnimationFrame(loop);
+          }
+          function open() {
+            lastFocus = document.activeElement; box.hidden = false; document.body.style.overflow = "hidden";
+            reset(); state = "idle"; H.textContent = "Fly the kite"; P.textContent = "Tap, click or press Space to lift your patang. Dodge the birds, catch the stars." + (best ? " Best: " + best + "." : "");
+            go.textContent = "Start"; card.hidden = false; draw(); go.focus();
+          }
+          function close() {
+            state = "idle"; cancelAnimationFrame(raf); box.hidden = true; document.body.style.overflow = "";
+            if (lastFocus) lastFocus.focus();
+          }
+          btn.addEventListener("click", open);
+          go.addEventListener("click", function (e) { e.stopPropagation(); start(); });
+          document.getElementById("pdClose").addEventListener("click", close);
+          muteBtn.addEventListener("click", function () { muted = !muted; muteBtn.setAttribute("aria-pressed", String(muted)); try { localStorage.setItem("pdMute", muted ? "1" : "0"); } catch (e) {} });
+          cv.addEventListener("pointerdown", function (e) { e.preventDefault(); if (state === "play") lift(); else if (state !== "play" && card.hidden) start(); });
+          box.addEventListener("click", function (e) { if (e.target === box) close(); });
+          document.addEventListener("keydown", function (e) {
+            if (box.hidden) return;
+            if (e.key === "Escape") { close(); return; }
+            if ((e.key === " " || e.key === "ArrowUp") && state === "play") { e.preventDefault(); lift(); }
+          });
+          window.__pd = { state: function () { return state; }, score: function () { return score; } };
         })();
 
         // Doodle: New Year version from 1 to 7 January (or force it with ?doodle=newyear)
