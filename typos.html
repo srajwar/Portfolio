@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typos on purpose: proving you're human in 2026 | Shubham Rajwar</title>
+    <meta name="description" content="A playful page with deliberate typos, on why writers feel pushed to look less polished to pass AI checks, and what actually makes writing read as human." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://shubham-rajwar-portfolio.vercel.app/typos.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23202124'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23ffe45c'%3ESR%3C/text%3E%3C/svg%3E" />
+    <script>
+      try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    </script>
+    <style>
+      :root {
+        --bg: #fff; --soft: #f1f3f4; --ink: #202124; --text: #3c4043; --muted: #5f6368; --rule: #dadce0;
+        --accent: #1a73e8; --red: #d93025; --green: #188038; --mark: #ffe45c;
+        --e1: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+        --e2: 0 1px 2px rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
+        --display: "Google Sans", Arial, sans-serif;
+        --sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] { --bg: #1f1f1f; --soft: #303134; --ink: #e8eaed; --text: #bdc1c6; --muted: #9aa0a6; --rule: #3c4043; --accent: #8ab4f8; --red: #f28b82; --green: #81c995; color-scheme: dark; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) { --bg: #1f1f1f; --soft: #303134; --ink: #e8eaed; --text: #bdc1c6; --muted: #9aa0a6; --rule: #3c4043; --accent: #8ab4f8; --red: #f28b82; --green: #81c995; color-scheme: dark; }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.7 var(--sans); }
+      a { color: var(--accent); }
+      .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem clamp(1rem, 4vw, 2rem); background: color-mix(in srgb, var(--bg) 85%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
+      .top a.home { font: 700 1.125rem/1 var(--display); color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+      .top a.home span { background: linear-gradient(transparent 62%, var(--mark) 62%); }
+      .fix {
+        font: 500 0.875rem/1 var(--display); height: 40px; padding: 0 1.1rem; border-radius: 999px; border: 0; cursor: pointer;
+        background: var(--accent); color: #fff; box-shadow: var(--e1); transition: box-shadow 0.2s ease, scale 0.15s ease;
+      }
+      :root[data-theme="dark"] .fix { color: #202124; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fix { color: #202124; } }
+      .fix:hover { box-shadow: var(--e2); }
+      .fix:active { scale: 0.97; }
+      main { max-width: 680px; margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 1.5rem) 4rem; }
+      .kicker { font: 500 0.8125rem/1.3 var(--display); color: var(--muted); margin: 0 0 0.5rem; }
+      .badge { display: inline-block; padding: 2px 8px; margin-left: 6px; border-radius: 6px; background: color-mix(in srgb, var(--red) 14%, var(--bg)); color: var(--red); font-weight: 500; }
+      h1 { font: 400 clamp(1.75rem, 5vw, 2.5rem)/1.2 var(--display); color: var(--ink); letter-spacing: -0.015em; margin: 0 0 0.75rem; }
+      .dek { font-size: 1.125rem; color: var(--muted); margin: 0 0 1.5rem; }
+      .meter { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; margin: 0 0 2rem; border-radius: 12px; background: var(--soft); font: 400 0.875rem/1.4 var(--display); color: var(--text); }
+      .meter b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+      .bar { flex: 1; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--muted) 25%, transparent); overflow: hidden; }
+      .bar i { display: block; height: 100%; width: var(--w, 100%); background: linear-gradient(90deg, var(--green), var(--accent)); border-radius: inherit; transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+      h2 { font: 500 1.375rem/1.3 var(--display); color: var(--ink); margin: 2.25rem 0 0.5rem; }
+      p { margin: 0 0 1rem; }
+      ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+      li { margin: 0 0 0.4rem; }
+      .ty {
+        text-decoration: underline wavy var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+        background: color-mix(in srgb, var(--red) 9%, transparent); border-radius: 3px; padding: 0 1px; cursor: help;
+        transition: background-color 0.4s ease, text-decoration-color 0.4s ease;
+      }
+      .ty.fixed { text-decoration-color: transparent; background: color-mix(in srgb, var(--green) 14%, transparent); }
+      .note { padding: 1rem 1.1rem; border-radius: 12px; border: 1px solid var(--rule); margin: 1.5rem 0; font-size: 0.9375rem; }
+      .note b { color: var(--ink); }
+      .end { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--muted); }
+      @media (prefers-reduced-motion: reduce) { .bar i, .ty, .fix { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a class="home" href="./">Shubham <span>Rajwar</span></a>
+      <button type="button" class="fix" id="fixAll" aria-pressed="false">Fix all the typos</button>
+    </header>
+    <main>
+      <p class="kicker">Opinion · Dec 2026 <span class="badge">Typos left in on purpose</span></p>
+      <h1>I left <span class="ty" data-fix="these">theese</span> typos in to prove I'm human</h1>
+      <p class="dek">Every red squiggle on this page is deliberate. Tap the button at the top and they all get fixed. Then read on for what actually makes writing sound like a person.</p>
+
+      <div class="meter" role="status" aria-live="polite">
+        <span>Human-looking score</span>
+        <span class="bar" aria-hidden="true"><i id="meterBar"></i></span>
+        <b id="meterText">13 typos</b>
+      </div>
+
+      <p>You finish a draft. It's clean, it answers the question in the first two lines, and the headings match what people <span class="ty" data-fix="actually">acutally</span> search. Then somebody pastes it into an AI detector, and it comes back "likely AI-generated".</p>
+      <p>So you go back in and rough it up. A missing comma <span class="ty" data-fix="here">hear</span>. A sentence that runs a bit long. Maybe a typo or two, just enough to look like a tired human wrote it at <span class="ty" data-fix="midnight">midnite</span>.</p>
+      <p>That's the joke behind this page. It's also a real habit I've <span class="ty" data-fix="seen">seeen</span> writers pick up, and I don't think it works.</p>
+
+      <h2>Why polished writing gets <span class="ty" data-fix="flagged">flaged</span></h2>
+      <p>Most detectors guess. They look for text that's very predictable: even sentence lengths, safe word choices, no surprises. Good SEO writing is <span class="ty" data-fix="often">ofen</span> predictable on purpose, because readers and search engines both reward clear, direct answers.</p>
+      <p>So a careful human can score as "AI", and a lightly edited AI draft can score as "human". A typo changes the guess. It doesn't change who wrote the <span class="ty" data-fix="piece">peice</span>.</p>
+
+      <h2>What a typo tells a reader</h2>
+      <ul>
+        <li>That nobody proofread it.</li>
+        <li>On a university page, that the brand doesn't check its <span class="ty" data-fix="facts">fatcs</span> either.</li>
+        <li>To an editor or a recruiter, that you'll ship mistakes to their client.</li>
+      </ul>
+      <p>None of that helps you rank, and none of it helps the student reading the page at 11 p.m. before an admission <span class="ty" data-fix="deadline">dedline</span>.</p>
+
+      <h2>What actually reads as human</h2>
+      <p>Mistakes don't make writing sound like a person. Specifics do. These are the things I lean on instead:</p>
+      <ul>
+        <li><b>Details only someone close to the topic knows</b>, like which entrance exam a course really accepts, or what the fee covers.</li>
+        <li><b>An opinion with a reason.</b> "Pick B.Sc. if you want research, B.Tech if you want a job in four years" beats a neutral list.</li>
+        <li><b>Rhythm.</b> A short line. Then a longer one that explains it, so the reader <span class="ty" data-fix="doesn't">dosen't</span> drift.</li>
+        <li><b>Sources a reader can check</b>, such as NIRF rankings or the university's own admission page.</li>
+        <li>The reader's own words in the headings, taken from real searches.</li>
+      </ul>
+
+      <div class="note"><b>The short version:</b> write for the person searching, check every fact, and let the specifics do the proving. If a detector still <span class="ty" data-fix="disagrees">disagress</span>, show the editor your research notes and drafts. That's better evidence than a typo.</div>
+
+      <p>And if you're hiring a writer, judge the page by whether it answers the question <span class="ty" data-fix="better">beter</span> than the pages above it. That's the only test that matters to the reader.</p>
+
+      <p class="end">Written by Shubham Rajwar, content strategist and SEO writer. <a href="./#work">See my published work</a> or <a href="mailto:shubhamrajwar05@gmail.com">email me</a>.</p>
+    </main>
+    <script>
+      (function () {
+        var typos = Array.prototype.slice.call(document.querySelectorAll(".ty"));
+        var btn = document.getElementById("fixAll"), bar = document.getElementById("meterBar"), txt = document.getElementById("meterText");
+        var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var total = typos.length;
+        typos.forEach(function (t) { t.dataset.typo = t.textContent; t.title = "Deliberate typo. Should be: " + t.dataset.fix; });
+        function meter() {
+          var left = typos.filter(function (t) { return !t.classList.contains("fixed"); }).length;
+          bar.style.setProperty("--w", (left / total * 100) + "%");
+          txt.textContent = left ? left + " typo" + (left === 1 ? "" : "s") : "0 typos, still human";
+        }
+        function set(t, fixed) { t.textContent = fixed ? t.dataset.fix : t.dataset.typo; t.classList.toggle("fixed", fixed); }
+        typos.forEach(function (t) { t.addEventListener("click", function () { set(t, !t.classList.contains("fixed")); meter(); }); });
+        btn.addEventListener("click", function () {
+          var fixing = btn.getAttribute("aria-pressed") !== "true";
+          btn.setAttribute("aria-pressed", String(fixing));
+          btn.textContent = fixing ? "Put the typos back" : "Fix all the typos";
+          typos.forEach(function (t, i) {
+            if (still) set(t, fixing);
+            else setTimeout(function () { set(t, fixing); meter(); }, i * 70);
+          });
+          meter();
+        });
+        meter();
+      })();
+    </script>
+  </body>
+</html>
