@@ -500,6 +500,10 @@
       .js .tabs {
         opacity: clamp(0, calc((var(--p) - 0.55) * 3), 1);
       }
+      .tabs.more-right {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+      }
       .tabs a {
         position: relative;
         padding: 0.55rem 0.9rem 0.7rem;
@@ -709,6 +713,9 @@
       .hs-opt[aria-selected="true"],
       .hs-opt:hover {
         background: var(--soft);
+      }
+      .hs-opt[hidden] {
+        display: none;
       }
       .hs-ic {
         color: var(--muted);
@@ -2412,6 +2419,30 @@
         .home .search-box {
           padding: 0.85rem 1.1rem;
         }
+        /* Tapping the home search moves it to the top, clear of the keyboard */
+        .hs-active .home {
+          min-height: 0;
+          place-items: start center;
+          padding-top: 0.75rem;
+        }
+        .hs-active .home .wordmark,
+        .hs-active .home-tag,
+        .hs-active .home .home-actions,
+        .hs-active .scroll-cue {
+          display: none;
+        }
+        /* Bigger tap targets: page numbers and footer links */
+        .pw-page {
+          min-width: 30px;
+        }
+        .pw-page .pw-n {
+          font-size: 0.95rem;
+          padding: 0.35rem 0.4rem 0.6rem;
+        }
+        .site-footer a {
+          display: inline-block;
+          padding-block: 0.6rem;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -3687,6 +3718,13 @@
 
         // Scene 3: each tab is its own page, and the query retypes for it
         var tabs = document.querySelectorAll(".tabs a");
+        (function () {
+          var nav = document.querySelector(".tabs");
+          function edge() { nav.classList.toggle("more-right", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4); }
+          nav.addEventListener("scroll", edge, { passive: true });
+          addEventListener("resize", edge);
+          edge();
+        })();
         var views = document.querySelectorAll(".serp .block[data-view]");
         var VIEWS = ["work", "questions", "experience", "skills", "tools"];
         var activeId = null;
@@ -4080,13 +4118,16 @@
             if (i >= 0 && v[i]) { v[i].setAttribute("aria-selected", "true"); input.setAttribute("aria-activedescendant", v[i].id); }
             else input.removeAttribute("aria-activedescendant");
           }
+          var narrow = matchMedia("(max-width: 640px)");
           function open() {
             stopGhost();
+            if (narrow.matches) document.documentElement.classList.add("hs-active");
             if (hs.classList.contains("open")) return;
             hs.classList.add("open");
             input.setAttribute("aria-expanded", "true");
           }
           function close() {
+            document.documentElement.classList.remove("hs-active");
             hs.classList.remove("open");
             input.setAttribute("aria-expanded", "false");
             setActive(-1);
@@ -4108,16 +4149,19 @@
               var i = q ? text.toLowerCase().indexOf(q) : -1;
               label.innerHTML = i >= 0 ? esc(text.slice(0, i)) + "<b>" + esc(text.slice(i, i + q.length)) + "</b>" + esc(text.slice(i + q.length)) : esc(text);
             });
-            dym.hidden = true;
+            document.getElementById("hsDymQ").textContent = input.value.trim();
+            dym.hidden = !(q && !shown);
             setActive(q && shown ? 0 : -1);
             return shown;
           }
           function go(id) {
+            var typed = input.value.trim();
             close();
             input.blur();
             if (id === "contact") { document.getElementById("contact").scrollIntoView({ behavior: still ? "auto" : "smooth" }); return; }
             if (location.hash !== "#" + id) history.pushState({ serp: 1 }, "", "#" + id);
             route(id, true);
+            if (typed) typeInto(barQuery, typed, 28);
           }
           function submit() {
             var v = visible();
@@ -4175,7 +4219,10 @@
           hs.addEventListener("focusout", function (e) {
             if (!hs.contains(e.relatedTarget) && !hs.matches(":hover")) close();
           });
-          addEventListener("scroll", function () { if (scrollY > home.offsetHeight * 0.25) { close(); input.blur(); } }, { passive: true });
+          addEventListener("scroll", function () {
+            if (document.documentElement.classList.contains("hs-active")) return;
+            if (scrollY > home.offsetHeight * 0.25) { close(); input.blur(); }
+          }, { passive: true });
         })();
 
         // Shortcuts: the 9-dot menu
