@@ -4282,9 +4282,17 @@
           introGone = false;
           home.hidden = false;
           root.classList.remove("intro-gone");
-          window.scrollTo(0, 0);
+          window.scrollTo({ top: 0, behavior: "instant" });
           root.style.setProperty("--p", "0");
         }
+        // The name in the top bar goes back to the home screen, like a search engine's logo
+        document.querySelector(".bar .wordmark").addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          history.pushState(null, "", location.pathname + location.search);
+          if (introGone) restoreIntro();
+          else { window.scrollTo({ top: 0, behavior: "instant" }); root.style.setProperty("--p", "0"); }
+        });
         var idle = null;
         function checkIntro() {
           if (introGone || home.hidden) return;
