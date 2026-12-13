@@ -4802,6 +4802,8 @@
         if (key === "technical") document.documentElement.classList.add("role-tech");
         document.title = R.title;
         var tag = document.querySelector(".home-tag"); if (tag) tag.textContent = R.tag;
+        var SUBS = { seo: "SEO content writer", aeo: "AEO and AI search writer", content: "Content strategist", technical: "Technical content writer" };
+        var sub = document.querySelector(".ent-sub"); if (sub) sub.textContent = SUBS[key];
         var about = document.querySelector(".about-text"); if (about) about.firstChild.textContent = R.about;
         var cp = document.querySelector(".contact-card h2 + p"); if (cp) cp.textContent = R.contact;
         document.querySelectorAll('a[href="' + R.resume + '"]').forEach(function (a) {
@@ -6074,8 +6076,11 @@
           var input = document.getElementById("briefInput"), out = document.getElementById("briefOut"), go = document.getElementById("briefGo");
           var API = /\.vercel\.app$/.test(location.hostname) ? "/api/brief" : "https://shubham-rajwar-portfolio.vercel.app/api/brief";
           function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-          function template(kw) {
-            var K = kw.charAt(0).toUpperCase() + kw.slice(1);
+          function template(raw) {
+            var ACR = /^(mba|pgdm|bba|bca|mca|bsc|msc|btech|mtech|be|me|llb|llm|mbbs|bds|bcom|mcom|ba|ma|phd|ai|ml|it|cse|ece|seo|aeo|ui|ux|hr|ca|cs|upsc|neet|jee|cat|gate|nirf|iit|nit|iim|ugc|net|ssc|bpharm|dpharm)$/i;
+            var SMALL = /^(a|an|and|as|at|by|for|in|of|on|or|the|to|vs|with|after|from)$/i;
+            var kw = raw.split(/\s+/).map(function (w) { return ACR.test(w) ? w.toUpperCase() : w; }).join(" ");
+            var K = kw.split(" ").map(function (w, i) { return (i && SMALL.test(w)) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
             return {
               intent: "Most likely informational: the reader wants a clear explanation of " + kw + " before making a decision. Check the live results page to confirm.",
               audience: "Students and parents researching options, often on a phone.",
@@ -6090,7 +6095,7 @@
                 { h2: "What are the pros and cons?", note: "An honest comparison so the reader can decide.", format: "comparison" }
               ],
               faqs: ["Is " + kw + " worth it?", "How long does it take?", "What does it cost?", "What are the alternatives?"],
-              secondary: [kw + " eligibility", kw + " fees", kw + " scope", kw + " salary", kw + " vs alternatives"],
+              secondary: [raw + " eligibility", raw + " fees", raw + " scope", raw + " salary", raw + " vs alternatives"],
               rules: ["Answer first, then depth.", "Write every H2 as the question people search.", "Never guess a number: link the official source."]
             };
           }
