@@ -10,7 +10,7 @@ button[disabled]{opacity:.5;cursor:default}.row{border:1px solid #dadce0;border-
 <h1>Narration for the four portfolio videos</h1>
 <p class="st">Temporary page. It makes the new voiceover with Gemini, lets you listen, and packs all four into one file.</p>
 <p>Voice: <select id="voice"><option>Charon</option><option>Orus</option><option>Iapetus</option><option>Puck</option><option>Fenrir</option><option>Algieba</option></select>
-<button id="go">Make the narration</button></p>
+<button id="go">Make the narration, line by line</button></p>
 <div id="list"></div>
 <p><a class="btn" id="dl" style="display:none" download="portfolio-narration.zip">Download all four (zip)</a></p>
 <script>
@@ -26,11 +26,13 @@ cd.push(new Uint8Array(g.buffer),name);off+=30+name.length+data.length;});var si
 var end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);end.setUint32(12,size,true);end.setUint32(16,off,true);
 return new Blob(parts.concat(cd,[new Uint8Array(end.buffer)]),{type:"application/zip"});}
 document.getElementById("go").onclick=async function(){var btn=this;btn.disabled=true;var voice=document.getElementById("voice").value;document.getElementById("dl").style.display="none";
-for(var i=0;i<IDS.length;i++){var id=IDS[i],row=document.getElementById("r-"+id),st=row.querySelector(".st");if(files[id+voice]){continue;}st.textContent="Making it, about 20 seconds...";
-try{var r=await fetch("/api/tts?v="+id+"&voice="+voice);if(!r.ok){var j=await r.json().catch(function(){return{}});st.textContent="Failed: "+(j.error||r.status);continue;}
-var buf=new Uint8Array(await r.arrayBuffer());files[id+voice]=buf;var secs=(buf.length-44)/48000;st.textContent="Ready, "+secs.toFixed(1)+" seconds ("+(r.headers.get("X-Model")||"")+")";
-var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));row.appendChild(a);}catch(e){st.textContent="Failed: "+e.message;}}
-var entries=IDS.filter(function(id){return files[id+voice]}).map(function(id){return{name:id+".wav",data:files[id+voice]}});
+var counts=await (await fetch("/api/tts?v=counts")).json();
+for(var i=0;i<IDS.length;i++){var id=IDS[i],row=document.getElementById("r-"+id),st=row.querySelector(".st"),done=0,fail="";
+for(var L=0;L<counts[id];L++){var key=id+"-"+String(L+1).padStart(2,"0")+voice;if(files[key]){done++;continue;}st.textContent="Making line "+(L+1)+" of "+counts[id]+"...";
+try{var r=await fetch("/api/tts?v="+id+"&line="+L+"&voice="+voice);if(!r.ok){var j=await r.json().catch(function(){return{}});fail="line "+(L+1)+": "+(j.error||r.status);continue;}
+var buf=new Uint8Array(await r.arrayBuffer());files[key]=buf;done++;var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));row.appendChild(a);}catch(e){fail="line "+(L+1)+": "+e.message;}}
+st.textContent=done+" of "+counts[id]+" lines ready"+(fail?". Failed "+fail:"");}
+var entries=Object.keys(files).filter(function(k){return k.endsWith(voice)}).sort().map(function(k){return{name:k.slice(0,-voice.length)+".wav",data:files[k]}});
 if(entries.length){var dl=document.getElementById("dl");dl.href=URL.createObjectURL(zip(entries));dl.download="portfolio-narration-"+voice+".zip";dl.style.display="inline-block";}
 btn.disabled=false;};
 </script></body></html>

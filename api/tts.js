@@ -46,17 +46,21 @@ function wav(pcm, rate) {
   h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write("data", 36); h.writeUInt32LE(pcm.length, 40);
   return Buffer.concat([h, pcm]);
 }
+const COUNTS = Object.fromEntries(Object.entries(SCRIPTS).map(([k, v]) => [k, v.length]));
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Robots-Tag", "noindex");
   const id = String((req.query && req.query.v) || "");
   const voice = VOICES.includes(req.query && req.query.voice) ? req.query.voice : "Charon";
+  if (id === "counts") { res.status(200).json(COUNTS); return; }
   if (!SCRIPTS[id]) { res.status(404).json({ error: "unknown video" }); return; }
   if (Date.now() - windowStart > 3600e3) { windowStart = Date.now(); calls = 0; }
-  if (++calls > 30) { res.status(429).json({ error: "too many requests, try in an hour" }); return; }
+  if (++calls > 60) { res.status(429).json({ error: "too many requests, try in an hour" }); return; }
   const key = process.env.GEMINI_API_KEY;
   if (!key) { res.status(503).json({ error: "speech is not set up" }); return; }
-  const text = STYLE + "\n\n" + SCRIPTS[id].join("\n\n");
+  const ln = req.query && req.query.line !== undefined ? parseInt(req.query.line, 10) : -1;
+  if (ln >= SCRIPTS[id].length) { res.status(404).json({ error: "unknown line" }); return; }
+  const text = ln >= 0 ? "Say in a warm, confident Indian English male voice, at a natural pace: " + SCRIPTS[id][ln] : STYLE + "\n\n" + SCRIPTS[id].join("\n\n");
   let lastErr = "";
   for (const model of MODELS) {
     try {
