@@ -4285,13 +4285,12 @@
           window.scrollTo({ top: 0, behavior: "instant" });
           root.style.setProperty("--p", "0");
         }
-        // The name in the top bar goes back to the home screen, like a search engine's logo
+        // The name in the top bar goes to the top of the results. The intro is one-way, so it never comes back here
         document.querySelector(".bar .wordmark").addEventListener("click", function (e) {
           if (e.metaKey || e.ctrlKey || e.shiftKey) return;
           e.preventDefault();
-          history.pushState(null, "", location.pathname + location.search);
-          if (introGone) restoreIntro();
-          else { window.scrollTo({ top: 0, behavior: "instant" }); root.style.setProperty("--p", "0"); }
+          if (!introGone) hideIntro();
+          window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
         });
         var idle = null;
         function checkIntro() {
