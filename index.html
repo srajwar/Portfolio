@@ -3466,6 +3466,15 @@
         .gsc-table td { width: auto; }
         .gsc-bar { display: none; }
       }
+
+      /* AI Overview proof */
+      .aio-grid { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 1rem; }
+      .aio-card { border: 1px solid var(--rule); border-radius: 16px; background: var(--surface); padding: 0.85rem; box-shadow: var(--shadow); }
+      .aio-q { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0 0 0.6rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--soft); color: var(--ink); font-size: 0.875rem; }
+      .aio-q svg { width: 15px; height: 15px; flex: none; color: var(--muted); }
+      .aio-shot { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); background: #fff; }
+      .aio-shot img { display: block; width: 100%; height: auto; }
+      .aio-cap { margin: 0.55rem 0.1rem 0; font-size: 0.875rem; color: var(--text); }
 </style>
   </head>
   <body>
@@ -4648,6 +4657,12 @@
           </section>
 
           <!-- RELATED SEARCHES -->
+          <section class="block" id="aioProof" data-view="work" aria-labelledby="aio-proof-title">
+            <h2 class="block-title" id="aio-proof-title"><span class="ai-spark" aria-hidden="true">✦</span> Cited in Google's AI Overviews</h2>
+            <p class="stats-line">Real searches, checked on 14 December 2026 from India. AI Overviews change from search to search, so these are snapshots.</p>
+            <ul class="aio-grid"><li class="aio-card"><p class="aio-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>best engineering courses for future</p><a class="aio-shot" href="images/aio/engineering-courses.webp" target="_blank" rel="noopener"><img src="images/aio/engineering-courses.webp" alt="Google AI Overview for best engineering courses for future, citing my guide" loading="lazy" width="1413" height="544"></a><p class="aio-cap">My Shiv Nadar University guide is the first source Google lists.</p></li><li class="aio-card"><p class="aio-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>computer courses after 12th for high paying career</p><a class="aio-shot" href="images/aio/computer-courses.webp" target="_blank" rel="noopener"><img src="images/aio/computer-courses.webp" alt="Google AI Overview for computer courses after 12th for high paying career, citing my guide" loading="lazy" width="1413" height="531"></a><p class="aio-cap">My Shiv Nadar University guide is the first source, and the answer links to it by name.</p></li><li class="aio-card"><p class="aio-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>entrance exams after 12th science</p><a class="aio-shot" href="images/aio/entrance-exams.webp" target="_blank" rel="noopener"><img src="images/aio/entrance-exams.webp" alt="Google AI Overview for entrance exams after 12th science, citing my guide" loading="lazy" width="1413" height="544"></a><p class="aio-cap">My Apollo University guide backs the answer's opening line.</p></li></ul>
+          </section>
+
           <section class="block" id="related" data-view="work" aria-labelledby="related-title">
             <h2 class="block-title" id="related-title">People also search for</h2>
             <div class="related">
