@@ -50,33 +50,147 @@
     </script>
 
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "url": "https://srajwar.github.io/Portfolio/",
-        "mainEntity": {
-          "@type": "Person",
-          "name": "Shubham Rajwar",
-          "image": "https://srajwar.github.io/Portfolio/images/shubham-rajwar.jpg",
-          "jobTitle": "Content Strategist and SEO Writer",
-          "email": "mailto:shubhamrajwar05@gmail.com",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Noida",
-            "addressCountry": "IN"
-          },
-          "worksFor": { "@type": "Organization", "name": "Growthtrack Info Tech" },
-          "sameAs": ["https://www.linkedin.com/in/shubham-rajwar-bb8621215/"],
-          "knowsAbout": [
-            "Search engine optimisation",
-            "Answer engine optimisation",
-            "Content strategy",
-            "Content audits",
-            "Technical writing",
-            "Higher education marketing"
-          ]
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://srajwar.github.io/Portfolio/#website",
+      "url": "https://srajwar.github.io/Portfolio/",
+      "name": "Shubham Rajwar",
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://srajwar.github.io/Portfolio/#page",
+      "url": "https://srajwar.github.io/Portfolio/",
+      "name": "Shubham Rajwar | Content Strategist and SEO Writer",
+      "isPartOf": {
+        "@id": "https://srajwar.github.io/Portfolio/#website"
+      },
+      "dateModified": "2026-12-13",
+      "mainEntity": {
+        "@id": "https://srajwar.github.io/Portfolio/#person"
       }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://srajwar.github.io/Portfolio/#person",
+      "name": "Shubham Rajwar",
+      "url": "https://srajwar.github.io/Portfolio/",
+      "image": "https://srajwar.github.io/Portfolio/images/shubham-rajwar.jpg",
+      "jobTitle": "Content Strategist and SEO Writer",
+      "email": "mailto:shubhamrajwar05@gmail.com",
+      "description": "Content strategist and SEO writer from Noida with 4+ years in SEO, AEO and technical writing, writing for Indian university clients.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Noida",
+        "addressRegion": "Uttar Pradesh",
+        "addressCountry": "IN"
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Growthtrack Info Tech",
+        "url": "https://thegrowthtrack.com/"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "G.L. Bajaj Institute of Management and Research"
+      },
+      "hasOccupation": [
+        {
+          "@type": "Occupation",
+          "name": "Content Writer and SEO Strategist",
+          "occupationLocation": {
+            "@type": "City",
+            "name": "Noida"
+          }
+        },
+        {
+          "@type": "Occupation",
+          "name": "Technical Writer"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/shubham-rajwar-bb8621215/",
+        "https://github.com/srajwar"
+      ],
+      "knowsAbout": [
+        "Search engine optimisation",
+        "Answer engine optimisation",
+        "Content strategy",
+        "Content audits",
+        "Technical writing",
+        "B2B SaaS content",
+        "Higher education marketing"
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "10 Best Engineering Courses for Future with Salary Insights",
+      "url": "https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/",
+      "author": {
+        "@id": "https://srajwar.github.io/Portfolio/#person"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Shiv Nadar University"
+      },
+      "datePublished": "2026-01-14"
+    },
+    {
+      "@type": "Article",
+      "headline": "Best Computer Courses After 12th for High-Paying Careers",
+      "url": "https://snu.edu.in/blogs/top-10-computer-courses-after-12th-for-a-high-paying-career/",
+      "author": {
+        "@id": "https://srajwar.github.io/Portfolio/#person"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Shiv Nadar University"
+      },
+      "datePublished": "2026-01-14"
+    },
+    {
+      "@type": "Article",
+      "headline": "Top Entrance Exams After 12th Science in India (PCM & PCB)",
+      "url": "https://apollouniversity.edu.in/blog/top-entrance-exams-after-12th-science-in-india-2026-pcm-pcb/",
+      "author": {
+        "@id": "https://srajwar.github.io/Portfolio/#person"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "The Apollo University"
+      }
+    },
+    {
+      "@type": "Article",
+      "headline": "B.Sc. Nursing Course Details: Eligibility, Fees & Entrance Exams",
+      "url": "https://www.msruas.ac.in/blog/bsc-nursing-course-details-duration-fees-entrance-exams",
+      "author": {
+        "@id": "https://srajwar.github.io/Portfolio/#person"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ramaiah University of Applied Sciences"
+      },
+      "datePublished": "2026-02-09"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to Become a Product Manager: A Complete Roadmap",
+      "url": "https://www.bmu.edu.in/social/how-to-become-a-product-manager/",
+      "author": {
+        "@id": "https://srajwar.github.io/Portfolio/#person"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BML Munjal University"
+      },
+      "datePublished": "2026-11-19"
+    }
+  ]
+}
     </script>
 
     <style>
@@ -959,6 +1073,66 @@
         .pd-box { border-radius: 0; }
         #pdCanvas { aspect-ratio: 760 / 520; }
       }
+      /* AI Mode */
+      .ai-head { display: flex; align-items: center; gap: 0.5rem; }
+      .ai-spark { color: #1a73e8; }
+      .tab-ai::before { content: "✦ "; color: #1a73e8; }
+      .ai-form { display: flex; gap: 0.5rem; align-items: center; border: 1px solid var(--rule); border-radius: 999px; padding: 0.35rem 0.35rem 0.35rem 1.1rem; box-shadow: var(--shadow); background: var(--surface); margin: 0.6rem 0 0.9rem; }
+      .ai-input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; min-width: 0; padding: 0.5rem 0; }
+      .ai-send { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #1a73e8; color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; }
+      .ai-send svg { width: 20px; height: 20px; }
+      .ai-sugg { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.2rem; }
+      .ai-sugg button { border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 0.45rem 0.9rem; font: inherit; font-size: 0.88rem; cursor: pointer; }
+      .ai-sugg button:hover { background: var(--soft); }
+      .ai-log { display: grid; gap: 0.9rem; }
+      .ai-q { justify-self: end; max-width: 85%; background: #1a73e8; color: #fff; padding: 0.6rem 1rem; border-radius: 18px 18px 4px 18px; }
+      .ai-a { border: 1px solid var(--rule); border-radius: 16px; padding: 0.9rem 1rem; color: var(--text); line-height: 1.6; }
+      .ai-a .k { font-size: 0.78rem; color: #1a73e8; font-weight: 700; margin: 0 0 0.3rem; }
+      .ai-a .k.local { color: var(--muted); }
+      .ai-a a { color: var(--link); word-break: break-word; }
+      .ai-a.wait .dots::after { content: "…"; animation: ai-dots 1s steps(3) infinite; }
+      @keyframes ai-dots { 0% { content: "."; } 33% { content: ".."; } 66% { content: "..."; } }
+      .ai-note { font-size: 0.78rem; color: var(--muted); margin-top: 1rem; }
+      .ai-note a { color: var(--link); }
+      .role-bar { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.5rem; }
+      .role-bar b { color: var(--ink); font-weight: 600; }
+      .role-bar a { color: var(--link); }
+      .role-tech .role-primary { border-color: #1a73e8; color: #1a5fd6; font-weight: 700; }
+      /* Before / after slider */
+      .ba { margin-top: 2rem; }
+      .ba h3 { font-size: 1.15rem; font-weight: 400; color: var(--ink); margin: 0.2rem 0 0.3rem; }
+      .ba-help { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.8rem; }
+      .ba-stage { position: relative; display: grid; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; touch-action: pan-y; user-select: none; cursor: ew-resize; }
+      .ba-pane { grid-area: 1 / 1; padding: 2.6rem 1.2rem 1.2rem; }
+      .ba-before { background: var(--chip); }
+      .ba-after { background: var(--surface); clip-path: inset(0 0 0 var(--x)); }
+      .ba-tag { position: absolute; top: 0.8rem; z-index: 2; pointer-events: none; display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 999px; margin: 0 0 0.6rem; }
+      .ba-tag-l { left: 0.9rem; background: #fce8e6; color: #c5221f; }
+      .ba-tag-r { right: 0.9rem; background: #e6f4ea; color: #137333; }
+      .ba-after { text-align: left; }
+      .ba-text { color: var(--ink); line-height: 1.65; margin: 0 0 0.7rem; }
+      .ba-text mark { background: var(--hl-soft); color: inherit; padding: 0 2px; border-radius: 3px; }
+      .ba-notes { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+      .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; background: #1a73e8; transform: translateX(-1px); pointer-events: none; }
+      .ba-handle span { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #1a73e8; box-shadow: var(--shadow); }
+      .ba-handle span::before, .ba-handle span::after { content: ""; position: absolute; top: 11px; border: 6px solid transparent; }
+      .ba-handle span::before { left: 3px; border-right-color: #fff; }
+      .ba-handle span::after { right: 3px; border-left-color: #fff; }
+      .ba-range { width: 100%; margin-top: 0.7rem; accent-color: #1a73e8; }
+      .doodle-confetti.round { border-radius: 50%; width: 12px; height: 12px; }
+      .doodle-republic span, .doodle-independence span { background: linear-gradient(90deg, #ff9933 0 33%, #e3e3e3 33% 66%, #138808 66%) no-repeat 0 88% / 100% 0.3em; }
+      .doodle-holi i:nth-child(7n + 1) { color: #ff4fa3; } .doodle-holi i:nth-child(7n + 2) { color: #ff9f1c; } .doodle-holi i:nth-child(7n + 3) { color: #2ec4b6; }
+      .doodle-holi i:nth-child(7n + 4) { color: #7b5cff; } .doodle-holi i:nth-child(7n + 5) { color: #e71d36; } .doodle-holi i:nth-child(7n + 6) { color: #3bceac; } .doodle-holi i:nth-child(7n) { color: #4285f4; }
+      .doodle-holi span { background: linear-gradient(90deg, #ff4fa3, #ffd23f, #3bceac, #7b5cff) no-repeat 0 88% / 100% 0.3em; }
+      .doodle-kite { position: absolute; top: -0.55em; right: -0.7em; width: 0.6em; height: 0.9em; padding: 0; border: 0; background: none; cursor: pointer; animation: doodle-float 3s ease-in-out infinite; }
+      .doodle-kite svg { width: 100%; height: 100%; display: block; }
+      @keyframes doodle-float { 0%, 100% { transform: translate(0, 0) rotate(-8deg); } 50% { transform: translate(0.06em, -0.12em) rotate(8deg); } }
+      .doodle .doodle-diyas { background: none; }
+      .doodle-diyas { position: absolute; left: 50%; top: -0.12em; transform: translateX(-50%); display: flex; gap: 0.35em; }
+      .doodle-diyas i { width: 0.16em; height: 0.08em; border-radius: 0 0 0.1em 0.1em; background: #c46a3b; position: relative; }
+      .doodle-diyas i::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 0.06em; height: 0.1em; margin-left: -0.03em; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #ffb000; box-shadow: 0 0 0.12em #ffd23f; animation: diya 1.4s ease-in-out infinite alternate; }
+      @keyframes diya { from { transform: scaleY(0.85); opacity: 0.85; } to { transform: scaleY(1.1); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .doodle-kite, .doodle-diyas i::before { animation: none; } }
       .home-tag {
         color: var(--muted);
         margin-bottom: 2rem;
@@ -2942,6 +3116,7 @@
       </div>
       <nav class="tabs" aria-label="Sections">
         <a href="#work" data-section="work">Work</a>
+        <a href="#ai" data-section="ai" class="tab-ai">AI Mode</a>
         <a href="#images" data-section="images">Images</a>
         <a href="#questions" data-section="questions">Questions</a>
         <a href="#experience" data-section="experience">Experience</a>
@@ -3053,6 +3228,7 @@
           <!-- WORK -->
           <section class="block" id="work" data-view="work" aria-labelledby="work-title" data-query="shubham rajwar published work">
             <h2 class="sr-only" id="work-title">Published work</h2>
+            <p class="role-bar" id="roleBar" hidden>Viewing: <b id="roleName">Technical writing profile</b> · <a id="roleSwitch" href="?">Switch to Content &amp; SEO</a></p>
             <p class="stats-line" id="resultCount">About 42 results, all written by Shubham</p>
             <p class="filter-note" id="filterNote" hidden></p>
 
@@ -3798,6 +3974,24 @@
           </section>
 
           <!-- PEOPLE ALSO ASK -->
+          <section class="block" id="ai" data-view="ai" aria-labelledby="ai-title" data-query="ask about shubham rajwar">
+            <h2 class="block-title ai-head" id="ai-title"><span class="ai-spark" aria-hidden="true">✦</span>AI Mode</h2>
+            <p class="stats-line">Ask anything about my work. Answers come only from what's on this portfolio.</p>
+            <form class="ai-form" id="aiForm" autocomplete="off">
+              <input class="ai-input" id="aiInput" type="text" maxlength="300" placeholder="Ask about Shubham's experience, skills or samples" aria-label="Ask a question about Shubham" />
+              <button type="submit" class="ai-send" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </form>
+            <div class="ai-sugg" id="aiSugg">
+              <button type="button">Has he written technical content?</button>
+              <button type="button">What results has his work driven?</button>
+              <button type="button">Which tools does he use?</button>
+              <button type="button">Is he open to remote roles?</button>
+              <button type="button">What is AEO and does he do it?</button>
+            </div>
+            <div class="ai-log" id="aiLog" aria-live="polite"></div>
+            <p class="ai-note">AI answers can make mistakes. For anything important, <a href="mailto:shubhamrajwar05@gmail.com">email Shubham</a>.</p>
+          </section>
+
           <section class="block" id="images" data-view="images" aria-labelledby="images-title" data-query="shubham rajwar work images">
             <h2 class="block-title" id="images-title">Images</h2>
             <p class="stats-line">Screenshots of 12 live pages I wrote. Each one opens the published article.</p>
@@ -3929,6 +4123,25 @@
                 <li><span><b>Iterate</b> by reviewing performance and refreshing what slips.</span></li>
               </ol>
             </div>
+            <div class="ba" aria-labelledby="ba-title">
+              <p class="featured-label">Before and after · Example rewrite</p>
+              <h3 id="ba-title">The same intro, before and after an AEO rewrite</h3>
+              <p class="ba-help">Drag the handle, or use the slider below, to compare.</p>
+              <div class="ba-stage" id="baStage" style="--x:12%">
+                <div class="ba-pane ba-before">
+                  <p class="ba-text">Engineering has always been one of the most popular career choices in India. With technology changing so fast, many students wonder which branch to pick. In this blog, we will explore various engineering courses and discuss their future scope in detail.</p>
+                  <ul class="ba-notes"><li>Two sentences of warm-up, no answer</li><li>"In this blog, we will…" filler</li><li>Nothing an AI answer can quote</li></ul>
+                </div>
+                <div class="ba-pane ba-after" aria-hidden="false">
+                  <p class="ba-text"><mark>The best engineering courses for the future are AI and machine learning, data science, robotics and renewable energy, because demand for these skills keeps growing.</mark> Below, each one is compared on salary, skills and the jobs it leads to, so you can choose in five minutes.</p>
+                  <ul class="ba-notes"><li>The answer sits in line one</li><li>Keyword early, said naturally</li><li>Tells the reader what comes next</li></ul>
+                </div>
+                <div class="ba-handle" aria-hidden="true"><span></span></div>
+                <p class="ba-tag ba-tag-l" aria-hidden="true">Before</p>
+                <p class="ba-tag ba-tag-r" aria-hidden="true">After</p>
+              </div>
+              <input class="ba-range" id="baRange" type="range" min="0" max="100" value="12" aria-label="Compare before and after: slide right to show more of the before version" />
+            </div>
           </section>
 
           <!-- TOOLS -->
@@ -4056,6 +4269,35 @@
       </div>
     </footer>
 
+    <script>
+      // Role-specific version: ?role=tech leads with technical writing (wording, résumé, results order)
+      (function () {
+        var m = location.search.match(/[?&]role=(tech|technical)\b/i);
+        if (!m) return;
+        document.documentElement.classList.add("role-tech");
+        document.title = "Shubham Rajwar | Technical Content Writer";
+        var tag = document.querySelector(".home-tag");
+        if (tag) tag.textContent = "The search ends here. Technical content writer for SaaS, software and developer audiences, Noida.";
+        var about = document.querySelector(".about-text");
+        if (about) about.firstChild.textContent = "Shubham Rajwar is a technical content writer from Noida with 4+ years across technical writing, SEO and AEO. He wrote 100+ programming tutorials at JavaTpoint and now writes B2B SaaS and long-form guides at Growthtrack Info Tech. ";
+        var cp = document.querySelector(".contact-card h2 + p");
+        if (cp) cp.textContent = "I'm open to full-time technical content writing roles for SaaS, software and developer brands in Delhi NCR, remote or hybrid. Download my technical writing résumé below, or email me and I'll send more samples, usually within 24 hours.";
+        // résumé buttons: technical first and highlighted
+        document.querySelectorAll('a[href="Shubham_Rajwar_Technical_Writer_Resume.pdf"]').forEach(function (a) {
+          var p = a.parentNode, first = p.querySelector('a[href="Shubham_Rajwar_Resume.pdf"]');
+          if (first) p.insertBefore(a, first);
+          a.classList.add("role-primary");
+        });
+        // results: SaaS and tech-related pieces first, then the rest; pages renumbered
+        var list = Array.prototype.slice.call(document.querySelectorAll("#work .result"));
+        var score = function (r) { var t = " " + r.dataset.tags + " "; return t.indexOf(" b2b ") > -1 ? 0 : t.indexOf(" engg ") > -1 ? 1 : 2; };
+        var sorted = list.slice().sort(function (a, b) { return score(a) - score(b); });
+        var parent = list[0].parentNode, after = list[list.length - 1].nextSibling;
+        sorted.forEach(function (r, i) { r.dataset.page = String(Math.floor(i / 10) + 1); parent.insertBefore(r, after); });
+        var bar = document.getElementById("roleBar"); bar.hidden = false;
+        document.getElementById("roleSwitch").href = location.pathname;
+      })();
+    </script>
     <script>
       (function () {
         var root = document.documentElement;
@@ -4249,7 +4491,7 @@
           edge();
         })();
         var views = document.querySelectorAll(".serp .block[data-view]");
-        var VIEWS = ["work", "images", "questions", "experience", "skills", "tools"];
+        var VIEWS = ["work", "ai", "images", "questions", "experience", "skills", "tools"];
         var activeId = null;
         var defaultQuery = barQuery.textContent;
         function route(id, scroll) {
@@ -4282,8 +4524,12 @@
           bar.classList.remove("go"); void bar.offsetWidth; bar.classList.add("go");
         }
         function seconds() { return "(" + (0.21 + Math.random() * 0.3).toFixed(2) + " seconds)"; }
+        function markTab(id) {
+          tabs.forEach(function (t) { t.setAttribute("aria-current", t.dataset.section === id ? "page" : "false"); });
+        }
         function jumpTo(id) {
           loading();
+          if (document.querySelector('.tabs a[data-section="' + id + '"]')) markTab(id);
           if (!introGone) hideIntro(true);
           if (location.hash !== "#" + id) history.pushState({ serp: 1 }, "", "#" + id);
           document.getElementById(id).scrollIntoView({ behavior: still ? "auto" : "smooth" });
@@ -5010,28 +5256,132 @@
           window.__pd = { state: function () { return state; }, score: function () { return score; } };
         })();
 
-        // Doodle: New Year version from 1 to 7 January (or force it with ?doodle=newyear)
+        // AI Mode: asks the Vercel function; falls back to quick answers from this page
         (function () {
-          var d = new Date(), el = document.getElementById("doodle");
-          var force = /[?&]doodle=newyear/.test(location.search);
-          if (!el || !(force || (d.getMonth() === 0 && d.getDate() <= 7))) return;
-          var year = d.getMonth() === 0 ? d.getFullYear() : d.getFullYear() + 1;
-          var badge = el.querySelector(".doodle-badge");
-          badge.textContent = year;
-          badge.hidden = false;
-          document.querySelector(".home-tag").textContent = "Happy New Year " + year + ". Content strategist and SEO writer, Noida.";
-          if (still) return;
-          var colors = ["#4285f4", "#ea4335", "#fbbc05", "#34a853", "#ffe45c"];
-          for (var k = 0; k < 36; k++) {
-            var c = document.createElement("span");
-            c.className = "doodle-confetti";
-            var ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 260;
-            c.style.setProperty("--x", Math.cos(ang) * dist + "px");
-            c.style.setProperty("--y", Math.sin(ang) * dist * 0.7 + "px");
-            c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
-            c.style.background = colors[k % colors.length];
-            c.style.animationDelay = (0.6 + Math.random() * 0.3) + "s";
-            el.appendChild(c);
+          var form = document.getElementById("aiForm"); if (!form) return;
+          var input = document.getElementById("aiInput"), log = document.getElementById("aiLog");
+          var API = /\.vercel\.app$/.test(location.hostname) ? "/api/ask" : "https://shubham-rajwar-portfolio.vercel.app/api/ask";
+          var LOCAL = [
+            [/technical|tutorial|javatpoint|python|java|sql|saas|devops|crm/i, "Yes. He wrote 100+ tutorials on Python, Java, C/C++ and SQL as a Technical Writer at JavaTpoint, and writes B2B SaaS blogs for Headstart, an admissions CRM. There's a Technical writing résumé you can download from the About box."],
+            [/result|traffic|click|perform|best|numbers|impact/i, "His best piece, a Shiv Nadar University guide to the best engineering courses for the future, earned 59,900 Google clicks between January and July 2026. Across 178 pieces in that report he drove 247,000+ clicks. See the case study at the top of the Work tab."],
+            [/tool|software|ahrefs|stack|console|surfer/i, "He works with Ahrefs, Google Search Console, Surfer SEO, ChatGPT, Claude, Google AI Studio, NotebookLM, Grammarly, Canva, Figma, WordPress, Document360 and GitHub. The Tools tab groups them by what they do."],
+            [/remote|hybrid|location|relocat|where|noida|delhi/i, "Yes. He's based in Noida and open to full-time roles in Delhi NCR, remote or hybrid."],
+            [/aeo|answer engine|geo|ai search|overview/i, "AEO means writing pages that AI answers can quote: a direct answer in the first two lines, question-style headings, short FAQ answers and sourced facts. He rewrites pages this way for university clients at GrowthTrack. The 'What is AEO?' video on the Work tab explains it in 37 seconds."],
+            [/experience|years|work history|job|growthtrack|role|current/i, "He has 4+ years in SEO, AEO and technical writing. Since September 2024 he's been a Content Writer and SEO Strategist at Growthtrack Info Tech, before that a freelance writer for D2C brands, and a Technical Writer at JavaTpoint from 2022 to 2024."],
+            [/resume|résumé|cv/i, "There are two: a Content & SEO résumé and a Technical writing résumé. Both download from the About box and the contact card."],
+            [/salary|pay|ctc|notice|expect/i, "That isn't on the portfolio. Email him at shubhamrajwar05@gmail.com and he'll reply, usually within 24 hours."],
+            [/contact|email|reach|hire|phone|linkedin/i, "Email shubhamrajwar05@gmail.com or message him on LinkedIn. He usually replies within 24 hours."],
+            [/education|degree|bca|college|study/i, "He has a B.C.A. from G.L. Bajaj Institute of Management and Research (2023)."]
+          ];
+          function local(q) {
+            for (var i = 0; i < LOCAL.length; i++) if (LOCAL[i][0].test(q)) return LOCAL[i][1];
+            return "I couldn't find that on the portfolio. Try the tabs above, or email shubhamrajwar05@gmail.com.";
+          }
+          function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+          function linkify(t) { return esc(t).replace(/https?:\/\/[^\s)]+[^\s).,]/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https?:\/\/(www\.)?/, "") + "</a>"; }).replace(/\n/g, "<br>"); }
+          function add(cls, html) { var d = document.createElement("div"); d.className = cls; d.innerHTML = html; log.appendChild(d); d.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" }); return d; }
+          var busy = false;
+          function ask(q) {
+            q = (q || "").trim(); if (!q || busy) return;
+            busy = true; input.value = "";
+            add("ai-q", esc(q));
+            var a = add("ai-a wait", '<p class="k">✦ AI Mode</p><span class="dots">Thinking</span>');
+            var ctrl = "AbortController" in window ? new AbortController() : null;
+            var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+            fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: q }), signal: ctrl ? ctrl.signal : undefined })
+              .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+              .then(function (j) { if (!j.answer) throw 0; a.className = "ai-a"; a.innerHTML = '<p class="k">✦ AI Mode</p>' + linkify(j.answer); })
+              .catch(function () { a.className = "ai-a"; a.innerHTML = '<p class="k local">Quick answer from this page</p>' + linkify(local(q)); })
+              .then(function () { clearTimeout(timer); busy = false; });
+          }
+          form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
+          document.querySelectorAll("#aiSugg button").forEach(function (b) { b.addEventListener("click", function () { ask(b.textContent); }); });
+        })();
+
+        // Before / after slider
+        (function () {
+          var st = document.getElementById("baStage"), rg = document.getElementById("baRange");
+          if (!st || !rg) return;
+          function set(p) { p = Math.max(0, Math.min(100, p)); st.style.setProperty("--x", p + "%"); rg.value = Math.round(p); }
+          rg.addEventListener("input", function () { set(+rg.value); });
+          var drag = false;
+          function at(e) { var r = st.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+          st.addEventListener("pointerdown", function (e) { drag = true; st.setPointerCapture(e.pointerId); at(e); });
+          st.addEventListener("pointermove", function (e) { if (drag) at(e); });
+          st.addEventListener("pointerup", function () { drag = false; });
+          st.addEventListener("pointercancel", function () { drag = false; });
+          // one gentle sweep the first time it's seen, so people know it moves
+          if (!still && "IntersectionObserver" in window) {
+            new IntersectionObserver(function (es, o) {
+              if (!es[0].isIntersecting) return; o.disconnect();
+              var t0 = null;
+              function f(t) { if (drag) return; t0 = t0 || t; var k = Math.min(1, (t - t0) / 1800); var p = k < 0.5 ? 12 + 76 * (k * 2) : 88 - 76 * ((k - 0.5) * 2); set(p); if (k < 1) requestAnimationFrame(f); }
+              setTimeout(function () { requestAnimationFrame(f); }, 500);
+            }, { threshold: 0.6 }).observe(st);
+          }
+        })();
+
+        // Doodles: seasonal versions of the home logo. Preview any with ?doodle=newyear|sankranti|republic|holi|independence|diwali
+        (function () {
+          var el = document.getElementById("doodle"); if (!el) return;
+          var d = new Date(), y = d.getFullYear(), md = (d.getMonth() + 1) * 100 + d.getDate();
+          // festival dates that move each year: [from, to] as MMDD, checked against verified calendars
+          var MOVING = {
+            2027: { sankranti: [113, 116], holi: [321, 323], diwali: [1027, 1031] },
+            2028: { sankranti: [114, 116], holi: [310, 312], diwali: [1015, 1019] }
+          };
+          var m = (MOVING[y] || {}), key = null;
+          var f = location.search.match(/[?&]doodle=(\w+)/);
+          if (f) key = f[1];
+          else if (md >= 101 && md <= 107) key = "newyear";
+          else if (m.sankranti && md >= m.sankranti[0] && md <= m.sankranti[1]) key = "sankranti";
+          else if (md === 126) key = "republic";
+          else if (m.holi && md >= m.holi[0] && md <= m.holi[1]) key = "holi";
+          else if (md === 815) key = "independence";
+          else if (m.diwali && md >= m.diwali[0] && md <= m.diwali[1]) key = "diwali";
+          if (!key) return;
+          var tag = document.querySelector(".home-tag"), badge = el.querySelector(".doodle-badge");
+          var rest = " Content strategist and SEO writer, Noida.";
+          function burst(colors, n, round) {
+            if (still) return;
+            for (var k = 0; k < n; k++) {
+              var c = document.createElement("span");
+              c.className = "doodle-confetti" + (round ? " round" : "");
+              var ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 260;
+              c.style.setProperty("--x", Math.cos(ang) * dist + "px");
+              c.style.setProperty("--y", Math.sin(ang) * dist * 0.7 + "px");
+              c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+              c.style.background = colors[k % colors.length];
+              c.style.animationDelay = (0.6 + Math.random() * 0.4) + "s";
+              el.appendChild(c);
+            }
+          }
+          el.classList.add("doodle-" + key);
+          if (key === "newyear") {
+            var ny = d.getMonth() === 0 ? y : y + 1;
+            badge.textContent = ny; badge.hidden = false;
+            tag.textContent = "Happy New Year " + ny + "." + rest;
+            burst(["#4285f4", "#ea4335", "#fbbc05", "#34a853", "#ffe45c"], 36);
+          } else if (key === "sankranti") {
+            tag.textContent = "Happy Makar Sankranti. Tap the kite to fly one yourself.";
+            var kite = document.createElement("button");
+            kite.type = "button"; kite.className = "doodle-kite"; kite.setAttribute("aria-label", "Play Patang Dash, the kite game");
+            kite.innerHTML = '<svg viewBox="0 0 40 60" aria-hidden="true"><path d="M20 2 36 22 20 42 4 22Z" fill="#ea4335"/><path d="M20 2 36 22H20Z" fill="#fbbc05"/><path d="M20 42 4 22H20Z" fill="#4285f4"/><path d="M20 2V42M4 22H36" stroke="#202124" stroke-width="1.4"/><path d="M20 42 15 52H25Z" fill="#34a853"/></svg>';
+            kite.addEventListener("click", function () { var b = document.getElementById("luckyBtn"); if (b) b.click(); });
+            el.appendChild(kite);
+            el.removeAttribute("aria-hidden");
+          } else if (key === "republic" || key === "independence") {
+            tag.textContent = (key === "republic" ? "Happy Republic Day." : "Happy Independence Day.") + rest;
+            burst(["#ff9933", "#ffffff", "#138808", "#000080"], 30);
+          } else if (key === "holi") {
+            tag.textContent = "Happy Holi. Bura na mano, Holi hai!";
+            burst(["#ff4fa3", "#ffd23f", "#3bceac", "#7b5cff", "#ff7a3d", "#4285f4"], 60, true);
+          } else if (key === "diwali") {
+            tag.textContent = "Happy Diwali." + rest;
+            var row = document.createElement("span"); row.className = "doodle-diyas"; row.setAttribute("aria-hidden", "true");
+            row.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';
+            el.appendChild(row);
+            burst(["#ffd23f", "#ffb347", "#fff1a8"], 24, true);
           }
         })();
 
