@@ -3360,7 +3360,37 @@
         html.barrel body { animation: none; }
         ::view-transition-group(*) { animation: none; }
       }
-    </style>
+    
+      /* Matched to a live Google results page, measured Dec 2026 */
+      :root:not([data-theme="dark"]):not([data-accent]) { --accent: #0b57d0; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-accent]) { --accent: #8ab4f8; } }
+      .bar .search-box { min-height: 48px; transition: box-shadow 0.2s ease; }
+      :root:not([data-theme="dark"]) .bar .search-box { border-color: #dfe1e5; box-shadow: 0 2px 5px 1px rgba(64, 60, 67, 0.16); }
+      :root:not([data-theme="dark"]) .bar .search-box:hover { box-shadow: 0 2px 8px 1px rgba(64, 60, 67, 0.24); }
+      .tabs a::after { background: var(--ink); }
+      .site-header.compact {
+        background: var(--bg);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: 0 1px 0 var(--rule), 0 2px 4px rgba(32, 33, 36, 0.08);
+      }
+      .block-title { font: 400 20px/28px var(--display); }
+      .paa summary { font-weight: 400; min-height: 52px; padding-block: 0.5rem; }
+      .paa summary svg {
+        box-sizing: content-box;
+        width: 18px; height: 18px; padding: 7px;
+        border-radius: 50%;
+        background: var(--soft);
+        transition: transform 0.25s ease, background-color 0.15s ease;
+      }
+      .paa summary:hover svg { background: color-mix(in srgb, var(--soft), var(--ink) 9%); }
+      .aio-sources { border-radius: 24px; padding: 0.5rem 0; }
+      .aio-sources li + li { border-top-color: var(--rule-soft); }
+      .aio-body { font-size: 16px; }
+      h1, h2, h3, .block-title, .vid-t, .ts-title { text-wrap: balance; }
+      p, .snippet, .answer { text-wrap: pretty; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
   </head>
   <body>
     <a class="skip" href="#results">Skip to results</a>
@@ -3395,7 +3425,7 @@
             <button type="button" class="apps-btn" id="appsBtn" aria-expanded="false" aria-controls="appsPanel" aria-label="Shortcuts"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></button>
             <div class="apps-panel" id="appsPanel" hidden>
               <ul class="apps-grid"><li><a class="app" href="#work"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a5fd6" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Work</a></li><li><a class="app" href="#experience"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#188038" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>Experience</a></li><li><a class="app" href="#skills"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e37400" stroke-width="1.8"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Skills</a></li><li><a class="app" href="#tools"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3l3.2 3.2 5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>Tools</a></li><li><a class="app" href="#questions"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#a142f4" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17.2v.1"/></svg></span>Questions</a></li><li><a class="app" href="#contact"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#d93025" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></span>Contact</a></li><li><a class="app" href="mailto:shubhamrajwar05@gmail.com"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a5fd6" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>Email</a></li><li><a class="app" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M6.5 9.5h2.4V18H6.5zM7.7 5.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM10.6 9.5h2.3v1.2c.4-.7 1.3-1.4 2.6-1.4 2.5 0 3 1.6 3 3.8V18H16v-4.3c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V18h-2.4z"/></svg></span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li><li><button type="button" class="app" id="appCopy"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span id="appCopyText">Copy email</span></button></li><li><button type="button" class="app" id="appTheme"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span><span id="appThemeText">Dark theme</span></button></li></ul>
-              <div class="acc" role="group" aria-labelledby="accT"><p class="acc-t" id="accT">Accent colour</p><div class="acc-row"><button type="button" class="acc-sw" data-accent="blue" aria-pressed="true" aria-label="Blue" style="--sw:#1a73e8"></button><button type="button" class="acc-sw" data-accent="green" aria-pressed="false" aria-label="Green" style="--sw:#188038"></button><button type="button" class="acc-sw" data-accent="purple" aria-pressed="false" aria-label="Purple" style="--sw:#8430ce"></button><button type="button" class="acc-sw" data-accent="saffron" aria-pressed="false" aria-label="Saffron" style="--sw:#f08a24"></button></div></div>
+              <div class="acc" role="group" aria-labelledby="accT"><p class="acc-t" id="accT">Accent colour</p><div class="acc-row"><button type="button" class="acc-sw" data-accent="blue" aria-pressed="true" aria-label="Blue" style="--sw:#0b57d0"></button><button type="button" class="acc-sw" data-accent="green" aria-pressed="false" aria-label="Green" style="--sw:#188038"></button><button type="button" class="acc-sw" data-accent="purple" aria-pressed="false" aria-label="Purple" style="--sw:#8430ce"></button><button type="button" class="acc-sw" data-accent="saffron" aria-pressed="false" aria-label="Saffron" style="--sw:#f08a24"></button></div></div>
             </div>
           </div>
           <a class="button primary" href="mailto:shubhamrajwar05@gmail.com">Email me</a>
