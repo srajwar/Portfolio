@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Video narration</title>
+<style>
+body{font:16px/1.5 Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#202124}
+h1{font-size:22px}button,a.btn{font:inherit;padding:10px 18px;border-radius:20px;border:1px solid #dadce0;background:#1a73e8;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button[disabled]{opacity:.5;cursor:default}.row{border:1px solid #dadce0;border-radius:12px;padding:12px 16px;margin:12px 0}
+.row b{display:block}.st{color:#5f6368;font-size:14px}audio{width:100%;margin-top:8px}select{font:inherit;padding:6px}
+</style></head><body>
+<h1>Narration for the four portfolio videos</h1>
+<p class="st">Temporary page. It makes the new voiceover with Gemini, lets you listen, and packs all four into one file.</p>
+<p>Voice: <select id="voice"><option>Charon</option><option>Orus</option><option>Iapetus</option><option>Puck</option><option>Fenrir</option><option>Algieba</option></select>
+<button id="go">Make the narration</button></p>
+<div id="list"></div>
+<p><a class="btn" id="dl" style="display:none" download="portfolio-narration.zip">Download all four (zip)</a></p>
+<script>
+var IDS=["how-i-work","what-is-aeo","refresh-a-page","client-and-reader"], files={};
+var list=document.getElementById("list");
+IDS.forEach(function(id){var d=document.createElement("div");d.className="row";d.id="r-"+id;d.innerHTML="<b>"+id+".wav</b><span class=st>Waiting</span>";list.appendChild(d);});
+function crcTable(){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;}
+var T=crcTable();function crc(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zip(entries){var parts=[],cd=[],off=0;entries.forEach(function(e){var name=new TextEncoder().encode(e.name),data=e.data,c=crc(data);
+var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,c,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+parts.push(new Uint8Array(h.buffer),name,data);var g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint32(16,c,true);g.setUint32(20,data.length,true);g.setUint32(24,data.length,true);g.setUint16(28,name.length,true);g.setUint32(42,off,true);
+cd.push(new Uint8Array(g.buffer),name);off+=30+name.length+data.length;});var size=cd.reduce(function(s,p){return s+p.length},0);
+var end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);end.setUint32(12,size,true);end.setUint32(16,off,true);
+return new Blob(parts.concat(cd,[new Uint8Array(end.buffer)]),{type:"application/zip"});}
+document.getElementById("go").onclick=async function(){var btn=this;btn.disabled=true;var voice=document.getElementById("voice").value;document.getElementById("dl").style.display="none";
+for(var i=0;i<IDS.length;i++){var id=IDS[i],row=document.getElementById("r-"+id),st=row.querySelector(".st");if(files[id+voice]){continue;}st.textContent="Making it, about 20 seconds...";
+try{var r=await fetch("/api/tts?v="+id+"&voice="+voice);if(!r.ok){var j=await r.json().catch(function(){return{}});st.textContent="Failed: "+(j.error||r.status);continue;}
+var buf=new Uint8Array(await r.arrayBuffer());files[id+voice]=buf;var secs=(buf.length-44)/48000;st.textContent="Ready, "+secs.toFixed(1)+" seconds ("+(r.headers.get("X-Model")||"")+")";
+var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));row.appendChild(a);}catch(e){st.textContent="Failed: "+e.message;}}
+var entries=IDS.filter(function(id){return files[id+voice]}).map(function(id){return{name:id+".wav",data:files[id+voice]}});
+if(entries.length){var dl=document.getElementById("dl");dl.href=URL.createObjectURL(zip(entries));dl.download="portfolio-narration-"+voice+".zip";dl.style.display="inline-block";}
+btn.disabled=false;};
+</script></body></html>
