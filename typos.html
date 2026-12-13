@@ -17,16 +17,16 @@
     <style>
       :root {
         --bg: #fff; --soft: #f1f3f4; --ink: #202124; --text: #3c4043; --muted: #5f6368; --rule: #dadce0;
-        --accent: #1a73e8; --red: #d93025; --green: #188038; --mark: #ffe45c;
+        --accent: #0b57d0; --on-accent: #fff; --red: #d93025; --green: #188038; --mark: #ffe45c;
         --e1: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
         --e2: 0 1px 2px rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
         --display: "Google Sans", Arial, sans-serif;
         --sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
         color-scheme: light;
       }
-      :root[data-theme="dark"] { --bg: #1f1f1f; --soft: #303134; --ink: #e8eaed; --text: #bdc1c6; --muted: #9aa0a6; --rule: #3c4043; --accent: #8ab4f8; --red: #f28b82; --green: #81c995; color-scheme: dark; }
+      :root[data-theme="dark"] { --bg: #1f1f1f; --soft: #303134; --ink: #e8eaed; --text: #bdc1c6; --muted: #9aa0a6; --rule: #3c4043; --accent: #8ab4f8; --on-accent: #062e6f; --red: #f28b82; --green: #81c995; color-scheme: dark; }
       @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) { --bg: #1f1f1f; --soft: #303134; --ink: #e8eaed; --text: #bdc1c6; --muted: #9aa0a6; --rule: #3c4043; --accent: #8ab4f8; --red: #f28b82; --green: #81c995; color-scheme: dark; }
+        :root:not([data-theme="light"]) { --bg: #1f1f1f; --soft: #303134; --ink: #e8eaed; --text: #bdc1c6; --muted: #9aa0a6; --rule: #3c4043; --accent: #8ab4f8; --on-accent: #062e6f; --red: #f28b82; --green: #81c995; color-scheme: dark; }
       }
       * { box-sizing: border-box; }
       body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.7 var(--sans); }
@@ -36,7 +36,7 @@
       .top a.home span { background: linear-gradient(transparent 62%, var(--mark) 62%); }
       .fix {
         font: 500 0.875rem/1 var(--display); height: 40px; padding: 0 1.1rem; border-radius: 999px; border: 0; cursor: pointer;
-        background: var(--accent); color: #fff; box-shadow: var(--e1); transition: box-shadow 0.2s ease, scale 0.15s ease;
+        background: var(--accent); color: var(--on-accent); box-shadow: var(--e1); transition: box-shadow 0.2s ease, scale 0.15s ease;
       }
       :root[data-theme="dark"] .fix { color: #202124; }
       @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fix { color: #202124; } }
