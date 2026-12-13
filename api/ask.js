@@ -56,9 +56,11 @@ async function askGemini(q, key) {
   for (let i = 0; i < plan.length; i++) {
     const left = DEADLINE_MS - (Date.now() - t0);
     if (left < 2500) break;
-    const ms = Math.min(i === 0 ? 7000 : 6000, left);
-    let res = await callGemini(plan[i], q, key, ms, true);
-    if (res.status === 400) res = await callGemini(plan[i], q, key, Math.min(ms, DEADLINE_MS - (Date.now() - t0)), false); // model may not accept the thinking setting
+    const ms = Math.min(i === 0 ? 5000 : 6000, left);
+    // The lite model rejects thinkingBudget 0, so only the main model gets it.
+    const thinkingOff = plan[i] !== GEMINI_BACKUP;
+    let res = await callGemini(plan[i], q, key, ms, thinkingOff);
+    if (res.status === 400 && thinkingOff) res = await callGemini(plan[i], q, key, Math.min(ms, DEADLINE_MS - (Date.now() - t0)), false); // model may not accept the thinking setting
     if (res.answer) return { answer: res.answer, model: plan[i] };
     if (res.status && res.status !== 429 && res.status < 500) break; // a key or request problem, retrying won't help
     if (i < plan.length - 1) await sleep(400);
