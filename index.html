@@ -5334,7 +5334,7 @@
             add("ai-q", esc(q));
             var a = add("ai-a wait", '<p class="k">✦ AI Mode</p><span class="dots">Thinking</span>');
             var ctrl = "AbortController" in window ? new AbortController() : null;
-            var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+            var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
             fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: q }), signal: ctrl ? ctrl.signal : undefined })
               .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
               .then(function (j) { if (!j.answer) throw 0; a.className = "ai-a"; a.innerHTML = '<p class="k">✦ AI Mode</p>' + linkify(j.answer); })
