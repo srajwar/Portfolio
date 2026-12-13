@@ -9,8 +9,10 @@ button[disabled]{opacity:.5;cursor:default}.row{border:1px solid #dadce0;border-
 </style></head><body>
 <h1>Narration for the four portfolio videos</h1>
 <p class="st">Temporary page. It makes the new voiceover with Gemini, lets you listen, and packs all four into one file.</p>
-<p>Voice: <select id="voice"><option>Charon</option><option>Orus</option><option>Iapetus</option><option>Puck</option><option>Fenrir</option><option>Algieba</option></select>
+<p>Voice: <select id="voice"><option>Orus</option><option>Alnilam</option><option>Algenib</option><option>Iapetus</option><option>Schedar</option><option>Sadaltager</option><option>Rasalgethi</option><option>Fenrir</option><option>Puck</option><option>Algieba</option><option>Charon</option></select>
 <button id="go">Make the narration, line by line</button></p>
+<p><button id="hear">Hear each voice</button> <span class="st">Plays the first line in every voice, so you can pick one.</span></p>
+<div id="samples"></div>
 <div id="list"></div>
 <p><a class="btn" id="dl" style="display:none" download="portfolio-narration.zip">Download all four (zip)</a></p>
 <script>
@@ -25,6 +27,12 @@ parts.push(new Uint8Array(h.buffer),name,data);var g=new DataView(new ArrayBuffe
 cd.push(new Uint8Array(g.buffer),name);off+=30+name.length+data.length;});var size=cd.reduce(function(s,p){return s+p.length},0);
 var end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);end.setUint32(12,size,true);end.setUint32(16,off,true);
 return new Blob(parts.concat(cd,[new Uint8Array(end.buffer)]),{type:"application/zip"});}
+document.getElementById("hear").onclick=async function(){var b=this;b.disabled=true;var box=document.getElementById("samples");box.innerHTML="";
+var opts=[].map.call(document.querySelectorAll("#voice option"),function(o){return o.value});
+for(var i=0;i<opts.length;i++){var v=opts[i],d=document.createElement("div");d.className="row";d.innerHTML="<b>"+v+"</b><span class=st>Making it...</span>";box.appendChild(d);
+try{var r=await fetch("/api/tts?v=how-i-work&line=0&voice="+v);if(!r.ok){d.querySelector(".st").textContent="Failed";continue;}
+var buf=new Uint8Array(await r.arrayBuffer());files["how-i-work-01"+v]=buf;d.querySelector(".st").textContent="Ready";var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));d.appendChild(a);}catch(e){d.querySelector(".st").textContent="Failed";}}
+b.disabled=false;};
 document.getElementById("go").onclick=async function(){var btn=this;btn.disabled=true;var voice=document.getElementById("voice").value;document.getElementById("dl").style.display="none";
 var counts=await (await fetch("/api/tts?v=counts")).json();
 for(var i=0;i<IDS.length;i++){var id=IDS[i],row=document.getElementById("r-"+id),st=row.querySelector(".st"),done=0,fail="";

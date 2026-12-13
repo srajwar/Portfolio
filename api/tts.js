@@ -37,7 +37,7 @@ const SCRIPTS = {
     "One page that the client signs off and the reader trusts. I'm Shubham Ruj-waar.",
   ],
 };
-const VOICES = ["Charon", "Orus", "Iapetus", "Puck", "Fenrir", "Algieba"];
+const VOICES = ["Orus", "Alnilam", "Algenib", "Iapetus", "Schedar", "Sadaltager", "Rasalgethi", "Fenrir", "Puck", "Algieba", "Charon"];
 let calls = 0, windowStart = Date.now();
 function wav(pcm, rate) {
   const h = Buffer.alloc(44);
