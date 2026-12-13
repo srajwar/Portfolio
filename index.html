@@ -1027,6 +1027,18 @@
       .img-tile:hover img { transform: translateY(-2px); box-shadow: var(--shadow); }
       .img-site { font-size: 0.75rem; color: var(--muted); }
       .img-title { font-size: 0.85rem; color: var(--ink); line-height: 1.3; }
+      /* Video player: opens large in a lightbox */
+      .vbox { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; background: rgba(0, 0, 0, 0.82); padding: 1.2rem; }
+      .vbox[hidden] { display: none; }
+      .vbox-in { width: min(1100px, 100%); }
+      .vbox-top { display: flex; align-items: center; gap: 0.8rem; margin: 0 0 0.6rem; }
+      .vbox-t { flex: 1; margin: 0; color: #fff; font-size: 1.02rem; font-weight: 600; }
+      .vbox-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.14); color: #fff; display: grid; place-items: center; cursor: pointer; }
+      .vbox-btn:hover { background: rgba(255, 255, 255, 0.26); }
+      .vbox-btn svg { width: 20px; height: 20px; }
+      .vbox video { display: block; width: 100%; max-height: calc(100vh - 7rem); aspect-ratio: 16 / 9; background: #000; border-radius: 12px; }
+      .vid-frame { cursor: pointer; }
+      @media (max-width: 640px) { .vbox { padding: 0.5rem; } .vbox video { border-radius: 8px; } }
       /* Patang Dash game */
       .pd {
         position: fixed;
@@ -3128,6 +3140,16 @@
 
     <div class="load-bar" id="loadBar" aria-hidden="true"></div>
     <!-- I'm Feeling Lucky: Patang Dash, a tiny kite game -->
+    <div class="vbox" id="vbox" role="dialog" aria-modal="true" aria-labelledby="vboxT" hidden>
+      <div class="vbox-in">
+        <div class="vbox-top">
+          <p class="vbox-t" id="vboxT"></p>
+          <button type="button" class="vbox-btn" id="vboxFull" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <button type="button" class="vbox-btn" id="vboxX" aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        </div>
+        <video id="vboxV" controls playsinline preload="none"></video>
+      </div>
+    </div>
     <div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pdTitle" hidden>
       <div class="pd-box">
         <div class="pd-top">
@@ -3362,7 +3384,7 @@
                     <p class="vid-s">Shubham Rajwar · Animated explainer · Dec 2026</p>
                     <p class="vid-d">Check the data, fix what's stale, answer the new questions, publish.</p>
                   </li></ul>
-                <p class="vid-note">Each video has a voiceover, music and sound. Tap play to listen.</p>
+                <p class="vid-note">Each video has a voiceover, music and sound. Tap one to watch it large.</p>
               </section>
             </div>
 
@@ -5098,18 +5120,43 @@
           new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { fs.classList.add("grow"); o.disconnect(); } }, { threshold: 0.4 }).observe(fs);
         })();
 
-        // Videos: each play button starts its explainer in place, with sound; starting one pauses the others
+        // Videos: the card is a thumbnail; play opens a big player that stops when closed
         (function () {
-          var vids = Array.prototype.slice.call(document.querySelectorAll(".vid-frame video"));
-          vids.forEach(function (v) {
-            v.controls = false;
-            var b = v.parentNode.querySelector(".vid-play");
-            b.addEventListener("click", function () {
-              vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-              v.controls = true; v.parentNode.classList.add("playing"); v.play();
-            });
-            v.addEventListener("play", function () { vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); }); });
+          var box = document.getElementById("vbox"), bv = document.getElementById("vboxV"), bt = document.getElementById("vboxT");
+          var last = null;
+          function close() {
+            if (box.hidden) return;
+            bv.pause(); bv.removeAttribute("src"); bv.load();
+            box.hidden = true; document.body.style.overflow = "";
+            if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+            if (last) last.focus();
+          }
+          document.querySelectorAll(".vid-frame").forEach(function (f) {
+            var v = f.querySelector("video"), b = f.querySelector(".vid-play");
+            v.controls = false; v.tabIndex = -1;
+            var title = f.parentNode.querySelector(".vid-t").textContent;
+            function open() {
+              last = b;
+              bt.textContent = title;
+              bv.poster = v.getAttribute("poster");
+              bv.src = v.getAttribute("src");
+              box.hidden = false; document.body.style.overflow = "hidden";
+              var p = bv.play(); if (p && p.catch) p.catch(function () {});
+              document.getElementById("vboxX").focus({ preventScroll: true });
+            }
+            b.addEventListener("click", function (e) { e.stopPropagation(); open(); });
+            f.addEventListener("click", open);
           });
+          document.getElementById("vboxX").addEventListener("click", close);
+          document.getElementById("vboxFull").addEventListener("click", function () {
+            var el = bv;
+            if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
+            else if (el.webkitEnterFullscreen) el.webkitEnterFullscreen();
+          });
+          box.addEventListener("click", function (e) { if (e.target === box) close(); });
+          document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden && !document.fullscreenElement) close(); });
+          document.addEventListener("visibilitychange", function () { if (document.hidden) bv.pause(); });
+          window.addEventListener("popstate", close);
         })();
 
         // I'm Feeling Lucky: Patang Dash
