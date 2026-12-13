@@ -37,6 +37,7 @@ const SCRIPTS = {
     "One page that the client signs off and the reader trusts. I'm Shubham Ruj-waar.",
   ],
 };
+const NAMES = { a: "रजवार", b: "Raj-waar", c: "Rajwaar", d: "Ruj-waar", e: "Rajwar (रजवार)" };
 const VOICES = ["Orus", "Alnilam", "Algenib", "Iapetus", "Schedar", "Sadaltager", "Rasalgethi", "Fenrir", "Puck", "Algieba", "Charon"];
 let calls = 0, windowStart = Date.now();
 function wav(pcm, rate) {
@@ -46,12 +47,17 @@ function wav(pcm, rate) {
   h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write("data", 36); h.writeUInt32LE(pcm.length, 40);
   return Buffer.concat([h, pcm]);
 }
-const COUNTS = Object.fromEntries(Object.entries(SCRIPTS).map(([k, v]) => [k, v.length]));
+const COUNTS = Object.fromEntries(Object.entries(SCRIPTS).filter(([k]) => k !== "name").map(([k, v]) => [k, v.length]));
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Robots-Tag", "noindex");
   const id = String((req.query && req.query.v) || "");
   const voice = VOICES.includes(req.query && req.query.voice) ? req.query.voice : "Charon";
+  const nameKey = Object.prototype.hasOwnProperty.call(NAMES, req.query && req.query.name) ? req.query.name : "a";
+  const nm = (t) => t.replace(/Ruj-waar/g, NAMES[nameKey]);
+  if (id === "name") {
+    SCRIPTS.name = ["Hi, I'm Shubham Ruj-waar, a Content Strategist and SEO Writer."];
+  }
   if (id === "counts") { res.status(200).json(COUNTS); return; }
   if (!SCRIPTS[id]) { res.status(404).json({ error: "unknown video" }); return; }
   if (Date.now() - windowStart > 3600e3) { windowStart = Date.now(); calls = 0; }
@@ -60,7 +66,7 @@ module.exports = async (req, res) => {
   if (!key) { res.status(503).json({ error: "speech is not set up" }); return; }
   const ln = req.query && req.query.line !== undefined ? parseInt(req.query.line, 10) : -1;
   if (ln >= SCRIPTS[id].length) { res.status(404).json({ error: "unknown line" }); return; }
-  const text = ln >= 0 ? "Say in a warm, confident Indian English male voice, at a natural pace: " + SCRIPTS[id][ln] : STYLE + "\n\n" + SCRIPTS[id].join("\n\n");
+  const text = ln >= 0 ? "Say in a warm, confident Indian English male voice, at a natural pace: " + nm(SCRIPTS[id][ln]) : STYLE + "\n\n" + nm(SCRIPTS[id].join("\n\n"));
   let lastErr = "";
   for (const model of MODELS) {
     try {

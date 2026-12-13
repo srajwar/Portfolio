@@ -9,8 +9,11 @@ button[disabled]{opacity:.5;cursor:default}.row{border:1px solid #dadce0;border-
 </style></head><body>
 <h1>Narration for the four portfolio videos</h1>
 <p class="st">Temporary page. It makes the new voiceover with Gemini, lets you listen, and packs all four into one file.</p>
-<p>Voice: <select id="voice"><option>Orus</option><option>Alnilam</option><option>Algenib</option><option>Iapetus</option><option>Schedar</option><option>Sadaltager</option><option>Rasalgethi</option><option>Fenrir</option><option>Puck</option><option>Algieba</option><option>Charon</option></select>
+<p>Voice: <select id="voice"><option selected>Orus</option><option>Alnilam</option><option>Algenib</option><option>Iapetus</option><option>Schedar</option><option>Sadaltager</option><option>Rasalgethi</option><option>Fenrir</option><option>Puck</option><option>Algieba</option><option>Charon</option></select>
 <button id="go">Make the narration, line by line</button></p>
+<p>Name spelling: <select id="name"><option value="a">रजवार</option><option value="b">Raj-waar</option><option value="c">Rajwaar</option><option value="d">Ruj-waar</option><option value="e">Rajwar (रजवार)</option></select>
+<button id="names">Hear each spelling</button> <span class="st">Says "Hi, I'm Shubham Rajwar" with each spelling, in the voice above.</span></p>
+<div id="nameSamples"></div>
 <p><button id="hear">Hear each voice</button> <span class="st">Plays the first line in every voice, so you can pick one.</span></p>
 <div id="samples"></div>
 <div id="list"></div>
@@ -27,20 +30,26 @@ parts.push(new Uint8Array(h.buffer),name,data);var g=new DataView(new ArrayBuffe
 cd.push(new Uint8Array(g.buffer),name);off+=30+name.length+data.length;});var size=cd.reduce(function(s,p){return s+p.length},0);
 var end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);end.setUint32(12,size,true);end.setUint32(16,off,true);
 return new Blob(parts.concat(cd,[new Uint8Array(end.buffer)]),{type:"application/zip"});}
+document.getElementById("names").onclick=async function(){var b=this;b.disabled=true;var box=document.getElementById("nameSamples");box.innerHTML="";var voice=document.getElementById("voice").value;
+var opts=[].map.call(document.querySelectorAll("#name option"),function(o){return [o.value,o.textContent]});
+for(var i=0;i<opts.length;i++){var d=document.createElement("div");d.className="row";d.innerHTML="<b>"+opts[i][1]+"</b><span class=st>Making it...</span>";box.appendChild(d);
+try{var r=await fetch("/api/tts?v=name&line=0&voice="+voice+"&name="+opts[i][0]);if(!r.ok){d.querySelector(".st").textContent="Failed";continue;}
+var buf=await r.arrayBuffer();d.querySelector(".st").textContent="Ready";var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));d.appendChild(a);}catch(e){d.querySelector(".st").textContent="Failed";}}
+b.disabled=false;};
 document.getElementById("hear").onclick=async function(){var b=this;b.disabled=true;var box=document.getElementById("samples");box.innerHTML="";
 var opts=[].map.call(document.querySelectorAll("#voice option"),function(o){return o.value});
 for(var i=0;i<opts.length;i++){var v=opts[i],d=document.createElement("div");d.className="row";d.innerHTML="<b>"+v+"</b><span class=st>Making it...</span>";box.appendChild(d);
 try{var r=await fetch("/api/tts?v=how-i-work&line=0&voice="+v);if(!r.ok){d.querySelector(".st").textContent="Failed";continue;}
 var buf=new Uint8Array(await r.arrayBuffer());files["how-i-work-01"+v]=buf;d.querySelector(".st").textContent="Ready";var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));d.appendChild(a);}catch(e){d.querySelector(".st").textContent="Failed";}}
 b.disabled=false;};
-document.getElementById("go").onclick=async function(){var btn=this;btn.disabled=true;var voice=document.getElementById("voice").value;document.getElementById("dl").style.display="none";
+document.getElementById("go").onclick=async function(){var btn=this;btn.disabled=true;var voice=document.getElementById("voice").value+"-"+document.getElementById("name").value;var vName=voice.split("-")[0],nKey=voice.split("-")[1];document.getElementById("dl").style.display="none";
 var counts=await (await fetch("/api/tts?v=counts")).json();
 for(var i=0;i<IDS.length;i++){var id=IDS[i],row=document.getElementById("r-"+id),st=row.querySelector(".st"),done=0,fail="";
 for(var L=0;L<counts[id];L++){var key=id+"-"+String(L+1).padStart(2,"0")+voice;if(files[key]){done++;continue;}st.textContent="Making line "+(L+1)+" of "+counts[id]+"...";
-try{var r=await fetch("/api/tts?v="+id+"&line="+L+"&voice="+voice);if(!r.ok){var j=await r.json().catch(function(){return{}});fail="line "+(L+1)+": "+(j.error||r.status);continue;}
+try{var r=await fetch("/api/tts?v="+id+"&line="+L+"&voice="+vName+"&name="+nKey);if(!r.ok){var j=await r.json().catch(function(){return{}});fail="line "+(L+1)+": "+(j.error||r.status);continue;}
 var buf=new Uint8Array(await r.arrayBuffer());files[key]=buf;done++;var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));row.appendChild(a);}catch(e){fail="line "+(L+1)+": "+e.message;}}
 st.textContent=done+" of "+counts[id]+" lines ready"+(fail?". Failed "+fail:"");}
 var entries=Object.keys(files).filter(function(k){return k.endsWith(voice)}).sort().map(function(k){return{name:k.slice(0,-voice.length)+".wav",data:files[k]}});
-if(entries.length){var dl=document.getElementById("dl");dl.href=URL.createObjectURL(zip(entries));dl.download="portfolio-narration-"+voice+".zip";dl.style.display="inline-block";}
+if(entries.length){var dl=document.getElementById("dl");dl.href=URL.createObjectURL(zip(entries));dl.download="portfolio-narration-"+vName+".zip";dl.style.display="inline-block";}
 btn.disabled=false;};
 </script></body></html>
