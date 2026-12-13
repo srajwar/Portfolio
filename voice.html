@@ -17,6 +17,7 @@ button[disabled]{opacity:.5;cursor:default}.row{border:1px solid #dadce0;border-
 <p><button id="hear">Hear each voice</button> <span class="st">Plays the first line in every voice, so you can pick one.</span></p>
 <div id="samples"></div>
 <div id="list"></div>
+<p id="msg" style="color:#b3261e"></p>
 <p><a class="btn" id="dl" style="display:none" download="portfolio-narration.zip">Download all four (zip)</a></p>
 <script>
 var IDS=["how-i-work","what-is-aeo","refresh-a-page","client-and-reader"], files={};
@@ -42,14 +43,26 @@ for(var i=0;i<opts.length;i++){var v=opts[i],d=document.createElement("div");d.c
 try{var r=await fetch("/api/tts?v=how-i-work&line=0&voice="+v);if(!r.ok){d.querySelector(".st").textContent="Failed";continue;}
 var buf=new Uint8Array(await r.arrayBuffer());files["how-i-work-01"+v]=buf;d.querySelector(".st").textContent="Ready";var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));d.appendChild(a);}catch(e){d.querySelector(".st").textContent="Failed";}}
 b.disabled=false;};
-document.getElementById("go").onclick=async function(){var btn=this;btn.disabled=true;var voice=document.getElementById("voice").value+"-"+document.getElementById("name").value;var vName=voice.split("-")[0],nKey=voice.split("-")[1];document.getElementById("dl").style.display="none";
-var counts=await (await fetch("/api/tts?v=counts")).json();
-for(var i=0;i<IDS.length;i++){var id=IDS[i],row=document.getElementById("r-"+id),st=row.querySelector(".st"),done=0,fail="";
-for(var L=0;L<counts[id];L++){var key=id+"-"+String(L+1).padStart(2,"0")+voice;if(files[key]){done++;continue;}st.textContent="Making line "+(L+1)+" of "+counts[id]+"...";
-try{var r=await fetch("/api/tts?v="+id+"&line="+L+"&voice="+vName+"&name="+nKey);if(!r.ok){var j=await r.json().catch(function(){return{}});fail="line "+(L+1)+": "+(j.error||r.status);continue;}
-var buf=new Uint8Array(await r.arrayBuffer());files[key]=buf;done++;var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));row.appendChild(a);}catch(e){fail="line "+(L+1)+": "+e.message;}}
-st.textContent=done+" of "+counts[id]+" lines ready"+(fail?". Failed "+fail:"");}
-var entries=Object.keys(files).filter(function(k){return k.endsWith(voice)}).sort().map(function(k){return{name:k.slice(0,-voice.length)+".wav",data:files[k]}});
-if(entries.length){var dl=document.getElementById("dl");dl.href=URL.createObjectURL(zip(entries));dl.download="portfolio-narration-"+vName+".zip";dl.style.display="inline-block";}
-btn.disabled=false;};
+function db(){return new Promise(function(ok,no){var q=indexedDB.open("narration",1);q.onupgradeneeded=function(){q.result.createObjectStore("lines")};q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})}
+async function dbAll(){var d=await db();return new Promise(function(ok){var out={},t=d.transaction("lines").objectStore("lines").openCursor();t.onsuccess=function(e){var c=e.target.result;if(c){out[c.key]=new Uint8Array(c.value);c.continue()}else ok(out)}})}
+async function dbPut(k,v){var d=await db();return new Promise(function(ok){var t=d.transaction("lines","readwrite");t.objectStore("lines").put(v.buffer.slice(0),k);t.oncomplete=ok;t.onerror=ok})}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function addAudio(row,buf){var a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));row.appendChild(a);}
+function setVals(){var v=document.getElementById("voice").value+"-"+document.getElementById("name").value;return v;}
+async function render(counts){var voice=setVals(),vName=voice.split("-")[0];IDS.forEach(function(id){var row=document.getElementById("r-"+id);row.querySelectorAll("audio").forEach(function(a){a.remove()});var n=0;for(var L=0;L<(counts?counts[id]:9);L++){var k=id+"-"+String(L+1).padStart(2,"0")+voice;if(files[k]){addAudio(row,files[k]);n++;}}row.querySelector(".st").textContent=counts?(n+" of "+counts[id]+" lines ready"):(n?n+" lines saved":"Waiting");});
+var entries=Object.keys(files).filter(function(k){return k.endsWith(voice)}).sort().map(function(k){return{name:k.slice(0,-voice.length)+".wav",data:files[k]}});var dl=document.getElementById("dl");
+if(entries.length){dl.href=URL.createObjectURL(zip(entries));dl.download="portfolio-narration-"+vName+".zip";dl.style.display="inline-block";}else dl.style.display="none";}
+dbAll().then(function(o){files=o;render(null)}).catch(function(){});
+document.getElementById("voice").addEventListener("change",function(){render(null)});document.getElementById("name").addEventListener("change",function(){render(null)});
+document.getElementById("go").onclick=async function(){var btn=this;btn.disabled=true;var voice=setVals();var vName=voice.split("-")[0],nKey=voice.split("-")[1];var msg=document.getElementById("msg");msg.textContent="";
+var counts=await (await fetch("/api/tts?v=counts")).json();var stop=false;
+for(var i=0;i<IDS.length&&!stop;i++){var id=IDS[i],row=document.getElementById("r-"+id),st=row.querySelector(".st");
+for(var L=0;L<counts[id]&&!stop;L++){var key=id+"-"+String(L+1).padStart(2,"0")+voice;if(files[key])continue;
+for(var tries=0;tries<2;tries++){st.textContent="Making line "+(L+1)+" of "+counts[id]+(tries?" (trying again in a moment)":"")+"...";
+try{var r=await fetch("/api/tts?v="+id+"&line="+L+"&voice="+vName+"&name="+nKey);
+if(r.ok){var buf=new Uint8Array(await r.arrayBuffer());files[key]=buf;await dbPut(key,buf);addAudio(row,buf);break;}
+var j=await r.json().catch(function(){return{}});var e=String(j.error||r.status);
+if(/429|quota|RESOURCE_EXHAUSTED/i.test(e)){if(tries===0){await wait(30000);continue;}stop=true;msg.textContent="Google's free voice limit is used up for now. The lines already made are saved in this browser, so press the button again later and it will only make the missing ones.";break;}
+st.textContent="Line "+(L+1)+" failed: "+e;break;}catch(err){st.textContent="Line "+(L+1)+" failed: "+err.message;break;}}}}
+await render(counts);btn.disabled=false;};
 </script></body></html>
