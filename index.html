@@ -1655,6 +1655,10 @@
         color: var(--text);
         transition: background 0.2s ease;
       }
+      .related button[hidden],
+      .pw-page[hidden] {
+        display: none;
+      }
       .related button b {
         color: var(--ink);
         font-weight: 600;
@@ -2601,7 +2605,7 @@
           <!-- WORK -->
           <section class="block" id="work" data-view="work" aria-labelledby="work-title" data-query="shubham rajwar published work">
             <h2 class="sr-only" id="work-title">Published work</h2>
-            <p class="stats-line" id="resultCount">About 66 results, all written by Shubham</p>
+            <p class="stats-line" id="resultCount">About 42 results, all written by Shubham</p>
             <p class="filter-note" id="filterNote" hidden></p>
 
             <!-- AI OVERVIEW -->
@@ -3063,6 +3067,9 @@
               <p class="snippet">Discover top <b>SEO strategies to boost university visibility online</b>. Learn how SEO for higher education enhances reach, credibility and student engagement.</p>
             </article>
 
+            <!-- Hero Vired samples, hidden while herovired.com/learning-hub is down (Dec 2026).
+                 To bring them back, move these articles out of the template and unhide the tech, data and finance chips. -->
+            <template id="heroViredHidden">
             <article class="result" data-page="5" data-tags="tech">
               <div class="site">
                 <span class="favicon" aria-hidden="true">H</span>
@@ -3278,6 +3285,7 @@
               <h3><a href="https://herovired.com/learning-hub/topics/importance-of-artificial-intelligence/" target="_blank" rel="noopener">Importance of Artificial Intelligence in Today's World</a></h3>
               <p class="snippet">Let’s learn about AI in depth and its <b>importance</b>, including its benefits and effects on today’s world and the ethics that must be known while using AI.</p>
             </article>
+            </template>
 
             <nav class="pager" id="pager" aria-label="Result pages">
               <button type="button" class="pager-step" id="pagerPrev" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg><span>Previous</span></button>
@@ -3306,7 +3314,7 @@
               </details>
               <details name="paa">
                 <summary>Can he write technical content too?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
-                <p class="answer">He wrote 100+ tutorials on Python, Java, C/C++ and SQL at JavaTpoint, and 24 explainers for Hero Vired on DevOps, data, AI and finance. You can filter for them under "People also search for" on the Work tab.</p>
+                <p class="answer">He wrote 100+ tutorials on Python, Java, C/C++ and SQL at JavaTpoint.</p>
               </details>
               <details name="paa">
                 <summary>Does he work with AI tools?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
@@ -3361,7 +3369,7 @@
                 <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#1a4fd0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V9l7-5 7 5v10"/><path d="M9 19v-6h6v6"/></svg><span class="sk-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a4fd0" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Current role</span></div>
                   <h4>Content Strategy &amp; Planning</h4><p class="sk-price">Multi-client delivery</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack</p><p class="sk-note">Keyword research to final draft</p></li>
                 <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#2a6b45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></div>
-                  <h4>SEO Content Writing</h4><p class="sk-price">66 samples on this page</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack &amp; more</p><p class="sk-note">Blogs and long-form guides</p></li>
+                  <h4>SEO Content Writing</h4><p class="sk-price">42 samples on this page</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack &amp; more</p><p class="sk-note">Blogs and long-form guides</p></li>
                 <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#7b5cff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.3 3.7 7.4 8 8-4.3.6-7.4 3.7-8 8-.6-4.3-3.7-7.4-8-8 4.3-.6 7.4-3.7 8-8z"/></svg><span class="sk-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a4fd0" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Current role</span></div>
                   <h4>AEO Optimisation</h4><p class="sk-price">11 GEO blogs live</p><p class="sk-src"><span class="sk-logo" style="background:#2a6b45" aria-hidden="true">G</span>GrowthTrack</p><p class="sk-note">Answer-first intros and FAQs</p></li>
                 <li class="sk-card"><div class="sk-img"><svg viewBox="0 0 24 24" fill="none" stroke="#d4590f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/><path d="M8 10.5h5"/></svg></div>
@@ -3461,9 +3469,9 @@
               <button type="button" data-filter="compare" data-q="course comparison blogs" aria-pressed="false"><span>Course <b>comparison</b> blogs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
               <button type="button" data-filter="mba" data-q="mba and management blogs" aria-pressed="false"><span><b>MBA and management</b> blogs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
               <button type="button" data-filter="engg" data-q="engineering and tech course guides" aria-pressed="false"><span><b>Engineering and tech</b> course guides</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
-              <button type="button" data-filter="tech" data-q="hero vired technical blogs" aria-pressed="false"><span><b>Technical writing</b> for Hero Vired</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
-              <button type="button" data-filter="data" data-q="data and analytics explainers" aria-pressed="false"><span><b>Data and analytics</b> explainers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
-              <button type="button" data-filter="finance" data-q="finance explainers" aria-pressed="false"><span><b>Finance</b> explainers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+              <button type="button" hidden data-filter="tech" data-q="hero vired technical blogs" aria-pressed="false"><span><b>Technical writing</b> for Hero Vired</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+              <button type="button" hidden data-filter="data" data-q="data and analytics explainers" aria-pressed="false"><span><b>Data and analytics</b> explainers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+              <button type="button" hidden data-filter="finance" data-q="finance explainers" aria-pressed="false"><span><b>Finance</b> explainers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
               <button type="button" data-filter="b2b" data-q="b2b content for edtech" aria-pressed="false"><span><b>B2B content</b> for edtech and agencies</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
               <button type="button" data-filter="all" data-q="shubham rajwar published work" aria-pressed="false"><span><b>All</b> published work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
             </div>
@@ -3837,6 +3845,7 @@
         var prevBtn = document.getElementById("pagerPrev");
         var nextBtn = document.getElementById("pagerNext");
         var pageBtns = document.querySelectorAll(".pw-page");
+        pageBtns.forEach(function (b) { if (+b.dataset.page > pageCount) b.hidden = true; });
         var note = document.getElementById("filterNote");
         var count = document.getElementById("resultCount");
         var related = document.querySelectorAll(".related button");
