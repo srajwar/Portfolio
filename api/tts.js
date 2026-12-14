@@ -69,6 +69,7 @@ module.exports = async (req, res) => {
   const text = ln >= 0 ? "Say in a warm, confident Indian English male voice, at a natural pace: " + nm(SCRIPTS[id][ln]) : STYLE + "\n\n" + nm(SCRIPTS[id].join("\n\n"));
   let lastErr = "";
   for (const model of MODELS) {
+    const t0 = Date.now();
     try {
       const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
         method: "POST",
@@ -77,8 +78,10 @@ module.exports = async (req, res) => {
           contents: [{ parts: [{ text }] }],
           generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
         }),
+        signal: AbortSignal.timeout(110000),
       });
       const j = await r.json().catch(() => ({}));
+      console.log("tts", id, ln, model, r.status, Date.now() - t0 + "ms");
       if (!r.ok) { lastErr = model + ": " + r.status + " " + ((j.error && j.error.message) || "").slice(0, 160); continue; }
       const part = (((j.candidates || [])[0] || {}).content || {}).parts || [];
       const audio = part.find((p) => p.inlineData && p.inlineData.data);
@@ -89,7 +92,7 @@ module.exports = async (req, res) => {
       res.setHeader("X-Model", model);
       res.status(200).send(out);
       return;
-    } catch (e) { lastErr = model + ": " + String(e && e.message).slice(0, 120); }
+    } catch (e) { lastErr = model + ": " + String(e && e.message).slice(0, 120); console.log("tts", id, ln, model, "error", String(e && e.name), Date.now() - t0 + "ms"); }
   }
   res.status(502).json({ error: lastErr || "speech failed" });
 };
