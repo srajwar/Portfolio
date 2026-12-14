@@ -58,11 +58,11 @@ document.getElementById("go").onclick=async function(){var btn=this;btn.disabled
 var counts=await (await fetch("/api/tts?v=counts")).json();var stop=false;
 for(var i=0;i<IDS.length&&!stop;i++){var id=IDS[i],row=document.getElementById("r-"+id),st=row.querySelector(".st");
 for(var L=0;L<counts[id]&&!stop;L++){var key=id+"-"+String(L+1).padStart(2,"0")+voice;if(files[key])continue;
-for(var tries=0;tries<2;tries++){st.textContent="Making line "+(L+1)+" of "+counts[id]+(tries?" (trying again in a moment)":"")+"...";
+for(var tries=0;tries<6;tries++){st.textContent="Making line "+(L+1)+" of "+counts[id]+(tries?" (trying again in a moment)":"")+"...";
 try{var r=await fetch("/api/tts?v="+id+"&line="+L+"&voice="+vName+"&name="+nKey);
 if(r.ok){var buf=new Uint8Array(await r.arrayBuffer());files[key]=buf;await dbPut(key,buf);addAudio(row,buf);break;}
 var j=await r.json().catch(function(){return{}});var e=String(j.error||r.status);
-if(/429|quota|RESOURCE_EXHAUSTED/i.test(e)){if(tries===0){await wait(30000);continue;}stop=true;msg.textContent="Google's free voice limit is used up for now. The lines already made are saved in this browser, so press the button again later and it will only make the missing ones.";break;}
-st.textContent="Line "+(L+1)+" failed: "+e;break;}catch(err){st.textContent="Line "+(L+1)+" failed: "+err.message;break;}}}}
+if(tries===5){if(/429|quota|RESOURCE_EXHAUSTED/i.test(e)){stop=true;msg.textContent="Google's free voice limit is used up for now. The lines already made are saved in this browser, so press the button again later and it will only make the missing ones.";}else st.textContent="Line "+(L+1)+" failed: "+e;break;}
+await wait(/429|quota|RESOURCE_EXHAUSTED/i.test(e)?65000:5000);}catch(err){if(tries===5){st.textContent="Line "+(L+1)+" failed: "+err.message;break;}await wait(5000);}}}}
 await render(counts);btn.disabled=false;};
 </script></body></html>

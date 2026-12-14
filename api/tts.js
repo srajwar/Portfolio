@@ -1,7 +1,7 @@
 // TEMPORARY: makes the narration for the four portfolio videos with Gemini's speech model.
 // Only the fixed scripts below can be spoken, so this can't be used to read out other text.
 // Uses the GEMINI_API_KEY Vercel env var. To be removed once the new audio is in the videos.
-const MODELS = [process.env.GEMINI_TTS_MODEL, "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts", "gemini-2.5-pro-preview-tts"].filter(Boolean);
+const MODELS = [process.env.GEMINI_TTS_MODEL || "gemini-2.5-flash-preview-tts"];
 const STYLE = "Narrate the lines below for a short explainer video, as a warm, confident Indian English male voice at a natural, steady pace. Leave a clear one-second pause between lines.";
 const SCRIPTS = {
   "how-i-work": [
@@ -81,11 +81,11 @@ module.exports = async (req, res) => {
         signal: AbortSignal.timeout(110000),
       });
       const j = await r.json().catch(() => ({}));
-      console.log("tts", id, ln, model, r.status, Date.now() - t0 + "ms");
+      console.log("tts", id, ln, model, r.status, Date.now() - t0 + "ms", r.ok ? "" : ((j.error && j.error.message) || "").slice(0, 300));
       if (!r.ok) { lastErr = model + ": " + r.status + " " + ((j.error && j.error.message) || "").slice(0, 160); continue; }
       const part = (((j.candidates || [])[0] || {}).content || {}).parts || [];
       const audio = part.find((p) => p.inlineData && p.inlineData.data);
-      if (!audio) { lastErr = model + ": no audio in reply"; continue; }
+      if (!audio) { lastErr = model + ": no audio in reply"; console.log("tts", id, ln, "no audio"); continue; }
       const m = /rate=(\d+)/.exec(audio.inlineData.mimeType || "");
       const out = wav(Buffer.from(audio.inlineData.data, "base64"), m ? +m[1] : 24000);
       res.setHeader("Content-Type", "audio/wav");
