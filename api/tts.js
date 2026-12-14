@@ -66,9 +66,9 @@ module.exports = async (req, res) => {
   if (!key) { res.status(503).json({ error: "speech is not set up" }); return; }
   const ln = req.query && req.query.line !== undefined ? parseInt(req.query.line, 10) : -1;
   if (ln >= SCRIPTS[id].length) { res.status(404).json({ error: "unknown line" }); return; }
-  const PREFIXES = ["Say in a warm, confident Indian English male voice, at a natural pace: ", "Read the following text aloud, word for word, in a warm, confident Indian English male voice:\n\n", "Speak this narration line exactly as written, calmly and clearly:\n\n"];
+  const PREFIXES = ["Say in a warm, confident Indian English male voice, at a natural pace: ", "Read aloud in a warm, confident Indian English male voice: \"", "Narrator, speaking clearly: \""];
   const alt = Math.min(Math.max(parseInt((req.query && req.query.alt) || "0", 10) || 0, 0), PREFIXES.length - 1);
-  const text = ln >= 0 ? PREFIXES[alt] + nm(SCRIPTS[id][ln]) : STYLE + "\n\n" + nm(SCRIPTS[id].join("\n\n"));
+  const text = ln >= 0 ? PREFIXES[alt] + nm(SCRIPTS[id][ln]) + (alt ? '"' : '') : STYLE + "\n\n" + nm(SCRIPTS[id].join("\n\n"));
   let lastErr = "";
   for (const model of MODELS) {
     const t0 = Date.now();
@@ -87,7 +87,7 @@ module.exports = async (req, res) => {
       if (!r.ok) { lastErr = model + ": " + r.status + " " + ((j.error && j.error.message) || "").slice(0, 160); continue; }
       const part = (((j.candidates || [])[0] || {}).content || {}).parts || [];
       const audio = part.find((p) => p.inlineData && p.inlineData.data);
-      if (!audio) { lastErr = model + ": no audio in reply"; console.log("tts", id, ln, "no audio"); continue; }
+      if (!audio) { lastErr = model + ": no audio in reply"; console.log("tts", id, ln, "alt", alt, "no audio", JSON.stringify({f: ((j.candidates || [])[0] || {}).finishReason, t: part.map((p) => (p.text || "").slice(0, 80)), pf: j.promptFeedback}).slice(0, 300)); continue; }
       const m = /rate=(\d+)/.exec(audio.inlineData.mimeType || "");
       const out = wav(Buffer.from(audio.inlineData.data, "base64"), m ? +m[1] : 24000);
       res.setHeader("Content-Type", "audio/wav");
