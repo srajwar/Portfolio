@@ -66,7 +66,9 @@ module.exports = async (req, res) => {
   if (!key) { res.status(503).json({ error: "speech is not set up" }); return; }
   const ln = req.query && req.query.line !== undefined ? parseInt(req.query.line, 10) : -1;
   if (ln >= SCRIPTS[id].length) { res.status(404).json({ error: "unknown line" }); return; }
-  const text = ln >= 0 ? "Say in a warm, confident Indian English male voice, at a natural pace: " + nm(SCRIPTS[id][ln]) : STYLE + "\n\n" + nm(SCRIPTS[id].join("\n\n"));
+  const PREFIXES = ["Say in a warm, confident Indian English male voice, at a natural pace: ", "Read the following text aloud, word for word, in a warm, confident Indian English male voice:\n\n", "Speak this narration line exactly as written, calmly and clearly:\n\n"];
+  const alt = Math.min(Math.max(parseInt((req.query && req.query.alt) || "0", 10) || 0, 0), PREFIXES.length - 1);
+  const text = ln >= 0 ? PREFIXES[alt] + nm(SCRIPTS[id][ln]) : STYLE + "\n\n" + nm(SCRIPTS[id].join("\n\n"));
   let lastErr = "";
   for (const model of MODELS) {
     const t0 = Date.now();
