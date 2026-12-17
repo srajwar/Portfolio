@@ -757,6 +757,7 @@
         margin-top: -1px;
       }
       .home-inner {
+        min-width: 0;
         width: min(100%, 820px);
         text-align: center;
       }
@@ -765,8 +766,9 @@
         transform: translateY(calc(var(--p) * -90px)) scale(calc(1 - var(--p) * 0.12));
       }
       .home .wordmark {
+        max-width:100%;
         display: inline-block;
-        font-size: clamp(2.6rem, 11vw, 6.2rem);
+        font-size: clamp(1.875rem, 10.25vw, 6.2rem);
         margin-bottom: 0.4rem;
       }
       /* Doodle: a short wave on load, the highlight sweeps in; a New Year version runs 1 to 7 Jan */
@@ -3669,7 +3671,7 @@
       /* Person results: media strip and article shelf */
       .bar #omniToggle { padding-right: 126px; }
       .bar #omniToggle > svg,.bar #omniToggle::after { display:none; }
-      .query-actions { position:absolute; top:0; right:10px; height:100%; display:flex; align-items:center; }
+      .query-actions { position:absolute; z-index:4; top:0; right:10px; height:100%; display:flex; align-items:center; }
       .query-actions > :not([hidden]) { width:36px; height:36px; display:grid; place-items:center; color:var(--ink); cursor:pointer; background:none; border:0; padding:0; }
       .query-actions svg { width:20px; height:20px; }
       .query-actions #resetQuery { border-right:1px solid var(--rule); height:24px; margin-right:5px; }
@@ -3749,6 +3751,32 @@
         .entity .ent-tile .lab { font-size:10px; }
         .film small { display:none; }
       }
+      #editQuery:not([hidden]) { z-index:3; position:absolute; inset:2px 124px 2px 19px; width:calc(100% - 144px); font:16px Arial,sans-serif; border:0; padding:0; outline:none; color:var(--ink); background:var(--surface); }
+      #editQuery::-webkit-search-cancel-button { display:none; }
+      .omni.editing .query, .omni.editing .omni-preview { visibility:hidden; }
+      .omni.editing #omniToggle { pointer-events:none; }
+      .omni.editing:focus-within .search-box { border-color:var(--accent); }
+      #queryChoices:not([hidden]) ~ ul { display:none; }
+      #queryChoices [role=option], #queryChoices p { font:16px/22px Arial,sans-serif; cursor:pointer; padding:10px 18px; color:var(--ink); }
+      #queryChoices [aria-selected=true], #queryChoices [role=option]:hover { background:var(--soft); }
+      #queryChoices p { color:var(--muted); cursor:default; }
+      @media(max-width:640px){ #editQuery:not([hidden]){left:13px;width:calc(100% - 123px);} }
+      .media-strip { position:relative; }
+      .media-strip > button:not([hidden]) { position:absolute; top:55px; z-index:1; width:38px; height:38px; border-radius:50%; color:var(--ink); background:var(--surface); border:1px solid var(--rule); box-shadow:var(--e1); font:24px/1 Arial; cursor:pointer; }
+      .media-strip > button:first-child { left:-10px; }
+      .media-strip > button:last-child { right:-10px; }
+      .media-strip ul { scrollbar-width:none; scroll-padding-inline:0; }
+      .vid-t button { cursor:pointer; color:inherit; font:inherit; text-align:left; background:none; border:none; padding:0; }
+      .vid-t button:hover { text-decoration:underline; }
+      #photoViewer { margin:auto; width:min(740px,96vw); max-height:94dvh; padding:16px; border:0; border-radius:22px; color:var(--ink); background:var(--surface); box-shadow:var(--e4); }
+      #photoViewer::backdrop { background:#10111495; }
+      #photoViewer header, #photoViewer footer { display:flex; align-items:center; gap:8px; }
+      #photoViewer header span, #photoViewer h2 { margin-right:auto; }
+      #photoViewer img { display:block; width:100%; max-height:58dvh; object-fit:contain; margin:14px auto; background:var(--soft); border-radius:12px; }
+      #photoViewer button { height:38px; width:38px; flex:none; border:0; cursor:pointer; background:var(--soft); border-radius:50%; color:inherit; font:22px Arial; }
+      #photoViewer h2 { font:400 18px/24px var(--display); }
+      #photoViewer header span { font-size:14px; }
+      #photoViewer a { background:var(--accent); color:var(--bg); }
     </style>
   </head>
   <body>
@@ -3764,12 +3792,14 @@
             <span class="omni-preview" id="omniPreview" aria-hidden="true"></span>
             <span class="sr-only">Open quick menu</span>
           </button>
+          <input hidden type="search" id="editQuery" aria-label="Edit portfolio search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="queryChoices" aria-autocomplete="list" enterkeyhint="search" />
           <div class="query-actions">
             <button type="button" id="resetQuery" aria-label="Clear and start a new search" title="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
             <button type="button" id="talkQuery" aria-label="Search by voice" title="Search by voice" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
             <a href="#images" aria-label="Search portfolio images" title="Portfolio images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10V7a2 2 0 0 1 2-2h3l1-2h6l1 2h3a2 2 0 0 1 2 2v4M3 14v3a2 2 0 0 0 2 2h6"/><circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="2.6" fill="currentColor" stroke="none"/></svg></a>
           </div>
           <div class="omni-menu" id="omniMenu" role="menu" aria-label="Quick menu">
+            <div id="queryChoices" role="listbox" aria-label="Portfolio matches" hidden></div>
             <ul>
               <li class="omni-row"><a class="omni-link" role="menuitem" href="#work" data-fill="Shubham Rajwar published work"><span class="omni-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5" /><path d="M8 8h8M8 12h8M8 16h5" /></svg></span><span class="omni-text"><span class="omni-title"><b>S</b>hubham Rajwar | Published work, ranked by search performance</span><span class="omni-sep" aria-hidden="true"> - </span><span class="omni-url">srajwar.github.io/Portfolio/#work</span></span></a></li>
               <li class="omni-row"><a class="omni-link" role="menuitem" href="#experience" data-fill="Shubham Rajwar experience"><span class="omni-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="omni-text"><span class="omni-title">Shubham Rajwar <b>experience</b></span><span class="omni-sep" aria-hidden="true"> - </span><span class="omni-src">Search</span></span></a><button type="button" class="omni-x" aria-label="Remove this suggestion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></li>
@@ -4727,7 +4757,7 @@
 
           <section class="block" id="images" data-view="images" aria-labelledby="images-title" data-query="Shubham Rajwar work images">
             <h2 class="block-title" id="images-title">Images</h2>
-            <p class="stats-line" aria-live="polite">Screenshots of 12 live pages I wrote. Each one opens the published article.</p>
+            <p class="stats-line" aria-live="polite">Screenshots of 12 live pages I wrote. Preview a screenshot, then visit the published article.</p>
             <div class="image-filter" role="group" aria-label="Filter screenshots by publisher"></div>
             <ul class="img-grid"><li><a class="img-tile" href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener"><img src="images/work/snu-engineering-courses.webp" alt="Screenshot of 10 Best Engineering Courses for Future with Salary Insights" loading="lazy" width="560" height="350"><span class="img-site">Shiv Nadar University</span><span class="img-title">10 Best Engineering Courses for Future with Salary Insights</span></a></li><li><a class="img-tile" href="https://apollouniversity.edu.in/blog/top-entrance-exams-after-12th-science-in-india-2026-pcm-pcb/" target="_blank" rel="noopener"><img src="images/work/apollo-entrance-exams.webp" alt="Screenshot of Top Entrance Exams After 12th Science in India | PCM &amp; PCB" loading="lazy" width="560" height="350"><span class="img-site">The Apollo University</span><span class="img-title">Top Entrance Exams After 12th Science in India | PCM &amp; PCB</span></a></li><li><a class="img-tile" href="https://snu.edu.in/blogs/top-10-computer-courses-after-12th-for-a-high-paying-career/" target="_blank" rel="noopener"><img src="images/work/snu-computer-courses.webp" alt="Screenshot of Best Computer Courses After 12th for High-Paying Careers" loading="lazy" width="560" height="350"><span class="img-site">Shiv Nadar University</span><span class="img-title">Best Computer Courses After 12th for High-Paying Careers</span></a></li><li><a class="img-tile" href="https://www.msruas.ac.in/blog/bsc-nursing-course-details-duration-fees-entrance-exams" target="_blank" rel="noopener"><img src="images/work/ruas-bsc-nursing.webp" alt="Screenshot of B.Sc. Nursing Course Details: Eligibility, Fees &amp; Entrance Exams" loading="lazy" width="560" height="350"><span class="img-site">Ramaiah University of Applied Sciences</span><span class="img-title">B.Sc. Nursing Course Details: Eligibility, Fees &amp; Entrance Exams</span></a></li><li><a class="img-tile" href="https://www.msruas.ac.in/blog/hotel-management-course-after-12th-a-choice-that-takes-you-places" target="_blank" rel="noopener"><img src="images/work/ruas-hotel-management.webp" alt="Screenshot of Top 5 Hotel Management Courses After 12th" loading="lazy" width="560" height="350"><span class="img-site">Ramaiah University of Applied Sciences</span><span class="img-title">Top 5 Hotel Management Courses After 12th</span></a></li><li><a class="img-tile" href="https://snu.edu.in/blogs/no-net-heres-how-you-can-still-be-eligible-for-a-phd-in-india/" target="_blank" rel="noopener"><img src="images/work/snu-phd-without-net.webp" alt="Screenshot of PhD Eligibility in India Without NET: Criteria, Admission Routes &amp; FAQs" loading="lazy" width="560" height="350"><span class="img-site">Shiv Nadar University</span><span class="img-title">PhD Eligibility in India Without NET: Criteria, Admission Routes &amp; FAQs</span></a></li><li><a class="img-tile" href="https://nuv.ac.in/blogs/best-bca-colleges-in-gujarat-fees-placements-admission-process/" target="_blank" rel="noopener"><img src="images/work/nuv-bca-colleges-gujarat.webp" alt="Screenshot of Best BCA Colleges in Gujarat: Fees, Placements &amp; Admission Process" loading="lazy" width="560" height="350"><span class="img-site">Navrachana University</span><span class="img-title">Best BCA Colleges in Gujarat: Fees, Placements &amp; Admission Process</span></a></li><li><a class="img-tile" href="https://nuv.ac.in/blogs/b-tech-degree-in-civil-engineering-subjects-specialisations-careers/" target="_blank" rel="noopener"><img src="images/work/nuv-btech-civil.webp" alt="Screenshot of B.Tech Degree in Civil Engineering: Subjects, Specialisations &amp; Careers" loading="lazy" width="560" height="350"><span class="img-site">Navrachana University</span><span class="img-title">B.Tech Degree in Civil Engineering: Subjects, Specialisations &amp; Careers</span></a></li><li><a class="img-tile" href="https://www.bmu.edu.in/social/how-to-become-a-product-manager/" target="_blank" rel="noopener"><img src="images/work/bmu-product-manager.webp" alt="Screenshot of How to Become a Product Manager: A Complete Roadmap" loading="lazy" width="560" height="350"><span class="img-site">BML Munjal University</span><span class="img-title">How to Become a Product Manager: A Complete Roadmap</span></a></li><li><a class="img-tile" href="https://snu.edu.in/blogs/building-a-career-in-sustainability-what-to-study-and-where-to-begin/" target="_blank" rel="noopener"><img src="images/work/snu-career-sustainability.webp" alt="Screenshot of How to Build a Career in Sustainability: Roles, Skills and Courses" loading="lazy" width="560" height="350"><span class="img-site">Shiv Nadar University</span><span class="img-title">How to Build a Career in Sustainability: Roles, Skills and Courses</span></a></li><li><a class="img-tile" href="https://snu.edu.in/blogs/career-in-international-relations-how-to-build-one-year-by-year/" target="_blank" rel="noopener"><img src="images/work/snu-international-relations.webp" alt="Screenshot of Career in International Relations: A Year-by-Year Plan" loading="lazy" width="560" height="350"><span class="img-site">Shiv Nadar University</span><span class="img-title">Career in International Relations: A Year-by-Year Plan</span></a></li><li><a class="img-tile" href="https://www.bmu.edu.in/social/scope-of-iot-in-india/" target="_blank" rel="noopener"><img src="images/work/bmu-scope-of-iot.webp" alt="Screenshot of Scope of IoT in India: Careers, Salary and Future Growth" loading="lazy" width="560" height="350"><span class="img-site">BML Munjal University</span><span class="img-title">Scope of IoT in India: Careers, Salary and Future Growth</span></a></li></ul>
           </section>
@@ -5157,7 +5187,15 @@
           omni.classList.add("open");
           omniToggle.setAttribute("aria-expanded", "true");
         }
+        var editor = document.getElementById("editQuery");
+        var choices = document.getElementById("queryChoices");
         function closeOmni() {
+          editor.hidden = true;
+          editor.setAttribute("aria-expanded", "false");
+          editor.removeAttribute("aria-activedescendant");
+          choices.hidden = true;
+          omni.classList.remove("editing");
+          omniToggle.removeAttribute("tabindex");
           clearTimeout(closeTimer);
           omni.classList.remove("open", "previewing");
           omniToggle.setAttribute("aria-expanded", "false");
@@ -5180,8 +5218,7 @@
         omniToggle.addEventListener("mouseleave", stopBarTyping);
         omniToggle.addEventListener("click", function () {
           stopBarTyping();
-          if (!omni.classList.contains("open")) openOmni();
-          else closeOmni();
+          editSearch(false);
         });
         document.addEventListener("pointerdown", function (e) {
           if (!omni.contains(e.target)) closeOmni();
@@ -5224,9 +5261,10 @@
           x.addEventListener("click", function (e) {
             e.stopPropagation();
             var row = x.closest(".omni-row");
+            omniToggle.focus({preventScroll:true});
             var nextFocus = row.nextElementSibling && row.nextElementSibling.querySelector(".omni-link");
             row.classList.add("removing");
-            setTimeout(function () { row.remove(); if (nextFocus) nextFocus.focus({ preventScroll: true }); }, still ? 0 : 220);
+            setTimeout(function () { row.remove(); if (nextFocus && omni.classList.contains("open")) nextFocus.focus({ preventScroll: true }); }, still ? 0 : 220);
           });
         });
         document.getElementById("omniCopy").addEventListener("click", function () {
@@ -5240,6 +5278,7 @@
 
         // Typing helper: types text into an element, word-processor style
         function typeInto(el, text, speed, done) {
+          if (el === barQuery && !barSaved) el.dataset.query = text;
           if (el._timer) clearTimeout(el._timer);
           if (still) { el.textContent = text; if (done) done(); return; }
           var current = el.textContent;
@@ -5324,7 +5363,29 @@
         var views = document.querySelectorAll(".serp .block[data-view]");
         var VIEWS = ["work", "ai", "images", "performance", "questions", "experience", "skills", "tools"];
         var activeId = null;
-        var defaultQuery = barQuery.textContent;
+        var defaultQuery = document.getElementById("work").dataset.query;
+        var currentTerm = "", currentTag = "all";
+        function foldTerm(str) {
+          return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g," ").trim();
+        }
+        function matchesArticle(el, term) {
+          var words = foldTerm(term).split(" ").filter(function (w) { return w && !/^(shubham|rajwar|articles?|blogs?|about|for|the|and|in|of)$/.test(w); });
+          var hay = " " + foldTerm(el.querySelector("h3").textContent + " " + el.querySelector(".site strong").textContent + " " + el.dataset.tags);
+          return words.length > 0 && words.every(function (w) { return hay.indexOf(" " + w) >= 0; });
+        }
+        function hasArticles(term) {
+          return Array.prototype.some.call(results, function(r){return matchesArticle(r,term);});
+        }
+        function saveWork(push) {
+          var data = {serp:1, tag:currentTag, term:currentTerm, page:currentPage};
+          if (push) history.pushState(data,"","#work");
+          else history.replaceState(data,"","#work");
+        }
+        function restoreWork(state) {
+          var data = state || {};
+          applyFilter(data.tag || "all", data.term || defaultQuery, true);
+          if (!filterActive && data.page > 1) showPage(Math.min(data.page,pageCount),false);
+        }
         function route(id, scroll) {
           if (VIEWS.indexOf(id) === -1) id = "work";
           var fromContact = document.querySelector('.tabs a[data-section="contact"][aria-current="page"]');
@@ -5345,7 +5406,8 @@
             var selected = document.querySelector('#fchips [aria-pressed="true"]');
             if (selected && selected.dataset.q) q = selected.dataset.q;
           }
-          if (changed || fromContact) typeInto(barQuery, q, 28);
+          if (id === "work" && filterActive) q = currentTerm;
+          if (changed || fromContact || scroll) typeInto(barQuery, q, 28);
           if (scroll && changed) { loading(); skeleton(id); }
           if (scroll && !introGone) hideIntro(true);
           if (scroll) document.getElementById(id === "work" ? "results" : id).scrollIntoView({ behavior: still ? "auto" : "smooth" });
@@ -5399,6 +5461,12 @@
           var a = e.target.closest && e.target.closest('a[href^="#"]');
           if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
           var id = a.getAttribute("href").slice(1);
+          if (id === "top" && !a.closest(".bar .wordmark")) {
+            e.preventDefault();
+            window.scrollTo({top:0, behavior:still?"instant":"smooth"});
+            return;
+          }
+          if (id === "results") id = "work";
           if (VIEWS.indexOf(id) === -1) {
             var t = id && document.getElementById(id);
             if (!t || home.contains(t) || a.closest(".bar .wordmark")) return;
@@ -5407,11 +5475,23 @@
             return;
           }
           e.preventDefault();
-          if (location.hash !== "#" + id) history.pushState({ serp: 1 }, "", "#" + id);
+          if (id === "work") {
+            if (a.matches(".tabs a,.app,.omni-link") || home.contains(a)) {
+              applyFilter("all", defaultQuery, true);
+              saveWork(true);
+            } else if (location.hash !== "#work") saveWork(true);
+          } else if (location.hash !== "#" + id) history.pushState({serp:1},"","#" + id);
           route(id, true);
         });
         addEventListener("popstate", function (e) {
-          if (introGone && !(e.state && e.state.serp)) { restoreIntro(); return; }
+          closeOmni();
+          if (!location.hash && !(e.state && e.state.serp)) {
+            restoreIntro();
+            route("work",false);
+            return;
+          }
+          if (location.hash === "#work" || location.hash === "#results") restoreWork(e.state);
+          if (location.hash === "#results") { route("work",true); return; }
           if (location.hash === "#contact") { jumpTo("contact"); return; }
           if (hashView() || location.hash === "" ) route(hashView() || "work", true);
         });
@@ -5519,6 +5599,7 @@
         }
         function goTo(n) {
           showPage(n, true);
+          saveWork(true);
           work.scrollIntoView({ behavior: still ? "auto" : "smooth" });
         }
         pageBtns.forEach(function (b) {
@@ -5556,7 +5637,11 @@
             t.finished.finally(function () { quiet = false; named.forEach(function (r) { r.style.viewTransitionName = ""; }); });
           });
         });
-        function applyFilter(tag, q) {
+        function applyFilter(tag, q, silent) {
+          currentTag = tag;
+          currentTerm = q;
+          currentPage = 1;
+          if (!silent) saveWork(true);
           syncChips(tag);
           filterActive = tag !== "all";
           typeInto(barQuery, q, 28);
@@ -5569,7 +5654,7 @@
           }
           var shown = 0;
           results.forEach(function (r) {
-            var match = tag.indexOf("u:") === 0
+            var match = tag === "search" ? matchesArticle(r,q) : tag.indexOf("u:") === 0
               ? r.querySelector(".site strong").textContent.indexOf(tag.slice(2)) !== -1
               : r.dataset.tags.split(" ").indexOf(tag) !== -1;
             r.hidden = !match;
@@ -5584,6 +5669,7 @@
           if (!quiet) loading();
           note.hidden = false;
           note.innerHTML = 'Showing one kind of work from every page. <button type="button" id="clearFilter">Show all ' + TOTAL + ' results</button>';
+          if (tag === "search") note.firstChild.textContent = shown ? "Matching titles and publishers. " : "No matching articles. Try a title, subject or university. ";
           document.getElementById("clearFilter").addEventListener("click", function () {
             applyFilter("all", defaultQuery);
             related.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
@@ -5782,6 +5868,7 @@
           addEventListener("scroll", function () { close(false); }, { passive: true });
         })();
 
+        var editSearch;
         // Home search: empty box that opens into suggestions on hover, click or focus
         (function () {
           var hs = document.getElementById("hs");
@@ -5789,6 +5876,14 @@
           var clear = document.getElementById("hsClear");
           var dym = document.getElementById("hsDym");
           var opts = Array.prototype.slice.call(hs.querySelectorAll(".hs-opt"));
+          var searchRow = opts[1].cloneNode(true);
+          searchRow.id = "hs-articles";
+          searchRow.dataset.go = "search";
+          searchRow.dataset.terms = "";
+          searchRow.hidden = true;
+          searchRow.querySelector(".hs-hint").textContent = "Articles";
+          opts[0].parentNode.prepend(searchRow);
+          opts.unshift(searchRow);
           var active = -1;
           var lastPointer = "mouse";
           function visible() { return opts.filter(function (o) { return !o.hidden; }); }
@@ -5796,7 +5891,7 @@
             var v = visible();
             active = i;
             opts.forEach(function (o) { o.setAttribute("aria-selected", "false"); });
-            if (i >= 0 && v[i]) { v[i].setAttribute("aria-selected", "true"); input.setAttribute("aria-activedescendant", v[i].id); v[i].scrollIntoView({ block: "nearest" }); }
+            if (i >= 0 && v[i] && !home.hidden) { v[i].setAttribute("aria-selected", "true"); input.setAttribute("aria-activedescendant", v[i].id); v[i].scrollIntoView({ block: "nearest" }); }
             else input.removeAttribute("aria-activedescendant");
           }
           var narrow = matchMedia("(max-width: 640px)");
@@ -5820,6 +5915,9 @@
           opts.forEach(function (o) {
             (o.querySelector(".hs-label").textContent + " " + o.dataset.terms).toLowerCase().split(/\s+/).forEach(function (w) { if (w.length > 1) vocab[w] = 1; });
           });
+          results.forEach(function (r) {
+            foldTerm(r.querySelector("h3").textContent + " " + r.querySelector(".site strong").textContent).split(" ").forEach(function(w){ if (w.length > 3) vocab[w] = 1; });
+          });
           vocab = Object.keys(vocab);
           function dist(a, b) {
             var d = [], i, j;
@@ -5833,6 +5931,7 @@
           }
           function fixWord(w) {
             if (w.length < 3 || vocab.some(function (v) { return v.indexOf(w) === 0; })) return w;
+            if (/^enginer(?:ing)?$/.test(w)) return "engineering";
             var best = w, bd = 99;
             vocab.forEach(function (v) { var x = dist(w, v); if (x < bd) { bd = x; best = v; } });
             return bd <= (w.length < 5 ? 1 : 2) ? best : w;
@@ -5852,6 +5951,13 @@
           function apply(words) {
             var shown = 0;
             opts.forEach(function (o) {
+              if (o === searchRow) {
+                var term = words.join(" ");
+                searchRow.hidden = !term || /^(best blog|top performing|shubham rajwar best blog|technical writing|work experience|career history)$/i.test(term) || !hasArticles(term) || /^(work|seo|experience|skills|tools|images|performance|contact|questions|ai mode)$/i.test(term);
+                searchRow.querySelector(".hs-label").textContent = "Search for “" + term + "”";
+                if (!searchRow.hidden) shown++;
+                return;
+              }
               var label = o.querySelector(".hs-label");
               if (!label.dataset.text) label.dataset.text = label.textContent;
               var text = label.dataset.text;
@@ -5866,9 +5972,12 @@
           }
           function filter() {
             var q = input.value.trim().toLowerCase();
+            if (document.getElementById("hsRecurse")) dym.innerHTML = dymHTML;
             clear.hidden = !input.value;
+            document.getElementById("luckyBtn").title = q ? "Open the top match" : "Take a short break: play Patang Dash";
             var words = q.split(/\s+/).filter(Boolean);
             var fw = words.map(fixWord);
+            if (q && hasArticles(q)) fw = words;
             var changed = fw.some(function (w, i) { return w !== words[i]; });
             var shown = apply(changed ? fw : words);
             fixed = changed ? fw.join(" ") : "";
@@ -5885,7 +5994,7 @@
             return shown;
           }
           function go(id) {
-            var typed = input.value.trim();
+            var typed = id === "search" && fixed && hasArticles(fixed) ? fixed : input.value.trim();
             if (/\b(hire|hiring|recruit)/i.test(typed)) {
               close(); input.blur();
               document.getElementById("hireNote").hidden = false;
@@ -5897,7 +6006,17 @@
             }
             close();
             input.blur();
-            if (id === "contact") { jumpTo("contact"); return; }
+            if (id === "contact" || /\bresume\b|résumé|\bcv\b/i.test(typed)) { jumpTo("contact"); return; }
+            if (id === "search" || id === "work") {
+              var byTitle = id === "search";
+              applyFilter(byTitle ? "search" : "all", byTitle ? typed : defaultQuery, true);
+              saveWork(true);
+              route("work", true);
+              if (byTitle) work.scrollIntoView({block:"start",behavior:"instant"});
+              if (/best blog|top performing/i.test(typed)) document.getElementById("fs-title").scrollIntoView({block:"center",behavior:"instant"});
+              if (typed) typeInto(barQuery, typed, 28);
+              return;
+            }
             if (location.hash !== "#" + id) history.pushState({ serp: 1 }, "", "#" + id);
             route(id, true);
             if (typed) typeInto(barQuery, typed, 28);
@@ -5983,7 +6102,6 @@
             o.addEventListener("click", function () { go(o.dataset.go); });
           });
           document.getElementById("hsGo").addEventListener("click", function (e) {
-            if (!input.value.trim()) return;
             e.preventDefault();
             e.stopPropagation();
             submit();
@@ -5998,6 +6116,84 @@
             submit();
           });
 
+          // Reuse the same vocabulary, typo matching and article index in both bars.
+          var picked = -1, candidates = [];
+          function updateChoices() {
+            var term = editor.value.trim();
+            input.value = term;
+            filter();
+            picked = -1;
+            editor.removeAttribute("aria-activedescendant");
+            choices.replaceChildren();
+            candidates = term ? visible() : opts.filter(function(o){return !o.hidden && o !== searchRow;});
+            candidates.forEach(function(o,i) {
+              var row = document.createElement("div");
+              row.id = "edit-choice-" + i;
+              row.setAttribute("role","option");
+              row.setAttribute("aria-selected","false");
+              row.textContent = o.querySelector(".hs-label").textContent;
+              row.onmousedown = function(e){e.preventDefault();};
+              row.onclick = function(){ runChoice(i); };
+              choices.appendChild(row);
+            });
+            if (!candidates.length) {
+              var msg = document.createElement("p");
+              msg.textContent = "No suggestions. Press Enter to search all articles.";
+              choices.appendChild(msg);
+            }
+            choices.hidden = false;
+          }
+          function runChoice(i) {
+            var choice = candidates[i];
+            input.value = editor.value.trim();
+            closeOmni();
+            go(choice ? choice.dataset.go : input.value ? "search" : "work");
+          }
+          editSearch = function(empty) {
+            stopBarTyping();
+            openOmni();
+            omni.classList.add("editing");
+            omniToggle.tabIndex = -1;
+            editor.hidden = false;
+            editor.value = empty ? "" : barQuery.dataset.query || barQuery.textContent;
+            editor.setAttribute("aria-expanded","true");
+            editor.focus({preventScroll:true});
+            editor.select();
+            choices.hidden = true;
+            picked = -1;
+            if (empty) updateChoices();
+          };
+          editor.addEventListener("input",updateChoices);
+          editor.addEventListener("keydown",function(e){
+            if (e.isComposing) return;
+            if (e.key === "Enter") {
+              e.stopPropagation(); e.preventDefault();
+              if (choices.hidden) updateChoices();
+              runChoice(picked < 0 ? 0 : picked);
+            } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !choices.hidden) {
+              e.stopPropagation(); e.preventDefault();
+              if (!candidates.length) return;
+              var n = candidates.length;
+              picked = picked < 0 ? (e.key === "ArrowDown" ? 0 : n-1) : (picked+n+(e.key==="ArrowDown"?1:-1))%n;
+              Array.prototype.forEach.call(choices.children,function(row,i){ row.setAttribute("aria-selected",String(i===picked)); });
+              editor.setAttribute("aria-activedescendant",choices.children[picked].id);
+              choices.children[picked].scrollIntoView({block:"nearest"});
+            } else if (e.key === "Escape") {
+              e.stopPropagation(); e.preventDefault(); closeOmni(); omniToggle.focus({preventScroll:true});
+            }
+          });
+          // Keep the empty-query game. With a query, take the visitor to its top match.
+          document.getElementById("luckyBtn").addEventListener("click",function(e){
+            var term = input.value.trim();
+            if (!term) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            var match = Array.prototype.find.call(results,function(r){return matchesArticle(r,term);});
+            if (match && visible()[0] === searchRow) {
+              close();
+              match.querySelector("h3 a").click();
+            } else submit();
+          },true);
           // Voice search: say the search out loud (Chrome, Edge and Safari)
           var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
           var mic = document.getElementById("hsMic");
@@ -6134,7 +6330,13 @@
           document.querySelectorAll(".vid-frame").forEach(function (f) {
             var v = f.querySelector("video"), b = f.querySelector(".vid-play");
             v.controls = false; v.tabIndex = -1;
-            var title = f.parentNode.querySelector(".vid-t").textContent;
+            var titleEl = f.parentNode.querySelector(".vid-t");
+            var title = titleEl.textContent;
+            var titleButton = document.createElement("button");
+            titleButton.type = "button";
+            titleButton.textContent = title;
+            titleButton.onclick = function(){open(titleButton);};
+            titleEl.replaceChildren(titleButton);
             function open(trigger) {
               last = trigger instanceof HTMLElement ? trigger : b;
               bt.textContent = title;
@@ -6313,19 +6515,21 @@
           var input = document.getElementById("aiInput"), log = document.getElementById("aiLog");
           var API = /\.vercel\.app$/.test(location.hostname) ? "/api/ask" : "https://shubham-rajwar-portfolio.vercel.app/api/ask";
           var LOCAL = [
-            [/technical|tutorial|javatpoint|python|java|sql|saas|devops|crm/i, "Yes. He wrote 100+ tutorials on Python, Java, C/C++ and SQL as a Technical Writer at JavaTpoint, and writes B2B SaaS blogs for Headstart, an admissions CRM. There's a Technical writing résumé you can download from the About box."],
-            [/result|traffic|click|perform|best|numbers|impact/i, "His best piece, a Shiv Nadar University guide to the best engineering courses for the future, earned 59,900 Google clicks between January and July 2026. Across 178 pieces in that report he drove 247,000+ clicks. See the case study at the top of the Work tab."],
+            [/technical|tutorial|javatpoint|python|java|sql|saas|devops|crm/i, "Yes. He wrote 100+ tutorials on Python, Java, C/C++ and SQL as a Technical Writer at JavaTpoint, and writes B2B SaaS blogs for Headstart, an admissions CRM. There's a Technical writing résumé you can download under Contact."],
+            [/result|traffic|click|perform|best|numbers|impact/i, "His best piece, a Shiv Nadar University guide to the best engineering courses for the future, earned 59,900 Google clicks between January and July 2026. Across 178 pieces in that report he drove 247,000+ clicks. See the case study under All."],
             [/tool|software|ahrefs|stack|console|surfer/i, "He works with Ahrefs, Google Search Console, Surfer SEO, ChatGPT, Claude, Google AI Studio, NotebookLM, Grammarly, Canva, Figma, WordPress, Document360 and GitHub. The Tools tab groups them by what they do."],
             [/remote|hybrid|location|relocat|where|noida|delhi/i, "Yes. He's based in Noida and open to full-time roles in Delhi NCR, remote or hybrid."],
-            [/aeo|answer engine|geo|ai search|overview/i, "AEO means writing pages that AI answers can quote: a direct answer in the first two lines, question-style headings, short FAQ answers and sourced facts. He rewrites pages this way for university clients at GrowthTrack. The 'What is AEO?' video on the Work tab explains it in 37 seconds."],
+            [/aeo|answer engine|geo|ai search|overview/i, "AEO means writing pages that AI answers can quote: a direct answer in the first two lines, question-style headings, short FAQ answers and sourced facts. He rewrites pages this way for university clients at GrowthTrack. The 'What is AEO?' video under All explains it in 37 seconds."],
             [/experience|years|work history|job|growthtrack|role|current/i, "He has 4+ years in SEO, AEO and technical writing. Since September 2024 he's been a Content Writer and SEO Strategist at Growthtrack Info Tech, before that a freelance writer for D2C brands, and a Technical Writer at JavaTpoint from 2022 to 2024."],
-            [/resume|résumé|cv/i, "There are two: a Content & SEO résumé and a Technical writing résumé. Both download from the About box and the contact card."],
+            [/resume|résumé|cv/i, "There are two: a Content & SEO résumé and a Technical writing résumé. Both download under Contact."],
             [/salary|pay|ctc|notice|expect/i, "That isn't on the portfolio. Email him at shubhamrajwar05@gmail.com and he'll reply, usually within 24 hours."],
             [/contact|email|reach|hire|phone|linkedin/i, "Email shubhamrajwar05@gmail.com or message him on LinkedIn. He usually replies within 24 hours."],
             [/education|degree|bca|college|study/i, "He has a B.C.A. from G.L. Bajaj Institute of Management and Research (2023)."]
           ];
           function local(q) {
+            if (/resume|résumé|\bcv\b/i.test(q)) return "Both the Content & SEO and Technical writing résumés are available under Contact.";
             for (var i = 0; i < LOCAL.length; i++) if (LOCAL[i][0].test(q)) return LOCAL[i][1];
+            if (q !== previousQuestion && previousQuestion) return local(previousQuestion);
             return "I couldn't find that on the portfolio. Try the tabs above, or email shubhamrajwar05@gmail.com.";
           }
           function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -6362,18 +6566,32 @@
             });
           }
           var busy = false;
+          var previousQuestion = "";
           function ask(q) {
             q = (q || "").trim(); if (!q || busy) return;
             busy = true; input.value = "";
+            var follow = /^(and |what about |how about |tell me more|why\b|how so\b|which one|can you explain|when was that)|\b(that piece|that guide|those results|that role)\b/i.test(q);
+            var prompt = q;
+            if (follow && previousQuestion && q.length < 220) prompt = "Earlier question: " + previousQuestion.slice(0,250-q.length) + "\nFollow-up: " + q;
+            if (!follow || !previousQuestion) previousQuestion = q;
+            form.setAttribute("aria-busy","true");
+            form.querySelector("button").disabled = true;
+            document.querySelectorAll("#aiSugg button").forEach(function(b){b.disabled=true;});
             add("ai-q", esc(q));
             var a = add("ai-a wait", '<p class="k">✦ AI Mode</p><span class="dots">Thinking</span>');
             var ctrl = "AbortController" in window ? new AbortController() : null;
             var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
-            fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: q }), signal: ctrl ? ctrl.signal : undefined })
+            fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: prompt }), signal: ctrl ? ctrl.signal : undefined })
               .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
               .then(function (j) { if (!j.answer) throw 0; return typeOut(a, '<p class="k">✦ AI Mode</p>', j.answer, q); })
               .catch(function () { return typeOut(a, '<p class="k local">Quick answer from this page</p>', local(q), q); })
-              .then(function () { clearTimeout(timer); busy = false; });
+              .finally(function () {
+                clearTimeout(timer); busy = false;
+                form.setAttribute("aria-busy","false");
+                form.querySelector("button").disabled = false;
+                document.querySelectorAll("#aiSugg button").forEach(function(b){b.disabled=false;});
+                input.placeholder = "Ask a follow-up";
+              });
           }
           form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
           document.querySelectorAll("#aiSugg button").forEach(function (b) { b.addEventListener("click", function () { ask(b.textContent); }); });
@@ -6412,7 +6630,7 @@
           function render(kw, b, live) {
             out.innerHTML = "";
             var c = el("div", "brief-card");
-            c.appendChild(el("p", live ? "k" : "k local", live ? "✦ AI brief for \"" + kw + "\"" : "Template brief for \"" + kw + "\" (live AI runs on the main site)"));
+            c.appendChild(el("p", live ? "k" : "k local", live ? "✦ AI brief for \"" + kw + "\"" : "Template brief for \"" + kw + "\" (live AI unavailable)"));
             function sec(name) { c.appendChild(el("h4", null, name)); }
             sec("Search result preview"); c.appendChild(el("p", "b-title", b.title)); c.appendChild(el("p", "b-meta", b.meta));
             sec("Search intent"); c.appendChild(el("p", null, b.intent + (b.audience ? " " + b.audience : "")));
@@ -6703,7 +6921,7 @@
           field.focus({preventScroll:true});
           field.dispatchEvent(new Event("input", {bubbles:true}));
         }
-        document.getElementById("resetQuery").onclick = function (e) { e.stopPropagation(); newSearch(); };
+        document.getElementById("resetQuery").onclick = function (e) { e.stopPropagation(); editSearch(true); };
         var talk = document.getElementById("talkQuery");
         talk.hidden = document.getElementById("hsMic").hidden;
         talk.onclick = function (e) { e.stopPropagation(); newSearch(); document.getElementById("hsMic").click(); };
@@ -6780,6 +6998,7 @@
         }
 
         var startView = hashView();
+        if (startView === "work" && history.state && history.state.tag) restoreWork(history.state);
         route(startView || "work", false);
         if (location.hash === "#contact") requestAnimationFrame(function () { jumpTo("contact"); });
         else if (navType === "reload" && !startView) window.scrollTo(0, 0);
@@ -6867,6 +7086,11 @@
         });
       })();
     </script>
+    <dialog id="photoViewer" aria-labelledby="photoTitle">
+      <header><span></span><button aria-label="Previous screenshot">‹</button><button aria-label="Next screenshot">›</button><button aria-label="Close preview" autofocus>×</button></header>
+      <img alt="" />
+      <footer><h2 id="photoTitle" aria-live="polite"></h2><a class="button" target="_blank" rel="noopener">Visit ↗</a></footer>
+    </dialog>
     <dialog id="source-info" aria-labelledby="source-title">
       <h2 id="source-title">About this result</h2>
       <p></p>
@@ -6875,6 +7099,29 @@
     </dialog>
     <script>
       (function () {
+        document.querySelectorAll(".ts-row, .vid-row").forEach(function(track){
+          const holder = document.createElement("div");
+          holder.className = "media-strip";
+          track.before(holder);
+          const buttons = [-1,1].map(function(dir){
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = dir < 0 ? "‹" : "›";
+            button.setAttribute("aria-label", (dir < 0 ? "Previous " : "More ") + (track.matches(".vid-row") ? "videos" : "stories"));
+            button.onclick = function(){
+              track.scrollBy({left:dir*(track.children[1].offsetLeft-track.children[0].offsetLeft),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+            };
+            return button;
+          });
+          holder.append(buttons[0],track,buttons[1]);
+          function update(){
+            buttons[0].hidden = track.scrollLeft < 2;
+            buttons[1].hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+          }
+          track.addEventListener("scroll",update,{passive:true});
+          new ResizeObserver(update).observe(track);
+          update();
+        });
         const books = document.querySelector(".books ul");
         const [prev, next] = document.querySelectorAll(".books button");
         function edges() {
@@ -6913,6 +7160,35 @@
         info.onclick = function (e) { if (e.target === info) info.close(); };
 
         const tiles = Array.from(document.querySelectorAll("#images .img-grid li"));
+        const viewer = document.getElementById("photoViewer");
+        const [back, forward, dismiss] = viewer.querySelectorAll("button");
+        let current;
+        function previewTile(tile) {
+          current = tile;
+          const link = tile.querySelector("a"), img = tile.querySelector("img");
+          viewer.querySelector("img").src = img.src;
+          viewer.querySelector("img").alt = img.alt;
+          viewer.querySelector("a").href = link.href;
+          viewer.querySelector("h2").textContent = tile.querySelector(".img-title").textContent;
+          viewer.querySelector("span").textContent = tile.querySelector(".img-site").textContent;
+          back.hidden = forward.hidden = tiles.filter(t => !t.hidden).length < 2;
+          if (!viewer.open) viewer.showModal();
+        }
+        function browse(step){
+          const list = tiles.filter(t=>!t.hidden);
+          previewTile(list[(list.indexOf(current)+step+list.length)%list.length]);
+        }
+        tiles.forEach(tile=>tile.querySelector("a").addEventListener("click",function(e){
+          if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          previewTile(tile);
+        }));
+        back.onclick=()=>browse(-1);
+        forward.onclick=()=>browse(1);
+        dismiss.onclick=()=>viewer.close();
+        viewer.onclick=e=>{if(e.target===viewer)viewer.close();};
+        viewer.onkeydown=e=>{if(e.key==="ArrowLeft")browse(-1); if(e.key==="ArrowRight")browse(1);};
+        window.addEventListener("popstate",()=>{viewer.close();info.close();});
         const groups = tiles.map(li => li.querySelector(".img-site").textContent);
         const filters = document.querySelector(".image-filter");
         const summary = document.querySelector("#images .stats-line");
