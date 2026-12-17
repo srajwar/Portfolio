@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Annotated sample: the guide behind 59,900 clicks | Shubham Rajwar | Version 2</title>
+    <meta name="description" content="Excerpts from my Shiv Nadar University guide to engineering courses, with margin notes on the SEO and AEO choices on the page." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://shubham-rajwar-portfolio.vercel.app/sample.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23202124'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23ffe45c'%3ESR%3C/text%3E%3C/svg%3E" />
+    <script>
+      try { var t = localStorage.getItem("v2-theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    </script>
+    <style>
+      :root {
+        --bg: #fff; --soft: #f1f3f4; --ink: #202124; --text: #3c4043; --muted: #5f6368; --rule: #dadce0;
+        --accent: #0b57d0; --on-accent: #fff; --red: #d93025; --green: #188038; --mark: #ffe45c;
+        --e1: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+        --e2: 0 1px 2px rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
+        --display: "Google Sans", Arial, sans-serif;
+        --sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] { --bg: #1f1f1f; --soft: #303134; --ink: #e8eaed; --text: #bdc1c6; --muted: #9aa0a6; --rule: #3c4043; --accent: #8ab4f8; --on-accent: #062e6f; --red: #f28b82; --green: #81c995; color-scheme: dark; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) { --bg: #1f1f1f; --soft: #303134; --ink: #e8eaed; --text: #bdc1c6; --muted: #9aa0a6; --rule: #3c4043; --accent: #8ab4f8; --on-accent: #062e6f; --red: #f28b82; --green: #81c995; color-scheme: dark; }
+      }
+            * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.7 var(--sans); }
+      a { color: var(--accent); }
+      .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem clamp(1rem, 4vw, 2rem); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
+      .top a.home { font: 700 1.125rem/1 var(--display); color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+      .top a.home span { background: linear-gradient(transparent 62%, var(--mark) 62%); }
+      .toggle { font: 500 0.875rem/1 var(--display); height: 40px; padding: 0 1.1rem; border-radius: 999px; border: 0; cursor: pointer; background: var(--accent); color: var(--on-accent); box-shadow: var(--e1); }
+      :root[data-theme="dark"] .toggle { color: #202124; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .toggle { color: #202124; } }
+      main { max-width: 1040px; margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 1.5rem) 4rem; }
+      .intro { max-width: 680px; }
+      .kicker { font: 500 0.8125rem/1.3 var(--display); color: var(--muted); margin: 0 0 0.5rem; }
+      h1 { font: 400 clamp(1.75rem, 5vw, 2.5rem)/1.2 var(--display); color: var(--ink); letter-spacing: -0.015em; margin: 0 0 0.75rem; }
+      .dek { font-size: 1.125rem; color: var(--muted); margin: 0 0 1.25rem; }
+      .facts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2rem; padding: 0; list-style: none; font: 400 0.875rem/1.3 var(--display); }
+      .facts li { background: var(--soft); border-radius: 8px; padding: 0.45rem 0.75rem; color: var(--text); }
+      .facts b { color: var(--ink); font-weight: 700; }
+      .row { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.75rem; align-items: start; margin-bottom: 1.25rem; }
+      .doc { background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 1.1rem 1.3rem; box-shadow: var(--e1); }
+      .note { position: relative; border-left: 3px solid var(--mark); background: color-mix(in srgb, var(--mark) 16%, var(--bg)); border-radius: 0 10px 10px 0; padding: 0.7rem 0.9rem; font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+      .note b { display: block; font: 700 0.8125rem/1.3 var(--display); margin-bottom: 0.2rem; }
+      .note .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 700 0.6875rem/1 var(--display); margin-right: 0.4rem; vertical-align: 1px; }
+      .notes-off .note { display: none; }
+      .notes-off .row { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+      .hx { display: flex; gap: 0.6rem; align-items: baseline; color: var(--ink); margin: 0 0 0.5rem; font-family: var(--display); }
+      .hx.h1 { font-size: 1.5rem; line-height: 1.25; }
+      .hx.h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 500; }
+      .hx.h3 { font-size: 1.05rem; font-weight: 500; }
+      .tag { flex: none; font: 700 0.625rem/1 var(--sans); letter-spacing: 0.04em; color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 3px 4px; transform: translateY(-2px); }
+      .doc p { margin: 0 0 0.75rem; }
+      .doc p:last-child, .doc ul:last-child { margin-bottom: 0; }
+      .doc ul { padding-left: 1.2rem; margin: 0 0 0.75rem; }
+      .doc li { margin: 0 0 0.25rem; }
+      .doc table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 0.25rem 0 0.5rem; }
+      .doc th, .doc td { border: 1px solid var(--rule); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+      .doc th { background: var(--soft); color: var(--ink); font-weight: 700; }
+      .gap { text-align: center; color: var(--muted); font-size: 0.8125rem; margin: 0.5rem 0 0; }
+      .end { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--muted); max-width: 720px; }
+      @media (max-width: 820px) {
+        .row { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+        .doc table { font-size: 0.8125rem; }
+      }
+      .top { background: var(--bg); gap: 20px; padding-block: 13px; }
+      .top .return-query { display: flex; align-items: center; justify-content: space-between; flex: 1; min-width: 0; max-width: 650px; margin-right: auto; font: 16px/22px Arial,sans-serif; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 30px; padding: 11px 19px; box-shadow: 0 2px 5px #20212420; }
+      .return-query:hover { box-shadow: var(--e1); }
+      .return-query span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      .return-query svg { width: 21px; height: 21px; flex: none; color: var(--accent); margin-left: 12px; }
+      .top button { box-shadow: none; }
+      main { padding-top: 22px; }
+      .trail { font: 14px/22px Arial,sans-serif; color: var(--muted); margin-bottom: 24px; }
+      .trail a { color: var(--accent); text-decoration: none; margin-inline: 4px; }
+      .trail a:first-child { margin-left: 0; }
+      .trail a:hover { text-decoration: underline; }
+      main h1 { font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
+      main .note { border-radius: 16px; box-shadow: none; }
+      @media (max-width: 740px) {
+        .top { gap: 8px; padding: 10px 12px; }
+        .top .return-query { display: none; }
+        .top a.home { font-size: 16px; }
+        .top button { font-size: 13px; padding-inline: 12px; }
+        .trail { font-size: 13px; margin-bottom: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a class="home" href="./">Shubham <span>Rajwar</span></a>
+      <a class="return-query" href="./#work" aria-label="Return to published work"><span>Shubham Rajwar engineering guide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a>
+      <button type="button" class="toggle" id="toggleNotes" aria-pressed="true">Hide my notes</button>
+    </header>
+    <main id="main">
+      <nav class="trail" aria-label="Breadcrumb"><a href="./">Portfolio</a> › <a href="./#work">Work</a> › Annotated sample</nav>
+      <div class="intro">
+        <p class="kicker">Annotated sample · Shiv Nadar University</p>
+        <h1>The guide behind 59,900 clicks, with my notes</h1>
+        <p class="dek">Short excerpts from my guide to the best engineering courses for the future, as published on Shiv Nadar University's blog. The yellow notes point out the SEO and AEO choices you can see on the page.</p>
+        <ul class="facts">
+          <li><b>59,900</b> Google clicks</li>
+          <li>about <b>49,800</b> organic visits</li>
+          <li>Search Console, Aug 2025 to Jul 2026</li>
+        </ul>
+      </div>
+
+      <div class="row">
+        <div class="doc">
+          <p class="hx h1"><span class="tag">H1</span>10 Best Engineering Courses for Future Careers in 2030 &amp; Beyond</p>
+        </div>
+        <aside class="note"><b><span class="n">1</span>Keyword first, then the promise</b>The phrase students search, "engineering courses for future", leads the title. "2030 &amp; Beyond" tells them the list looks ahead.</aside>
+      </div>
+
+      <div class="row">
+        <div class="doc">
+          <p>Don't know how to determine the right course for a successful career? No worry, this guide explores the most promising engineering courses that combine strong job prospects with competitive salaries.</p>
+        </div>
+        <aside class="note"><b><span class="n">2</span>Name the worry, then the payoff</b>The intro speaks to the reader's real question and says what the guide covers: job prospects and salaries. Then it gets out of the way.</aside>
+      </div>
+
+      <div class="row">
+        <div class="doc">
+          <p class="hx h2"><span class="tag">H2</span>Top Engineering Courses: A Quick Comparison</p>
+          <table>
+            <thead><tr><th>Engineering Branch</th><th>Job Roles</th><th>Top Recruiters</th></tr></thead>
+            <tbody>
+              <tr><td>Computer Science Engineering</td><td>Software Developer, Full Stack Developer, DevOps Engineer</td><td>Google, Microsoft, Amazon, TCS</td></tr>
+              <tr><td>Artificial Intelligence &amp; ML</td><td>Machine Learning Engineer, Data Scientist, NLP Engineer</td><td>Google, IBM, Intel, NVIDIA</td></tr>
+            </tbody>
+          </table>
+          <p class="gap">8 more rows in the full table</p>
+        </div>
+        <aside class="note"><b><span class="n">3</span>The whole answer in one screen</b>A comparison table comes before any long section. Readers who only want the list get it at once, and a clean table is easy for search engines and AI answers to read.</aside>
+      </div>
+
+      <div class="row">
+        <div class="doc">
+          <p class="hx h2"><span class="tag">H2</span>10 Best Engineering Courses for Future with High Salary</p>
+          <p class="hx h3"><span class="tag">H3</span>1. Computer Science Engineering</p>
+          <p>Computer Science Engineering remains the most sought-after branch for students seeking strong career prospects.</p>
+          <ul>
+            <li><b>Entry Level:</b> ₹4 to 8 LPA</li>
+            <li><b>Mid Level:</b> ₹12 to 25 LPA</li>
+            <li><b>High Level:</b> ₹35 to 60+ LPA</li>
+          </ul>
+          <p class="gap">Courses 2 to 10 follow the same pattern</p>
+        </div>
+        <aside class="note"><b><span class="n">4</span>One pattern, ten times</b>Every course gets a numbered H3, a short reason it matters and the same three salary bands. The same shape makes the ten easy to compare and easy to skim.</aside>
+      </div>
+
+      <div class="row">
+        <div class="doc">
+          <p class="hx h2"><span class="tag">H2</span>Is B.Tech. Worth It in 2026?</p>
+          <p><b>B.Tech. remains worthwhile when:</b></p>
+          <ul>
+            <li>You choose an in-demand branch aligned with market needs</li>
+            <li>You complete internships and build practical project experience</li>
+            <li>You attend a recognized institution with decent placement support</li>
+          </ul>
+        </div>
+        <aside class="note"><b><span class="n">5</span>A real question as a heading</b>Students ask this one word for word, so it becomes the H2, and the answer starts right under it as a checklist.</aside>
+      </div>
+
+      <div class="row">
+        <div class="doc">
+          <p>Experience Engineering Education with a Career-First Focus at Shiv Nadar University (Institution of Eminence)</p>
+          <p>At Shiv Nadar University, engineering education goes beyond textbooks and classrooms.</p>
+        </div>
+        <aside class="note"><b><span class="n">6</span>Help first, then the university</b>The university comes in near the end, once the reader has what they came for. By then it reads as a next step, not an ad.</aside>
+      </div>
+
+      <div class="row">
+        <div class="doc">
+          <p class="hx h2"><span class="tag">H2</span>FAQs</p>
+          <p class="hx h3"><span class="tag">H3</span>Which branch is best for placement?</p>
+          <p>CSE gets the most placement opportunities in most colleges. IT and AI branches come next, followed by ECE if the college has good industry connections.</p>
+        </div>
+        <aside class="note"><b><span class="n">7</span>Answers short enough to quote</b>Each FAQ is phrased the way people search and answered in one or two sentences, short enough for an AI answer or a featured snippet to use whole.</aside>
+      </div>
+
+      <p class="end">Excerpts are shortened and lightly reformatted. <a href="https://snu.edu.in/blogs/10-best-engineering-courses-for-future-careers-in-2030-beyond/" target="_blank" rel="noopener">Read the full guide on snu.edu.in</a>, <a href="./#performance">see how my pages perform</a> or <a href="mailto:shubhamrajwar05@gmail.com">email me</a>.</p>
+    </main>
+    <script>
+      (function () {
+        var btn = document.getElementById("toggleNotes"), main = document.getElementById("main");
+        btn.addEventListener("click", function () {
+          var on = btn.getAttribute("aria-pressed") !== "true";
+          btn.setAttribute("aria-pressed", String(on));
+          btn.textContent = on ? "Hide my notes" : "Show my notes";
+          main.classList.toggle("notes-off", !on);
+        });
+      })();
+    </script>
+  </body>
+</html>
