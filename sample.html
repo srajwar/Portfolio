@@ -70,14 +70,36 @@
         .row { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
         .doc table { font-size: 0.8125rem; }
       }
+      .top { background: var(--bg); gap: 20px; padding-block: 13px; }
+      .top .return-query { display: flex; align-items: center; justify-content: space-between; flex: 1; min-width: 0; max-width: 650px; margin-right: auto; font: 16px/22px Arial,sans-serif; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 30px; padding: 11px 19px; box-shadow: 0 2px 5px #20212420; }
+      .return-query:hover { box-shadow: var(--e1); }
+      .return-query span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      .return-query svg { width: 21px; height: 21px; flex: none; color: var(--accent); margin-left: 12px; }
+      .top button { box-shadow: none; }
+      main { padding-top: 22px; }
+      .trail { font: 14px/22px Arial,sans-serif; color: var(--muted); margin-bottom: 24px; }
+      .trail a { color: var(--accent); text-decoration: none; margin-inline: 4px; }
+      .trail a:first-child { margin-left: 0; }
+      .trail a:hover { text-decoration: underline; }
+      main h1 { font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
+      main .note { border-radius: 16px; box-shadow: none; }
+      @media (max-width: 740px) {
+        .top { gap: 8px; padding: 10px 12px; }
+        .top .return-query { display: none; }
+        .top a.home { font-size: 16px; }
+        .top button { font-size: 13px; padding-inline: 12px; }
+        .trail { font-size: 13px; margin-bottom: 16px; }
+      }
     </style>
   </head>
   <body>
     <header class="top">
       <a class="home" href="./">Shubham <span>Rajwar</span></a>
+      <a class="return-query" href="./#work" aria-label="Return to published work"><span>Shubham Rajwar engineering guide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a>
       <button type="button" class="toggle" id="toggleNotes" aria-pressed="true">Hide my notes</button>
     </header>
     <main id="main">
+      <nav class="trail" aria-label="Breadcrumb"><a href="./">Portfolio</a> › <a href="./#work">Work</a> › Annotated sample</nav>
       <div class="intro">
         <p class="kicker">Annotated sample · Shiv Nadar University</p>
         <h1>The guide behind 59,900 clicks, with my notes</h1>
