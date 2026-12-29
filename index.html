@@ -73,7 +73,7 @@
       "isPartOf": {
         "@id": "https://srajwar.github.io/Portfolio/#website"
       },
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-29",
       "mainEntity": {
         "@id": "https://srajwar.github.io/Portfolio/#person"
       }
@@ -118,7 +118,8 @@
       ],
       "sameAs": [
         "https://www.linkedin.com/in/shubham-rajwar-bb8621215/",
-        "https://github.com/srajwar"
+        "https://github.com/srajwar",
+        "https://medium.com/@shubhamrajwar05"
       ],
       "knowsAbout": [
         "Search engine optimisation",
@@ -128,6 +129,19 @@
         "Technical writing",
         "B2B SaaS content",
         "Higher education marketing"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://pehleresearch.vercel.app/#organization",
+      "name": "Pehle Research",
+      "url": "https://pehleresearch.vercel.app/",
+      "description": "A free education website and YouTube channel for students in India, covering courses, entrance exams, fees and careers.",
+      "founder": {
+        "@id": "https://srajwar.github.io/Portfolio/#person"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@pehleresearch"
       ]
     },
     {
@@ -1001,6 +1015,26 @@
       .ts-site { font-size: 0.75rem; color: var(--muted); }
       .ts-title { color: var(--link); font-size: 1rem; line-height: 1.35; }
       .ts-date { font-size: 0.75rem; color: var(--muted); margin-top: auto; }
+      /* Projects: Pehle Research and Medium */
+      .pj-head { display: flex; align-items: center; gap: 14px; margin: 20px 0 10px; }
+      .pj-next { margin-top: 38px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .pj-head img, .pj-m { flex: none; width: 52px; height: 52px; border-radius: 50%; }
+      .pj-m { display: grid; place-items: center; background: #191919; color: #fff; font: 700 26px/1 Georgia, serif; border: 1px solid var(--rule); }
+      .pj-head h3 { font: 400 20px/26px var(--display); color: var(--ink); }
+      .pj-sub { font-size: 14px; line-height: 20px; color: var(--muted); }
+      .pj-text { max-width: 68ch; font: 16px/25px Arial, sans-serif; }
+      .pj-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
+      .pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+      .pj-grid li { min-width: 0; }
+      .pj-grid .ts-card img { aspect-ratio: 16 / 9; object-position: center; background: var(--soft); }
+      @media (max-width: 640px) {
+        .pj-grid { gap: 12px; }
+        .pj-grid .ts-card { display: grid; grid-template-columns: 124px minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 2px 0; padding: 0; }
+        .pj-grid .ts-card img { grid-row: 1 / -1; height: 100%; min-height: 104px; aspect-ratio: auto; }
+        .pj-grid .ts-site { padding-top: 10px; }
+        .pj-grid .ts-title { font-size: 15px; }
+        .pj-grid .ts-date { padding-bottom: 10px; }
+      }
       /* Videos result */
       .vids { margin: 0 0 1.8rem; }
       .vid-ic { width: 18px; height: 18px; border-radius: 4px; background: #ea4335; clip-path: polygon(25% 15%, 85% 50%, 25% 85%); }
@@ -3622,9 +3656,9 @@
       .serp .sk-card h4 { font: 500 16px/22px var(--display); }
       .serp .sk-nav { background: var(--surface); border: 1px solid var(--rule-soft); box-shadow: var(--e1); }
       /* Dedicated result surfaces */
-      .js .serp:is([data-active="images"],[data-active="performance"],[data-active="ai"]) > div { grid-column: 1 / -1; }
-      .js .serp:is([data-active="images"],[data-active="performance"],[data-active="ai"]) > :is(aside,.entity) { display: none; }
-      .js .serp:is([data-active="images"],[data-active="performance"],[data-active="ai"]) #contact { max-width: 760px; margin-inline: auto; }
+      .js .serp:is([data-active="images"],[data-active="performance"],[data-active="projects"],[data-active="ai"]) > div { grid-column: 1 / -1; }
+      .js .serp:is([data-active="images"],[data-active="performance"],[data-active="projects"],[data-active="ai"]) > :is(aside,.entity) { display: none; }
+      .js .serp:is([data-active="images"],[data-active="performance"],[data-active="projects"],[data-active="ai"]) #contact { max-width: 760px; margin-inline: auto; }
       .js .serp[data-active="images"] { padding-inline: clamp(16px,3vw,40px); }
       .image-filter { display: flex; gap: 8px; overflow-x: auto; padding: 4px 3px 12px; scrollbar-width: thin; }
       #images .img-grid { grid-template-columns: repeat(auto-fill,minmax(min(225px,100%),1fr)); gap: 22px 14px; margin-top: 8px; }
@@ -3770,7 +3804,7 @@
           <div class="apps" id="apps">
             <button type="button" class="apps-btn" id="appsBtn" aria-expanded="false" aria-controls="appsPanel" aria-label="Shortcuts"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></button>
             <div class="apps-panel" id="appsPanel" hidden>
-              <ul class="apps-grid"><li><a class="app" href="#work"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a5fd6" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Work</a></li><li><a class="app" href="#experience"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#188038" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>Experience</a></li><li><a class="app" href="#skills"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e37400" stroke-width="1.8"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Skills</a></li><li><a class="app" href="#tools"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3l3.2 3.2 5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>Tools</a></li><li><a class="app" href="#questions"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#a142f4" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17.2v.1"/></svg></span>Questions</a></li><li><a class="app" href="#contact"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#d93025" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></span>Contact</a></li><li><a class="app" href="mailto:shubhamrajwar05@gmail.com"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a5fd6" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>Email</a></li><li><a class="app" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M6.5 9.5h2.4V18H6.5zM7.7 5.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM10.6 9.5h2.3v1.2c.4-.7 1.3-1.4 2.6-1.4 2.5 0 3 1.6 3 3.8V18H16v-4.3c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V18h-2.4z"/></svg></span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li><li><button type="button" class="app" id="appCopy"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span id="appCopyText">Copy email</span></button></li><li><button type="button" class="app" id="appTheme"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span><span id="appThemeText">Dark theme</span></button></li></ul>
+              <ul class="apps-grid"><li><a class="app" href="#work"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a5fd6" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Work</a></li><li><a class="app" href="#experience"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#188038" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>Experience</a></li><li><a class="app" href="#skills"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e37400" stroke-width="1.8"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Skills</a></li><li><a class="app" href="#tools"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3l3.2 3.2 5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>Tools</a></li><li><a class="app" href="#projects"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#d93025" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>Projects</a></li><li><a class="app" href="#questions"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#a142f4" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17.2v.1"/></svg></span>Questions</a></li><li><a class="app" href="#contact"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#d93025" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></span>Contact</a></li><li><a class="app" href="mailto:shubhamrajwar05@gmail.com"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a5fd6" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>Email</a></li><li><a class="app" href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M6.5 9.5h2.4V18H6.5zM7.7 5.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM10.6 9.5h2.3v1.2c.4-.7 1.3-1.4 2.6-1.4 2.5 0 3 1.6 3 3.8V18H16v-4.3c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V18h-2.4z"/></svg></span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li><li><button type="button" class="app" id="appCopy"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span id="appCopyText">Copy email</span></button></li><li><button type="button" class="app" id="appTheme"><span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span><span id="appThemeText">Dark theme</span></button></li></ul>
               <div class="acc" role="group" aria-labelledby="accT"><p class="acc-t" id="accT">Accent colour</p><div class="acc-row"><button type="button" class="acc-sw" data-accent="blue" aria-pressed="true" aria-label="Blue" style="--sw:#0b57d0"></button><button type="button" class="acc-sw" data-accent="green" aria-pressed="false" aria-label="Green" style="--sw:#188038"></button><button type="button" class="acc-sw" data-accent="purple" aria-pressed="false" aria-label="Purple" style="--sw:#8430ce"></button><button type="button" class="acc-sw" data-accent="saffron" aria-pressed="false" aria-label="Saffron" style="--sw:#f08a24"></button></div></div>
             </div>
           </div>
@@ -3782,6 +3816,7 @@
         <a href="#work" data-section="work" title="All published work">All</a>
         <a href="#images" data-section="images">Images</a>
         <a href="#performance" data-section="performance">Performance</a>
+        <a href="#projects" data-section="projects">Projects</a>
         <a href="#questions" data-section="questions">Questions</a>
         <a href="#experience" data-section="experience">Experience</a>
         <a href="#skills" data-section="skills">Skills</a>
@@ -3836,10 +3871,10 @@
             </div>
             <div class="hs-drop">
               <p class="hs-fix" id="hsFix" hidden>Did you mean:<a href="#work" id="hsFixLink"></a></p>
-              <ul class="hs-list" id="hsList" role="listbox" aria-label="Suggestions"><li class="hs-opt" role="option" id="hs-o0" aria-selected="false" data-go="work" data-terms="everything about shubham rajwar all about overview home portfolio"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">everything about Shubham</span><span class="hs-hint">66 samples · 42 live</span></li><li class="hs-opt" role="option" id="hs-o1" aria-selected="false" data-go="work" data-terms="work works writing blogs articles portfolio published seo results"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">work</span><span class="hs-hint">Published blogs</span></li><li class="hs-opt" role="option" id="hs-o2" aria-selected="false" data-go="questions" data-terms="questions faq people also ask hiring"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">questions</span><span class="hs-hint">People also ask</span></li><li class="hs-opt" role="option" id="hs-o3" aria-selected="false" data-go="experience" data-terms="experience jobs resume cv career growthtrack javatpoint timeline"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">experience</span><span class="hs-hint">Since Dec 2022</span></li><li class="hs-opt" role="option" id="hs-o4" aria-selected="false" data-go="skills" data-terms="skills process aeo geo strategy abilities"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">skills</span><span class="hs-hint">How he works</span></li><li class="hs-opt" role="option" id="hs-o5" aria-selected="false" data-go="tools" data-terms="tools software ahrefs search console stack apps"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">tools</span><span class="hs-hint">15 tools</span></li><li class="hs-opt" role="option" id="hs-o7" aria-selected="false" data-go="images" data-terms="images pictures screenshots photos visuals"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">images</span><span class="hs-hint">12 screenshots</span></li><li class="hs-opt" role="option" id="hs-o8" aria-selected="false" data-go="performance" data-terms="performance search console clicks traffic results numbers analytics"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">performance</span><span class="hs-hint">247,000+ clicks</span></li><li class="hs-opt" role="option" id="hs-o6" aria-selected="false" data-go="contact" data-terms="contact email hire linkedin reach message"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">contact</span><span class="hs-hint">Email or LinkedIn</span></li><li class="hs-opt" role="option" id="hs-t0" aria-selected="false" data-typed data-go="work" data-terms="shubham rajwar best blog top performing piece results clicks traffic"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">Shubham Rajwar best blog</span><span class="hs-hint">59,900 clicks</span></li><li class="hs-opt" role="option" id="hs-t1" aria-selected="false" data-typed data-go="ai" data-terms="ask ai mode chat question gemini"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">ask AI Mode about Shubham</span><span class="hs-hint">AI Mode</span></li><li class="hs-opt" role="option" id="hs-t2" aria-selected="false" data-typed data-go="experience" data-terms="shubham rajwar resume cv download"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">Shubham Rajwar résumé</span><span class="hs-hint">Since Dec 2022</span></li><li class="hs-opt" role="option" id="hs-t3" aria-selected="false" data-typed data-go="skills" data-terms="shubham rajwar aeo geo answer engine writing ai search"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">Shubham Rajwar AEO writing</span><span class="hs-hint">How he works</span></li><li class="hs-opt" role="option" id="hs-t4" aria-selected="false" data-typed data-go="experience" data-terms="shubham rajwar technical writing javatpoint tutorials python java sql"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">Shubham Rajwar technical writing</span><span class="hs-hint">100+ tutorials</span></li><li class="hs-opt" role="option" id="hs-t5" aria-selected="false" data-typed data-go="images" data-terms="shubham rajwar university blogs screenshots snu ramaiah apollo"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">Shubham Rajwar university blogs</span><span class="hs-hint">12 screenshots</span></li></ul>
+              <ul class="hs-list" id="hsList" role="listbox" aria-label="Suggestions"><li class="hs-opt" role="option" id="hs-o0" aria-selected="false" data-go="work" data-terms="everything about shubham rajwar all about overview home portfolio"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">everything about Shubham</span><span class="hs-hint">66 samples · 42 live</span></li><li class="hs-opt" role="option" id="hs-o1" aria-selected="false" data-go="work" data-terms="work works writing blogs articles portfolio published seo results"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">work</span><span class="hs-hint">Published blogs</span></li><li class="hs-opt" role="option" id="hs-o2" aria-selected="false" data-go="questions" data-terms="questions faq people also ask hiring"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">questions</span><span class="hs-hint">People also ask</span></li><li class="hs-opt" role="option" id="hs-o3" aria-selected="false" data-go="experience" data-terms="experience jobs resume cv career growthtrack javatpoint timeline"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">experience</span><span class="hs-hint">Since Dec 2022</span></li><li class="hs-opt" role="option" id="hs-o4" aria-selected="false" data-go="skills" data-terms="skills process aeo geo strategy abilities"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">skills</span><span class="hs-hint">How he works</span></li><li class="hs-opt" role="option" id="hs-o5" aria-selected="false" data-go="tools" data-terms="tools software ahrefs search console stack apps"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">tools</span><span class="hs-hint">15 tools</span></li><li class="hs-opt" role="option" id="hs-o9" aria-selected="false" data-go="projects" data-terms="projects side project pehle research youtube channel medium articles essays videos"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">projects</span><span class="hs-hint">Pehle Research, Medium</span></li><li class="hs-opt" role="option" id="hs-o7" aria-selected="false" data-go="images" data-terms="images pictures screenshots photos visuals"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">images</span><span class="hs-hint">12 screenshots</span></li><li class="hs-opt" role="option" id="hs-o8" aria-selected="false" data-go="performance" data-terms="performance search console clicks traffic results numbers analytics"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">performance</span><span class="hs-hint">247,000+ clicks</span></li><li class="hs-opt" role="option" id="hs-o6" aria-selected="false" data-go="contact" data-terms="contact email hire linkedin reach message"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg></span><span class="hs-label">contact</span><span class="hs-hint">Email or LinkedIn</span></li><li class="hs-opt" role="option" id="hs-t0" aria-selected="false" data-typed data-go="work" data-terms="shubham rajwar best blog top performing piece results clicks traffic"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">Shubham Rajwar best blog</span><span class="hs-hint">59,900 clicks</span></li><li class="hs-opt" role="option" id="hs-t1" aria-selected="false" data-typed data-go="ai" data-terms="ask ai mode chat question gemini"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">ask AI Mode about Shubham</span><span class="hs-hint">AI Mode</span></li><li class="hs-opt" role="option" id="hs-t2" aria-selected="false" data-typed data-go="experience" data-terms="shubham rajwar resume cv download"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">Shubham Rajwar résumé</span><span class="hs-hint">Since Dec 2022</span></li><li class="hs-opt" role="option" id="hs-t3" aria-selected="false" data-typed data-go="skills" data-terms="shubham rajwar aeo geo answer engine writing ai search"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">Shubham Rajwar AEO writing</span><span class="hs-hint">How he works</span></li><li class="hs-opt" role="option" id="hs-t4" aria-selected="false" data-typed data-go="experience" data-terms="shubham rajwar technical writing javatpoint tutorials python java sql"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">Shubham Rajwar technical writing</span><span class="hs-hint">100+ tutorials</span></li><li class="hs-opt" role="option" id="hs-t5" aria-selected="false" data-typed data-go="images" data-terms="shubham rajwar university blogs screenshots snu ramaiah apollo"><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span><span class="hs-label">Shubham Rajwar university blogs</span><span class="hs-hint">12 screenshots</span></li></ul>
               <div class="hs-dym" id="hsDym" hidden>
                 <p class="hs-dym-title">Did you mean:</p>
-                <p class="hs-dym-links"><a href="#work">work</a> <a href="#experience">experience</a> <a href="#skills">skills</a> <a href="#tools">tools</a> <a href="#questions">questions</a> <a href="#contact">contact</a></p>
+                <p class="hs-dym-links"><a href="#work">work</a> <a href="#experience">experience</a> <a href="#skills">skills</a> <a href="#tools">tools</a> <a href="#projects">projects</a> <a href="#questions">questions</a> <a href="#contact">contact</a></p>
                 <p class="hs-dym-note">Your search, <b id="hsDymQ"></b>, didn't match any section. Try one of the words above.</p>
               </div>
             </div>
@@ -4735,6 +4770,31 @@
             <p class="gsc-note">This view shows clicks only. The story behind my best guide is in the case study at the top of the <a href="#work">Work</a> tab.</p>
           </section>
 
+          <!-- PROJECTS: Pehle Research and Medium. api/latest.js swaps in newer pieces; the cards below are the saved fallback -->
+          <section class="block" id="projects" data-view="projects" aria-labelledby="projects-title" data-query="Shubham Rajwar side projects">
+            <h2 class="block-title" id="projects-title">Projects</h2>
+            <p class="stats-line">What I make outside client work: a site and channel for students, and my own writing on Medium.</p>
+            <div class="pj-head">
+              <img src="images/pehle-research.webp" alt="" width="64" height="64" loading="lazy" />
+              <div>
+                <h3 id="pj-pr">Pehle Research</h3>
+                <p class="pj-sub">Side project · Website and YouTube channel</p>
+              </div>
+            </div>
+            <p class="pj-text">“Pehle” means “first”: research first, then admission. It’s my free site and YouTube channel for students in India choosing courses, entrance exams and careers. The videos are in Hinglish, the articles are in simple English, and every article links to its official sources. No college pays to be praised on it.</p>
+            <p class="pj-links"><a class="button" href="https://pehleresearch.vercel.app/" target="_blank" rel="noopener">Visit the website<span class="sr-only"> (opens in a new tab)</span></a><a class="button" href="https://www.youtube.com/@pehleresearch" target="_blank" rel="noopener">Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a></p>
+            <ul class="pj-grid" id="pjVideos" aria-label="Newest Pehle Research videos"><li><a class="ts-card" href="https://www.youtube.com/shorts/3qFeeOOeKe4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/3qFeeOOeKe4/hqdefault.jpg" alt="" loading="lazy" width="480" height="270"><span class="ts-site">YouTube Short</span><span class="ts-title">4 lakh students ne CUET form bhara, exam nahi diya</span><time class="ts-date" datetime="2026-12-28">2026-12-28</time></a></li><li><a class="ts-card" href="https://www.youtube.com/watch?v=_l2EVsm4IE4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/_l2EVsm4IE4/hqdefault.jpg" alt="" loading="lazy" width="480" height="270"><span class="ts-site">YouTube</span><span class="ts-title">CUET 2027 se pehle ye samjho: Subjects, Score, Admission</span><time class="ts-date" datetime="2026-12-26">2026-12-26</time></a></li><li><a class="ts-card" href="https://www.youtube.com/watch?v=fuiYvG3pV0E" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/fuiYvG3pV0E/hqdefault.jpg" alt="" loading="lazy" width="480" height="270"><span class="ts-site">YouTube</span><span class="ts-title">Pehle Research kya hai? Courses, exams, fees aur careers</span><time class="ts-date" datetime="2026-12-25">2026-12-25</time></a></li></ul>
+            <div class="pj-head pj-next">
+              <span class="pj-m" aria-hidden="true">M</span>
+              <div>
+                <h3 id="pj-md">Medium articles</h3>
+                <p class="pj-sub">Education, money, search and the odd short story</p>
+              </div>
+            </div>
+            <ul class="pj-grid" id="pjArticles" aria-label="Newest Medium articles"><li><a class="ts-card" href="https://medium.com/@shubhamrajwar05/your-class-12th-marks-expire-sooner-than-anyone-at-the-wedding-will-admit-c14771fc98e2" target="_blank" rel="noopener"><img src="https://cdn-images-1.medium.com/max/640/1*CLEgIB98M0OrtFo0q54tkQ.jpeg" alt="" loading="lazy" width="480" height="270"><span class="ts-site">Medium</span><span class="ts-title">How Long Do Class 12th Marks Matter? Less Than the Wedding Uncles Think</span><time class="ts-date" datetime="2026-12-29">2026-12-29</time></a></li><li><a class="ts-card" href="https://medium.com/@shubhamrajwar05/32-universities-in-india-cant-legally-give-you-a-degree-delhi-has-12-of-them-dba51aa9cb15" target="_blank" rel="noopener"><img src="https://cdn-images-1.medium.com/max/640/1*QNSI7oagmpJSP-IYnZxA3Q.jpeg" alt="" loading="lazy" width="480" height="270"><span class="ts-site">Medium</span><span class="ts-title">32 Fake Universities in India: How to Check a College Before You Pay</span><time class="ts-date" datetime="2026-12-29">2026-12-29</time></a></li><li><a class="ts-card" href="https://medium.com/@shubhamrajwar05/the-results-day-question-nobody-is-ready-for-325cd668f449" target="_blank" rel="noopener"><img src="https://cdn-images-1.medium.com/max/640/1*100r8Ri8npfSMomyZoPC3Q.jpeg" alt="" loading="lazy" width="480" height="270"><span class="ts-site">Medium · Short story</span><span class="ts-title">The Results Day Question Nobody Is Ready For: A Short Story</span><time class="ts-date" datetime="2026-12-23">2026-12-23</time></a></li><li><a class="ts-card" href="https://medium.com/@shubhamrajwar05/your-education-loans-free-year-costs-about-84-000-5fb43131e923" target="_blank" rel="noopener"><img src="https://cdn-images-1.medium.com/max/640/1*I7PuIV48kuBfGNK0CapqnQ.jpeg" alt="" loading="lazy" width="480" height="270"><span class="ts-site">Medium</span><span class="ts-title">Education Loan Moratorium: What the “Free” Repayment Holiday Really Costs</span><time class="ts-date" datetime="2026-12-21">2026-12-21</time></a></li><li><a class="ts-card" href="https://medium.com/@shubhamrajwar05/the-eight-second-attention-span-never-existed-89aa0406a75d" target="_blank" rel="noopener"><img src="https://cdn-images-1.medium.com/max/640/1*Ko174zunLzD9ZnhcTEhvWw.jpeg" alt="" loading="lazy" width="480" height="270"><span class="ts-site">Medium</span><span class="ts-title">The 8-Second Attention Span Myth: Where the Goldfish Stat Really Came From</span><time class="ts-date" datetime="2026-12-17">2026-12-17</time></a></li><li><a class="ts-card" href="https://medium.com/@shubhamrajwar05/keyword-clusters-for-small-websites-91acdc19770f" target="_blank" rel="noopener"><img src="https://cdn-images-1.medium.com/max/640/1*zvMftT5aHBOLValjObHoBQ.jpeg" alt="" loading="lazy" width="480" height="270"><span class="ts-site">Medium</span><span class="ts-title">Keyword Clusters for Small Websites: Stop Your Posts Fighting for the Same Search</span><time class="ts-date" datetime="2026-12-14">2026-12-14</time></a></li></ul>
+            <p class="pj-links"><a class="button" href="https://medium.com/@shubhamrajwar05" target="_blank" rel="noopener">Read more on Medium<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </section>
+
           <section class="block" id="questions" data-view="questions" aria-labelledby="paa-title" data-query="questions about Shubham Rajwar">
             <h2 class="block-title" id="paa-title">People also ask</h2>
             <div class="paa">
@@ -4980,6 +5040,7 @@
               <div><dt>Based in</dt><dd>Noida, Uttar Pradesh, India</dd></div>
               <div><dt>Experience</dt><dd>4+ years, 150+ articles and pages</dd></div>
               <div><dt>Current role</dt><dd>Content Writer and SEO Strategist, <a href="#experience">Growthtrack Info Tech</a></dd></div>
+              <div><dt>Side project</dt><dd><a href="#projects">Pehle Research</a>, a website and YouTube channel for students</dd></div>
               <div><dt>Sectors</dt><dd>Higher education, developer education, D2C, healthcare</dd></div>
               <div><dt>Works</dt><dd>Delhi NCR, remote or hybrid</dd></div>
               <div><dt>Status</dt><dd><span class="open-badge">Open to full-time roles</span></dd></div>
@@ -4993,6 +5054,8 @@
             <h2 class="about-title">Profiles</h2>
             <ul class="profiles">
               <li><a href="https://www.linkedin.com/in/shubham-rajwar-bb8621215/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M6.5 9.5h2.4V18H6.5zM7.7 5.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM10.6 9.5h2.3v1.2c.4-.7 1.3-1.4 2.6-1.4 2.5 0 3 1.6 3 3.8V18H16v-4.3c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V18h-2.4z"/></svg></span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="https://medium.com/@shubhamrajwar05" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="7" cy="12" rx="5.6" ry="5.7" fill="#202124"/><ellipse cx="16" cy="12" rx="2.8" ry="5.4" fill="#202124"/><ellipse cx="21.2" cy="12" rx="1" ry="4.8" fill="#202124"/></svg></span>Medium<span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="https://www.youtube.com/@pehleresearch" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#f00"/><path fill="#fff" d="m10 9 5.2 3-5.2 3z"/></svg></span>YouTube<span class="sr-only"> (opens in a new tab)</span></a></li>
               <li><a href="mailto:shubhamrajwar05@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a5fd6" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>Email</a></li>
               <li><button type="button" id="copyEmail"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>Copy email</button></li>
             </ul>
@@ -5314,7 +5377,7 @@
           edge();
         })();
         var views = document.querySelectorAll(".serp .block[data-view]");
-        var VIEWS = ["work", "ai", "images", "performance", "questions", "experience", "skills", "tools"];
+        var VIEWS = ["work", "ai", "images", "performance", "projects", "questions", "experience", "skills", "tools"];
         var activeId = null;
         var defaultQuery = document.getElementById("work").dataset.query;
         var currentTerm = "", currentTag = "all";
@@ -5906,7 +5969,7 @@
             opts.forEach(function (o) {
               if (o === searchRow) {
                 var term = words.join(" ");
-                searchRow.hidden = !term || /^(best blog|top performing|shubham rajwar best blog|technical writing|work experience|career history)$/i.test(term) || !hasArticles(term) || /^(work|seo|experience|skills|tools|images|performance|contact|questions|ai mode)$/i.test(term);
+                searchRow.hidden = !term || /^(best blog|top performing|shubham rajwar best blog|technical writing|work experience|career history)$/i.test(term) || !hasArticles(term) || /^(work|seo|experience|skills|tools|images|performance|projects?|contact|questions|ai mode)$/i.test(term);
                 searchRow.querySelector(".hs-label").textContent = "Search for “" + term + "”";
                 if (!searchRow.hidden) shown++;
                 return;
@@ -6258,11 +6321,47 @@
 
         // Top stories: dates as "x days ago"; the case-study bars grow when scrolled into view
         (function () {
-          var now = Date.now();
-          document.querySelectorAll(".ts-date").forEach(function (t) {
+          function agoDate(t) {
+            var now = Date.now();
             var d = Math.round((now - new Date(t.getAttribute("datetime") + "T12:00:00+05:30").getTime()) / 864e5);
             t.textContent = d <= 0 ? "Today" : d === 1 ? "Yesterday" : d < 7 ? d + " days ago" : d < 30 ? Math.round(d / 7) + " week" + (Math.round(d / 7) > 1 ? "s" : "") + " ago" : new Date(t.getAttribute("datetime")).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-          });
+          }
+          document.querySelectorAll(".ts-date").forEach(agoDate);
+
+          // Projects: the first time the tab opens, replace the saved cards with the current feed, so edited titles update too
+          var projects = document.getElementById("projects");
+          function fill(id, items) {
+            if (!Array.isArray(items) || !items.length) return;
+            var list = document.getElementById(id);
+            if (items[0].date < list.querySelector("time").getAttribute("datetime")) return; // an old copy of the feed
+            var frag = document.createDocumentFragment();
+            items.slice(0, id === "pjVideos" ? 3 : 6).forEach(function (it) {
+              if (!/^https:\/\/(www\.youtube\.com|medium\.com)\//.test(it.url)) return;
+              var li = document.createElement("li"), a = document.createElement("a");
+              a.className = "ts-card"; a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+              if (/^https:\/\//.test(it.image)) {
+                var img = document.createElement("img");
+                img.alt = ""; img.loading = "lazy"; img.width = 480; img.height = 270; img.src = it.image;
+                a.appendChild(img);
+              }
+              [["ts-site", it.label], ["ts-title", it.title]].forEach(function (p) {
+                var sp = document.createElement("span");
+                sp.className = p[0]; sp.textContent = p[1]; a.appendChild(sp);
+              });
+              var tm = document.createElement("time");
+              tm.className = "ts-date"; tm.setAttribute("datetime", it.date); agoDate(tm); a.appendChild(tm);
+              li.appendChild(a); frag.appendChild(li);
+            });
+            if (frag.childNodes.length) list.replaceChildren(frag);
+          }
+          if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) {
+            if (!es.some(function (e) { return e.isIntersecting; })) return;
+            o.disconnect();
+            fetch(/\.vercel\.app$/.test(location.hostname) ? "/api/latest" : "https://shubham-rajwar-portfolio.vercel.app/api/latest")
+              .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+              .then(function (d) { fill("pjVideos", d.videos); fill("pjArticles", d.articles); })
+              .catch(function () {}); // the saved cards stay
+          }).observe(projects);
           var fs = document.querySelector(".fsnip");
           if (!fs) return;
           if (still || !("IntersectionObserver" in window)) { fs.classList.add("grow"); return; }
@@ -6468,6 +6567,7 @@
           var input = document.getElementById("aiInput"), log = document.getElementById("aiLog");
           var API = /\.vercel\.app$/.test(location.hostname) ? "/api/ask" : "https://shubham-rajwar-portfolio.vercel.app/api/ask";
           var LOCAL = [
+            [/pehle|side project|project|youtube|channel|medium|essay/i, "He runs Pehle Research, a free website and YouTube channel that explains courses, entrance exams, fees and careers to students in India. He also writes on Medium. Both are under the Projects tab."],
             [/technical|tutorial|javatpoint|python|java|sql|saas|devops|crm/i, "Yes. He wrote 100+ tutorials on Python, Java, C/C++ and SQL as a Technical Writer at JavaTpoint, and writes B2B SaaS blogs for Headstart, an admissions CRM. There's a Technical writing résumé you can download under Contact."],
             [/result|traffic|click|perform|best|numbers|impact/i, "His best piece, a Shiv Nadar University guide to the best engineering courses for the future, earned 59,900 Google clicks between January and July 2026. Across 178 pieces in that report he drove 247,000+ clicks. See the case study under All."],
             [/tool|software|ahrefs|stack|console|surfer/i, "He works with Ahrefs, Google Search Console, Surfer SEO, ChatGPT, Claude, Google AI Studio, NotebookLM, Grammarly, Canva, Figma, WordPress, Document360 and GitHub. The Tools tab groups them by what they do."],
@@ -6492,6 +6592,7 @@
           var WHERE = [
             [/work|blog|click|guide|sample|aeo|geo|seo|result|video/i, "#work", "Work"],
             [/experience|years|job|growthtrack|javatpoint|role|freelance/i, "#experience", "Experience"],
+            [/pehle|side project|youtube|medium/i, "#projects", "Projects"],
             [/skill|process|strategy|audit/i, "#skills", "Skills"],
             [/tool|ahrefs|console|surfer|canva|figma/i, "#tools", "Tools"],
             [/contact|email|hire|reach|linkedin|résumé|resume/i, "#contact", "Contact"]
