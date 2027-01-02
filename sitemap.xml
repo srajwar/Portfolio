@@ -2,8 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://srajwar.github.io/Portfolio/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://srajwar.github.io/Portfolio/images/shubham-rajwar.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srajwar.github.io/Portfolio/work.html</loc>
+    <lastmod>2027-01-02</lastmod>
     <video:video>
       <video:thumbnail_loc>https://srajwar.github.io/Portfolio/media/how-i-work.jpg</video:thumbnail_loc>
       <video:title>How I turn a search into a page that ranks</video:title>
@@ -11,5 +15,9 @@
       <video:content_loc>https://srajwar.github.io/Portfolio/media/how-i-work.mp4</video:content_loc>
       <video:duration>63</video:duration>
     </video:video>
+  </url>
+  <url>
+    <loc>https://srajwar.github.io/Portfolio/sample.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>
