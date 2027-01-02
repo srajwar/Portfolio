@@ -3780,6 +3780,23 @@
       .pager-word .pw-fixed, .pager-word .pw-a { display: none; }
       .pager .pw-page .pw-n { font-size: 1rem; min-width: 2.25rem; padding: 0.4rem 0.55rem; border-radius: 999px; text-align: center; }
       .pager .pw-page[aria-current="page"] .pw-n { background: var(--soft); }
+      /* More: the extra tabs, in a Google style dropdown */
+      .tab-more { display: flex; }
+      .tab-more-btn { position: relative; display: inline-flex; align-items: center; gap: 2px; border: 0; background: none; cursor: pointer; color: var(--muted); font: 500 14px/20px var(--display); padding: 12px 8px 12px 11px; white-space: nowrap; border-radius: 0; }
+      .tab-more-btn:hover, .tab-more-btn[aria-expanded="true"] { color: var(--ink); }
+      .tab-more-btn svg { width: 20px; height: 20px; transition: transform 0.2s ease; }
+      .tab-more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .tab-more-btn::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--ink); transform: scaleX(0); transition: transform 0.25s ease; }
+      .tab-more-btn.has-current { color: var(--ink); }
+      .tab-more-btn.has-current::after { transform: scaleX(1); }
+      .tab-more-menu { position: fixed; z-index: 60; min-width: 176px; padding: 8px 0; background: var(--surface); border-radius: 8px; box-shadow: var(--e3); }
+      .tab-more-menu[hidden] { display: none; }
+      .tabs .tab-more-menu a { display: block; padding: 10px 20px; color: var(--ink); font: 400 14px/20px var(--display); }
+      .tabs .tab-more-menu a::after { content: none; }
+      .tabs .tab-more-menu a:hover, .tabs .tab-more-menu a:focus-visible { background: var(--soft); }
+      .tabs .tab-more-menu a[aria-current="page"] { font-weight: 500; color: var(--accent); }
+      /* AI Overview: says plainly who wrote it */
+      .aio-who { margin: -4px 0 10px; color: var(--muted); font: 12px/16px var(--sans); }
     </style>
   </head>
   <body>
@@ -3787,7 +3804,7 @@
 
     <header class="site-header">
       <div class="bar">
-        <a class="wordmark" href="#top" aria-label="Back to top">Shubham <span>Rajwar</span></a>
+        <a class="wordmark" href="#top" aria-label="Portfolio Search home">Shubham <span>Rajwar</span></a>
         <div class="omni" id="omni">
           <button type="button" class="search-box" id="omniToggle" aria-haspopup="menu" aria-expanded="false" aria-controls="omniMenu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -3831,15 +3848,20 @@
       </div>
       <nav class="tabs" aria-label="Sections">
         <a href="#work" data-section="work" title="All published work">All</a>
-        <a href="#images" data-section="images">Images</a>
+        <a href="#ai" data-section="ai" class="tab-ai">AI Mode</a>
         <a href="#performance" data-section="performance">Performance</a>
         <a href="#projects" data-section="projects">Projects</a>
-        <a href="#questions" data-section="questions">Questions</a>
         <a href="#experience" data-section="experience">Experience</a>
-        <a href="#skills" data-section="skills">Skills</a>
-        <a href="#tools" data-section="tools">Tools</a>
-        <a href="#ai" data-section="ai" class="tab-ai">AI Mode</a>
-        <a href="#contact" data-section="contact">Contact</a>
+        <div class="tab-more">
+          <button type="button" class="tab-more-btn" id="tabMoreBtn" aria-expanded="false" aria-controls="tabMoreMenu">More<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg></button>
+          <div class="tab-more-menu" id="tabMoreMenu" hidden>
+            <a href="#images" data-section="images">Images</a>
+            <a href="#questions" data-section="questions">Questions</a>
+            <a href="#skills" data-section="skills">Skills</a>
+            <a href="#tools" data-section="tools">Tools</a>
+            <a href="#contact" data-section="contact">Contact</a>
+          </div>
+        </div>
       </nav>
     </header>
 
@@ -3981,6 +4003,7 @@
             <div class="aio" id="aio">
               <div class="aio-main">
                 <p class="aio-label"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aioG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#7b5cff"/></linearGradient></defs><path fill="url(#aioG)" d="M12 2.5c.7 5.1 4.4 8.8 9.5 9.5-5.1.7-8.8 4.4-9.5 9.5-.7-5.1-4.4-8.8-9.5-9.5 5.1-.7 8.8-4.4 9.5-9.5z"/></svg><span>AI Overview</span></p>
+                <p class="aio-who">A summary of this portfolio, written by Shubham, not by Google</p>
                 <p class="aio-lead"><b>Shubham Rajwar</b> writes for search engines and AI answers at the same time. <mark>He builds pages that answer the query in the first few lines, so Google's AI Overviews, ChatGPT and Gemini have a clean passage to quote</mark>, and he's done it for university clients through AEO rewrites, content audits and GEO blogs at GrowthTrack. <a class="aio-cite" href="https://www.sharda.ac.in/blog/top-mba-colleges-in-india/" target="_blank" rel="noopener"><span class="aio-fav" aria-hidden="true">S</span>Sharda University +10</a></p>
                 <div class="aio-chips" role="group" aria-label="Ask about"><button type="button" class="aio-chip" data-term="aeo" data-q="Shubham Rajwar AEO experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h9a7 7 0 0 1 7 7"/></svg><span>AEO experience</span></button><button type="button" class="aio-chip" data-term="geo" data-q="Shubham Rajwar GEO experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h9a7 7 0 0 1 7 7"/></svg><span>GEO experience</span></button><button type="button" class="aio-chip" data-term="aio" data-q="Shubham Rajwar AIO experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h9a7 7 0 0 1 7 7"/></svg><span>AIO experience</span></button><button type="button" class="aio-chip" data-term="sxo" data-q="Shubham Rajwar SXO experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h9a7 7 0 0 1 7 7"/></svg><span>SXO experience</span></button></div>
                 <div class="aio-body" id="aioBody">
@@ -5395,6 +5418,37 @@
 
         // Scene 3: each tab is its own page, and the query retypes for it
         var tabs = document.querySelectorAll(".tabs a");
+        (function () {
+          var btn = document.getElementById("tabMoreBtn"), menu = document.getElementById("tabMoreMenu");
+          function place() {
+            var r = btn.getBoundingClientRect();
+            menu.style.top = r.bottom + 4 + "px";
+            menu.style.left = Math.max(8, Math.min(r.left, innerWidth - menu.offsetWidth - 8)) + "px";
+          }
+          function setOpen(on, back) {
+            btn.setAttribute("aria-expanded", on ? "true" : "false");
+            menu.hidden = !on;
+            if (on) place();
+            if (!on && back) btn.focus();
+          }
+          btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(menu.hidden); if (!menu.hidden) menu.querySelector("a").focus({ preventScroll: true }); });
+          menu.addEventListener("click", function () { setOpen(false); });
+          document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) setOpen(false); });
+          document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) setOpen(false, true); });
+          menu.addEventListener("keydown", function (e) {
+            var items = Array.prototype.slice.call(menu.querySelectorAll("a")), k = items.indexOf(document.activeElement);
+            if (e.key === "ArrowDown") { e.preventDefault(); items[(k + 1) % items.length].focus(); }
+            if (e.key === "ArrowUp") { e.preventDefault(); items[(k - 1 + items.length) % items.length].focus(); }
+          });
+          menu.addEventListener("focusout", function (e) { if (!menu.hidden && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== btn) setOpen(false); });
+          addEventListener("resize", function () { if (!menu.hidden) place(); });
+          addEventListener("scroll", function () { if (!menu.hidden) setOpen(false); }, { passive: true });
+          document.querySelector(".tabs").addEventListener("scroll", function () { if (!menu.hidden) setOpen(false); }, { passive: true });
+          // The More button carries the underline when the open section sits in its list
+          function mark() { btn.classList.toggle("has-current", !!menu.querySelector('a[aria-current="page"]')); }
+          new MutationObserver(mark).observe(menu, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+          mark();
+        })();
         (function () {
           var nav = document.querySelector(".tabs");
           function edge() { nav.classList.toggle("more-right", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4); }
@@ -7009,12 +7063,11 @@
         var talk = document.getElementById("talkQuery");
         talk.hidden = document.getElementById("hsMic").hidden;
         talk.onclick = function (e) { e.stopPropagation(); newSearch(); document.getElementById("hsMic").click(); };
-        // The name in the top bar goes to the top of the results. The intro is one-way, so it never comes back here
+        // The name in the top bar works like Google's logo: it opens the search homepage
         document.querySelector(".bar .wordmark").addEventListener("click", function (e) {
           if (e.metaKey || e.ctrlKey || e.shiftKey) return;
           e.preventDefault();
-          if (!introGone) hideIntro();
-          window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+          newSearch();
         });
         var idle = null;
         function checkIntro() {
@@ -7082,11 +7135,16 @@
         }
 
         var startView = hashView();
+        hideIntro(true);
         if (startView === "work" && history.state && history.state.tag) restoreWork(history.state);
         route(startView || "work", false);
         if (location.hash === "#contact") requestAnimationFrame(function () { jumpTo("contact"); });
         else if (navType === "reload" && !startView) window.scrollTo(0, 0);
         else if (startView) requestAnimationFrame(function () { document.getElementById(startView).scrollIntoView(); });
+        else if (location.hash.length > 1) {
+          var spot = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (spot) requestAnimationFrame(function () { spot.scrollIntoView(); });
+        }
       })();
     </script>
 
